@@ -512,7 +512,7 @@ const KEY="bitacora-slp-v1";
    service worker sube en la misma entrega.
    Nota: hasta la 3.9 la app llevó solo dos números, saltándose esta norma. El
    tercero arranca aquí; los números ya publicados no se reescriben. */
-const VERSION="3.11.0";
+const VERSION="3.11.1";
 /* Marcador del grupo. Los dos datos salen del proyecto de Firebase de quien
    publica la app (no son secretos: van en cualquier web que use Firebase).
    VACÍOS = el marcador no existe: ni botón ni una sola petición a internet. */
@@ -882,7 +882,7 @@ function weekView(){
   <textarea id="wk" class="sharebox" readonly rows="${weekText().split("\n").length}">${esc(weekText())}</textarea>
   <div class="row"><button class="primary" onclick="shareWeek()">Compartir</button><button class="ghost" onclick="copyWeek()">Copiar</button></div>
   <p class="hint">${mDentro()?"Estás en el marcador del grupo: tus cifras de estudio se envían solas. El recuadro, solo cuando pulsas Compartir.":"Solo sale lo que ves en el recuadro, y solo cuando pulsas Compartir."}</p>
-  ${mActivo()?'<button class="ghost" id="mgo" style="margin-top:16px" onclick="boardView()">Marcador del grupo'+(mDentro()?" · "+esc(M.grupo):"")+'</button>':""}`+backBtn();
+  ${mActivo()?'<button class="ghost" id="mgo" style="margin-top:16px" onclick="boardView()">Marcador del grupo'+(mDentro()?" · "+esc(grupoNombre(M.grupo)):"")+'</button>':""}`+backBtn();
 }
 /* El nombre es opcional y solo sirve para firmar lo que se comparte. Se guarda en
    el móvil con el resto del progreso y viaja en la copia de seguridad. Al teclear
@@ -918,6 +918,11 @@ function copyWeek(){
    · Lo que llega del servidor lo han escrito otras personas: se valida y se
      escapa antes de pintarlo. */
 const MK="tavi-marcador-v1";
+/* El grupo general: su código viene puesto en la casilla para que nadie tenga
+   que preguntarlo. Al ir dentro de la app no es privado: lo ve cualquiera que
+   la use. Quien quiera un grupo reservado escribe otro código. */
+const GRUPO_GENERAL={codigo:"grupotavi",nombre:"Grupo TAVI"};
+const grupoNombre=c=>c===GRUPO_GENERAL.codigo?GRUPO_GENERAL.nombre:"Grupo "+c;
 const M_ALTA="https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=";
 const M_BAJA="https://identitytoolkit.googleapis.com/v1/accounts:delete?key=";
 const M_RENUEVA="https://securetoken.googleapis.com/v1/token?key=";
@@ -1049,9 +1054,9 @@ function boardView(){
   <label class="namefield"><span class="lvltxt">Tu apodo</span>
     <input type="text" id="nom" maxlength="24" autocomplete="off" autocapitalize="words" enterkeyhint="next" placeholder="Como te verán los demás" value="${esc(S.nombre||"")}" oninput="setName(this.value)" onchange="save()"></label>
   <label class="namefield"><span class="lvltxt">Código del grupo</span>
-    <input type="text" id="mgr" maxlength="24" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Mínimo 6 letras o números" value="${esc(M.grupo||"")}"></label>
+    <input type="text" id="mgr" maxlength="24" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Mínimo 6 letras o números" value="${esc(M.grupo||GRUPO_GENERAL.codigo)}"></label>
   <button class="primary" id="mjoin" onclick="boardJoin()">Unirme y compartir</button>
-  <p class="hint">¿Eres el primero? Inventa el código y pásaselo a los demás.</p>`+backBtn();
+  <p class="hint">«${GRUPO_GENERAL.codigo}» es el ${GRUPO_GENERAL.nombre}, el general: lo ve cualquiera que use la app. Para un grupo aparte, borra el código, inventa otro y pásaselo a los tuyos.</p>`+backBtn();
     window.scrollTo(0,0);
     return;
   }
@@ -1086,7 +1091,7 @@ function boardPaint(estado){
     :estado==="ok"?"Actualizado ahora mismo."
     :(M.visto?"Sin conexión: esto es lo último que bajé, "+mHace(M.visto.t)+".":"Sin conexión: aún no he podido bajar el marcador.");
   app.innerHTML=topBack()+`<h2 style="margin-top:6px">Marcador del grupo</h2>
-  <p class="sub">Grupo <b style="color:var(--ivory)">${esc(M.grupo)}</b> · ${R.L.length} ${R.L.length===1?"persona":"personas"}</p>
+  <p class="sub"><b style="color:var(--ivory)">${esc(grupoNombre(M.grupo))}</b> · ${R.L.length} ${R.L.length===1?"persona":"personas"}</p>
   <div class="row" style="margin:14px 0 10px">
     <button class="${bTab==="r"?"primary":"ghost"}" style="flex:1" onclick="boardTab('r')">Ritmo</button>
     <button class="${bTab==="s"?"primary":"ghost"}" style="flex:1" onclick="boardTab('s')">Semana</button>
