@@ -150,6 +150,9 @@ h2{font-family:var(--disp);font-weight:500;letter-spacing:.14em;text-transform:u
 .packlang{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .packlang .flags{font-size:19px;line-height:1.1;white-space:nowrap}
 .packtop .favbtn{margin:-10px -10px -10px 0}
+.gsel{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.gsel button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--faded);font-family:var(--disp);font-size:13px;letter-spacing:.04em;cursor:pointer}
+.gsel button.on{border-color:var(--brass);color:var(--brass)}
 .tabs4{gap:6px}
 .tabs4 button{flex:1;min-width:0;font-size:14px;padding:13px 2px}
 .fbar{display:grid;grid-template-columns:58px minmax(0,1fr) 44px;align-items:center;gap:10px;margin-bottom:9px;font-size:14px;color:var(--faded)}
@@ -575,7 +578,7 @@ const KEY="bitacora-slp-v1";
    service worker sube en la misma entrega.
    Nota: hasta la 3.9 la app llevó solo dos números, saltándose esta norma. El
    tercero arranca aquí; los números ya publicados no se reescriben. */
-const VERSION="3.11.7";
+const VERSION="3.11.8";
 /* Marcador del grupo. Los dos datos salen del proyecto de Firebase de quien
    publica la app (no son secretos: van en cualquier web que use Firebase).
    VACÍOS = el marcador no existe: ni botón ni una sola petición a internet. */
@@ -899,7 +902,7 @@ function helpView(){
     <ul><li><b>Racha</b>: días seguidos en los que has estudiado algo, sea repasar, entrenar o añadir palabras.</li>
     <li><b>Tarjetas vistas</b>: cuántas respuestas has destapado, en Entrenar o en Repasar hoy, la supieras o no. Está en Progreso.</li>
     <li><b>% de los días</b>: qué parte de los días estudias. En Progreso puedes ponerlo a cero con «Contar desde hoy».</li>
-    ${mActivo()?"<li><b>Grupo</b>: opcional. Toca la casilla de la racha, únete al Grupo TAVI o a otro con su código, y veis el ritmo, la racha, los puntos y la travesía de cada uno. Desde ahí puedes invitar a más gente y cambiar de grupo o de apodo.</li>":""}</ul></div>
+    ${mActivo()?"<li><b>Grupo</b>: opcional. Toca la casilla de la racha, únete al Grupo TAVI o a otro con su código, y veis el ritmo, la racha, los puntos y la travesía de cada uno. Puedes estar en varios grupos a la vez, invitar a más gente y cambiar tu apodo.</li>":""}</ul></div>
   <div class="card"><p class="lvltxt">Importante</p><h3>Tus datos</h3>
     <p>${mActivo()?"Todo se guarda en tu móvil y nadie más ve lo que estudias. La única excepción es el <b>marcador del grupo</b>, y solo si te unes: entonces se envían tu apodo, tus días de estudio, tu ritmo, tu racha, tus puntos y cuántas fichas tienes en cada fase. Nunca qué palabras son.":"Todo se guarda en tu móvil. No hay cuentas ni servidor: nadie más ve lo que estudias."}</p>
     <p>Por eso, antes de cambiar de móvil o de borrar la app, entra en <b>Datos y copia</b> y pulsa <b>Descargar copia</b>. Con <b>Restaurar copia completa</b> lo recuperas todo.</p></div>
@@ -998,10 +1001,19 @@ const M_ALTA="https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=";
 const M_BAJA="https://identitytoolkit.googleapis.com/v1/accounts:delete?key=";
 const M_RENUEVA="https://securetoken.googleapis.com/v1/token?key=";
 let M={};
-function mLoad(){try{M=JSON.parse(localStorage.getItem(MK)||"{}")||{};}catch(e){M={};}}
+const MAX_GRUPOS=5;
+function mLoad(){
+  try{M=JSON.parse(localStorage.getItem(MK)||"{}")||{};}catch(e){M={};}
+  /* de un solo grupo (hasta la v3.11.7) a varios: lo que había pasa a ser el primero */
+  if(M.grupo&&!Array.isArray(M.grupos))M.grupos=[M.grupo];
+  if(Array.isArray(M.grupos)&&M.grupos.length&&!M.grupos.includes(M.grupo))M.grupo=M.grupos[0];
+  if(typeof M.enviado==="string"){delete M.enviado;}
+  if(M.visto){M.vistos={};if(M.grupo)M.vistos[M.grupo]=M.visto;delete M.visto;}
+}
+const mVisto=()=>(M.vistos||{})[M.grupo]||null;
 function mSave(){try{localStorage.setItem(MK,JSON.stringify(M));}catch(e){}}
 const mActivo=()=>!!(MARCADOR.db&&MARCADOR.key);           // ¿existe el marcador en esta publicación?
-const mDentro=()=>mActivo()&&!!(M.on&&M.grupo&&M.uid);     // ¿se ha unido este móvil?
+const mDentro=()=>mActivo()&&!!(M.on&&M.grupo&&M.uid&&Array.isArray(M.grupos)&&M.grupos.length);     // ¿se ha unido este móvil?
 mLoad();
 
 /* El código del grupo: solo minúsculas y cifras, para que no haya dudas al dictarlo. */
@@ -1088,7 +1100,7 @@ async function mToken(){
   const r=await mPide(M_ALTA+MARCADOR.key,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({returnSecureToken:true})});
   if(!(r.ok&&r.data&&r.data.idToken&&r.data.localId))throw new Error("alta");
   M.it=r.data.idToken;M.rt=r.data.refreshToken;M.uid=r.data.localId;M.exp=ahora+(+r.data.expiresIn||3600)*1000;
-  delete M.enviado;mSave();
+  M.enviados={};mSave();
   return M.it;
 }
 const mUrl=(ruta,tok)=>MARCADOR.db.replace(/\/+$/,"")+"/g/"+ruta+".json?auth="+encodeURIComponent(tok);
@@ -1096,13 +1108,18 @@ const mUrl=(ruta,tok)=>MARCADOR.db.replace(/\/+$/,"")+"/g/"+ruta+".json?auth="+e
 async function mEnviar(){
   if(!mDentro()||navigator.onLine===false)return false;
   const f=miFila(); if(!f.n)return false;
-  const huella=JSON.stringify(f);
-  if(M.enviado===huella)return true;
+  const huella=JSON.stringify(f),E=M.enviados||(M.enviados={});
+  const faltan=M.grupos.filter(g=>E[g]!==huella);          // la misma fila va a cada grupo en el que estoy
+  if(!faltan.length)return true;
   const tok=await mToken();
-  const r=await mPide(mUrl(M.grupo+"/"+M.uid,tok),{method:"PUT",headers:{"Content-Type":"application/json"},
-    body:JSON.stringify(Object.assign({},f,{u:{".sv":"timestamp"}}))});
-  if(!r.ok)throw new Error("envio");
-  M.enviado=huella;mSave();
+  const cuerpo=JSON.stringify(Object.assign({},f,{u:{".sv":"timestamp"}}));
+  let mal=0;
+  for(const g of faltan){
+    const r=await mPide(mUrl(g+"/"+M.uid,tok),{method:"PUT",headers:{"Content-Type":"application/json"},body:cuerpo});
+    if(r.ok)E[g]=huella;else mal++;
+  }
+  mSave();
+  if(mal)throw new Error("envio");
   return true;
 }
 async function mLeer(){
@@ -1114,7 +1131,7 @@ async function mLeer(){
     const x=o[uid];
     if(filaValida(x))filas.push({yo:uid===M.uid,n:x.n,d:x.d,f:x.f,r:x.r,t:x.t,m:x.m,v:x.v,x:xLimpio(x.x)});   // los identificadores ajenos no se guardan
   });
-  M.visto={t:Date.now(),filas:filas};mSave();
+  (M.vistos||(M.vistos={}))[M.grupo]={t:Date.now(),filas:filas};mSave();
   return filas;
 }
 /* Envío callado al volver al panel: si no hay nada nuevo, no toca la red. */
@@ -1155,7 +1172,7 @@ const mHace=t=>{const m=Math.round((Date.now()-t)/60000);
 function boardPaint(estado){
   /* Mi fila sale siempre de este móvil, así va al día aunque no haya conexión. */
   const mia=Object.assign(miFila(),{yo:true});
-  const base=((M.visto&&M.visto.filas)||[]).filter(f=>!f.yo);
+  const V=mVisto(),base=((V&&V.filas)||[]).filter(f=>!f.yo);
   const R=boardRows(mia.n?base.concat([mia]):base,today(),bTab,bCol[bTab]);
   bL=R.L;bEstado=estado;
   const dec=v=>v.toFixed(1).replace(".",",").replace(",0","");
@@ -1186,9 +1203,10 @@ function boardPaint(estado){
   const cabeza='<div class="bhead"><span></span><span></span>'+[0,1].map(c=>'<span class="'+(bCol[bTab]===c?"on":"")+'" onclick="boardSort('+c+')">'+cab[c]+(bCol[bTab]===c?" ▾":"")+'</span>').join("")+'</div>';
   const st=estado==="cargando"?"Actualizando…"
     :estado==="ok"?"Actualizado ahora mismo."
-    :(M.visto?"Sin conexión: esto es lo último que bajé, "+mHace(M.visto.t)+".":"Sin conexión: aún no he podido bajar el marcador.");
+    :(V?"Sin conexión: esto es lo último que bajé, "+mHace(V.t)+".":"Sin conexión: aún no he podido bajar el marcador.");
   app.innerHTML=topBack()+`<h2 style="margin-top:6px">Marcador del grupo</h2>
   <p class="sub"><b style="color:var(--ivory)">${esc(grupoNombre(M.grupo))}</b> · ${R.L.length} ${R.L.length===1?"persona":"personas"}</p>
+  ${M.grupos.length>1?'<div class="gsel">'+M.grupos.map(g=>'<button class="'+(g===M.grupo?"on":"")+'" onclick="boardGo(\''+g+'\')">'+esc(grupoNombre(g).replace(/^Grupo /,""))+'</button>').join("")+'</div>':""}
   <div class="row tabs4" style="margin:14px 0 10px">
     <button class="${bTab==="r"?"primary":"ghost"}" onclick="boardTab('r')">Ritmo</button>
     <button class="${bTab==="s"?"primary":"ghost"}" onclick="boardTab('s')">Racha</button>
@@ -1200,7 +1218,7 @@ function boardPaint(estado){
   <p class="hint" id="mst" style="margin:0 0 14px">${st}${R.viejas?" "+R.viejas+(R.viejas===1?" persona lleva":" personas llevan")+" más de un mes sin dar señales y no "+(R.viejas===1?"sale":"salen")+".":""}</p>
   <div class="row"><button class="ghost" onclick="boardView()">Actualizar</button><button class="ghost" id="minv" onclick="boardInvite()">Invitar</button></div>
   <p class="hint">Toca el nombre de una columna para ordenar por ella, y a una persona para ver su ficha. Tu fila se envía sola cuando estudias con conexión.</p>
-  <button class="ghost" id="medit" style="margin-top:6px" onclick="boardEdit()">Cambiar de grupo o de apodo</button>
+  <button class="ghost" id="medit" style="margin-top:6px" onclick="boardEdit()">Mis grupos y mi apodo</button>
   <button class="helplink" id="mleave" onclick="boardLeave()">Dejar de compartir</button>`+backBtn();
 }
 /* La ficha: todo lo que esa persona envió la última vez, tal cual. Es una foto de
@@ -1258,46 +1276,59 @@ function boardInvite(){
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast("Invitación copiada");},function(){toast("Código del grupo: "+M.grupo);});return;}
   toast("Código del grupo: "+M.grupo);
 }
-/* Cambiar de grupo o de apodo sin salir: al cambiar de grupo se borra la fila del
-   anterior (si el servidor no contesta, no se cambia nada) y se escribe en el nuevo. */
+/* Mis grupos y mi apodo. Se puede estar en varios grupos a la vez (hasta
+   MAX_GRUPOS): la misma fila se envía a todos. Salir de uno borra la fila solo
+   de ese; si el servidor no contesta, no se cambia nada. */
+function boardGo(g){if(M.grupos.includes(g)){M.grupo=g;mSave();boardView();}}
 function boardEdit(){
   if(!mDentro()){boardView();return;}
-  const gen=M.grupo===GRUPO_GENERAL.codigo;
-  app.innerHTML='<button class="back" style="padding:10px 0 4px" onclick="boardPaint(bEstado)">‹ Volver al marcador</button>'+`<h2 style="margin-top:6px">Tu grupo y tu apodo</h2>
-  <p class="sub">Ahora estás en <b style="color:var(--ivory)">${esc(grupoNombre(M.grupo))}</b>.</p>
+  const enGen=M.grupos.includes(GRUPO_GENERAL.codigo),lleno=M.grupos.length>=MAX_GRUPOS;
+  app.innerHTML='<button class="back" style="padding:10px 0 4px" onclick="boardView()">‹ Volver al marcador</button>'+`<h2 style="margin-top:6px">Mis grupos y mi apodo</h2>
   <label class="namefield"><span class="lvltxt">Tu apodo</span>
     <input type="text" id="nom" maxlength="24" autocomplete="off" autocapitalize="words" value="${esc(S.nombre||"")}"></label>
-  <label class="namefield"><span class="lvltxt">Código del grupo</span>
-    <input type="text" id="mgr" maxlength="24" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Mínimo 6 letras o números" value="${esc(M.grupo)}"></label>
-  ${gen?"":'<button class="ghost" style="margin-bottom:10px" onclick="document.getElementById(\'mgr\').value=GRUPO_GENERAL.codigo">Poner el '+GRUPO_GENERAL.nombre+'</button>'}
-  <button class="primary" id="msave" onclick="boardSave()">Guardar</button>
-  <p class="hint">«${GRUPO_GENERAL.codigo}» es el ${GRUPO_GENERAL.nombre}, el general. Al cambiar de grupo, tu fila se borra del anterior y pasa al nuevo; tu progreso no cambia.</p>`;
+  <button class="ghost" id="msave" onclick="boardSave()">Guardar apodo</button>
+  <div class="card" style="margin-top:16px"><p class="lvltxt">Estás en ${M.grupos.length} ${M.grupos.length===1?"grupo":"grupos"}</p>
+    ${M.grupos.map((g,i)=>'<div class="kv" style="align-items:center;gap:12px"><span style="color:var(--ivory);flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(grupoNombre(g))+'</span>'+(M.grupos.length>1?'<button class="helplink" style="min-height:44px;padding:0 4px;flex:none;width:auto;margin:0" id="mq'+i+'" onclick="boardQuit(\''+g+'\',this)">Salir</button>':'<b style="color:var(--faded);font-weight:400;font-size:13px">el único</b>')+'</div>').join("")}</div>
+  ${lleno?'<p class="hint">Has llegado al máximo de '+MAX_GRUPOS+' grupos. Sal de uno para unirte a otro.</p>':`
+  <label class="namefield"><span class="lvltxt">Unirme a otro grupo</span>
+    <input type="text" id="mgr" maxlength="24" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Código: mínimo 6 letras o números" value="${enGen?"":GRUPO_GENERAL.codigo}"></label>
+  <button class="primary" id="madd" onclick="boardAdd()">Unirme también a este</button>
+  <p class="hint">${enGen?"":"«"+GRUPO_GENERAL.codigo+"» es el "+GRUPO_GENERAL.nombre+", el general. "}Tus cifras se envían a todos tus grupos. Para crear uno, inventa el código y pásaselo a los tuyos.</p>`}`;
   window.scrollTo(0,0);
 }
 async function boardSave(){
-  const n=String(document.getElementById("nom").value||"").replace(/\s+/g," ").trim().slice(0,24);
-  const g=grupoLimpio(document.getElementById("mgr").value),b=document.getElementById("msave");
+  const n=String(document.getElementById("nom").value||"").replace(/\s+/g," ").trim().slice(0,24),b=document.getElementById("msave");
   if(!n){toast("Escribe tu apodo");return;}
-  if(g.length<6){toast("El código necesita 6 letras o números");return;}
   if(navigator.onLine===false){toast("Sin conexión: cámbialo cuando tengas cobertura");return;}
+  const antes=S.nombre;
   b.disabled=true;b.textContent="Guardando…";
+  try{S.nombre=n;await mEnviar();save();toast("Apodo guardado");boardEdit();}
+  catch(e){S.nombre=antes;M.enviados={};mSave();toast("No he podido conectar. No se ha cambiado nada.");b.disabled=false;b.textContent="Guardar apodo";}
+}
+async function boardAdd(){
+  const g=grupoLimpio(document.getElementById("mgr").value),b=document.getElementById("madd");
+  if(g.length<6){toast("El código necesita 6 letras o números");return;}
+  if(M.grupos.includes(g)){toast("Ya estás en ese grupo");return;}
+  if(M.grupos.length>=MAX_GRUPOS){toast("Máximo "+MAX_GRUPOS+" grupos");return;}
+  if(navigator.onLine===false){toast("Sin conexión: únete cuando tengas cobertura");return;}
+  b.disabled=true;b.textContent="Uniéndome…";
+  M.grupos.push(g);
+  try{await mEnviar();M.grupo=g;mSave();await mLeer();toast("Dentro de "+grupoNombre(g));boardView();}
+  catch(e){M.grupos=M.grupos.filter(x=>x!==g);if(M.enviados)delete M.enviados[g];mSave();toast("No he podido conectar. Prueba otra vez.");b.disabled=false;b.textContent="Unirme también a este";}
+}
+async function boardQuit(g,b){
+  if(M.grupos.length<2)return;
+  if(!b.dataset.c){b.dataset.c="1";b.textContent="¿Seguro?";b.style.color="var(--bad)";return;}
+  b.disabled=true;
   try{
     const tok=await mToken();
-    if(g!==M.grupo){
-      const r=await mPide(mUrl(M.grupo+"/"+M.uid,tok),{method:"DELETE"});
-      if(!r.ok)throw new Error("baja");
-      M.grupo=g;delete M.visto;
-    }
-    S.nombre=n;save();
-    delete M.enviado;mSave();
-    await mEnviar();
-    await mLeer();
-    toast("Guardado");
-    boardView();
-  }catch(e){
-    toast("No he podido conectar. No se ha cambiado nada.");
-    b.disabled=false;b.textContent="Guardar";
-  }
+    const r=await mPide(mUrl(g+"/"+M.uid,tok),{method:"DELETE"});
+    if(!r.ok)throw new Error("baja");
+    M.grupos=M.grupos.filter(x=>x!==g);
+    if(M.enviados)delete M.enviados[g]; if(M.vistos)delete M.vistos[g];
+    if(M.grupo===g)M.grupo=M.grupos[0];
+    mSave();toast("Has salido de "+grupoNombre(g));boardEdit();
+  }catch(e){toast("Sin conexión no puedo sacarte del grupo");b.disabled=false;delete b.dataset.c;b.textContent="Salir";b.style.color="";}
 }
 async function boardJoin(){
   const g=grupoLimpio(document.getElementById("mgr").value),b=document.getElementById("mjoin");
@@ -1307,7 +1338,7 @@ async function boardJoin(){
   save();
   b.disabled=true;b.textContent="Uniéndome…";
   try{
-    M.grupo=g;delete M.visto;delete M.enviado;
+    M.grupo=g;M.grupos=[g];M.vistos={};M.enviados={};
     await mToken();
     M.on=true;mSave();
     await mEnviar();
@@ -1323,12 +1354,15 @@ async function boardJoin(){
    confirmación en dos toques, y solo se da por hecho si el servidor contesta. */
 async function boardLeave(){
   const b=document.getElementById("mleave");
-  if(!b.dataset.c){b.dataset.c="1";b.textContent="¿Seguro? Se borra tu fila";b.style.color="var(--bad)";return;}
+  if(!b.dataset.c){b.dataset.c="1";b.textContent=M.grupos.length>1?"¿Seguro? Sales de tus "+M.grupos.length+" grupos":"¿Seguro? Se borra tu fila";b.style.color="var(--bad)";return;}
   b.disabled=true;b.textContent="Borrando…";
   try{
     const tok=await mToken();
-    const r=await mPide(mUrl(M.grupo+"/"+M.uid,tok),{method:"DELETE"});
-    if(!r.ok)throw new Error("baja");
+    for(const g of M.grupos.slice()){                      // fuera de todos: se van borrando uno a uno
+      const r=await mPide(mUrl(g+"/"+M.uid,tok),{method:"DELETE"});
+      if(!r.ok)throw new Error("baja");
+      M.grupos=M.grupos.filter(x=>x!==g);if(M.grupos.length)M.grupo=M.grupos[0];mSave();
+    }
     mPide(M_BAJA+MARCADOR.key,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({idToken:tok})}).catch(function(){});
     M={};try{localStorage.removeItem(MK);}catch(e){}
     toast("Hecho: tu fila está borrada");
