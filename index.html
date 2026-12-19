@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0C1B2A">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-180-v6.png">
+<link rel="apple-touch-icon" href="icon-180-v7.png">
 <title>TAVI · Tarjetero de vocabulario</title>
 <style>
 :root{
@@ -121,6 +121,10 @@ h2{font-family:var(--disp);font-weight:500;letter-spacing:.14em;text-transform:u
 .weekbig i{width:30px;height:30px;border-radius:8px;border:1px solid var(--line)}
 .weekbig i.on{background:var(--brass);border-color:var(--brass)}
 .weekbig .hoy{color:var(--ivory)}
+.namefield{display:block;margin:0 0 14px}
+.namefield input{display:block;width:100%;margin-top:8px;min-height:50px;padding:12px 14px;background:var(--ink);border:1px solid var(--line);
+  border-radius:12px;color:var(--ivory);font-family:var(--body);font-size:17px}
+.namefield input::placeholder{color:#4d6c88}
 .sharebox{display:block;width:100%;margin:0 0 14px;padding:14px;background:var(--ink);border:1px dashed var(--line);border-radius:12px;
   color:var(--ivory);font-family:var(--body);font-size:15px;line-height:1.55;resize:none}
 .version{text-align:center;font-family:var(--disp);font-size:9px;letter-spacing:.12em;line-height:2;text-transform:uppercase;color:var(--line);margin-top:24px}
@@ -492,7 +496,7 @@ const KEY="bitacora-slp-v1";
    service worker sube en la misma entrega.
    Nota: hasta la 3.9 la app llevó solo dos números, saltándose esta norma. El
    tercero arranca aquí; los números ya publicados no se reescriben. */
-const VERSION="3.9.9";
+const VERSION="3.9.10";
 let S;
 /* Todas las fichas puntúan igual. Hasta la v3.9.2 las expresiones de 4+ palabras
    valían el doble; se quitó porque casi todas se forman con palabras simples
@@ -796,7 +800,7 @@ function weekText(){
   const w=weekData(),a=w.dias[0].k.split("-"),b=w.dias[6].k.split("-");
   const mes=x=>MESES[parseInt(x[1],10)-1];
   const rango=parseInt(a[2],10)+(a[1]!==b[1]?" "+mes(a):"")+"–"+parseInt(b[2],10)+" "+mes(b);
-  const L=["TAVI · "+rango,
+  const L=["TAVI · "+(S.nombre?S.nombre+" · ":"")+rango,
     w.dias.map(x=>x.on?"🟩":"⬜").join("")+" "+w.act+"/7 días",
     "🔥 Racha: "+S.streak+(S.streak===1?" día":" días"),
     "⭐ "+w.p+(w.p===1?" punto":" puntos")+" esta semana · "+S.pts+" en total"];
@@ -814,9 +818,19 @@ function weekView(){
     <div class="weekbig">${w.dias.map(d=>'<div class="'+(d.hoy?"hoy":"")+'"><i class="'+(d.on?"on":"")+'"></i>'+d.letra+'</div>').join("")}</div>
     <div class="actrow" style="margin:18px 0 0"><b>${w.act}<span style="font-size:18px;color:var(--faded)"> de 7</span></b><span class="lvltxt">días con estudio</span></div>
   </div>
+  <label class="namefield"><span class="lvltxt">Tu nombre (opcional)</span>
+    <input type="text" id="nom" maxlength="24" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Para que se sepa de quién es" value="${esc(S.nombre||"")}" oninput="setName(this.value)" onchange="save()"></label>
   <textarea id="wk" class="sharebox" readonly rows="${weekText().split("\n").length}">${esc(weekText())}</textarea>
   <div class="row"><button class="primary" onclick="shareWeek()">Compartir</button><button class="ghost" onclick="copyWeek()">Copiar</button></div>
-  <p class="hint">Solo salen estas cifras, y solo cuando pulsas Compartir.</p>`+backBtn();
+  <p class="hint">Solo sale lo que ves en el recuadro, y solo cuando pulsas Compartir.</p>`+backBtn();
+}
+/* El nombre es opcional y solo sirve para firmar lo que se comparte. Se guarda en
+   el móvil con el resto del progreso y viaja en la copia de seguridad. Al teclear
+   se actualiza el texto de abajo sin repintar la pantalla, para no perder el foco. */
+function setName(v){
+  const n=String(v||"").replace(/\s+/g," ").trim().slice(0,24);
+  if(n)S.nombre=n; else delete S.nombre;
+  const ta=document.getElementById("wk"); if(ta)ta.value=weekText();
 }
 function shareWeek(){
   if(navigator.share){navigator.share({text:weekText()}).catch(function(){});return;}
@@ -1335,7 +1349,7 @@ function trainGot(){
 function newCards(){
   const p=S.cards.filter(c=>c.st==="pending");
   if(!p.length){
-    app.innerHTML='<div class="empty">No quedan palabras pendientes.<br>Pídeme una tanda nueva y la importas en Datos.</div>'+backBtn();
+    app.innerHTML='<div class="empty">No quedan palabras pendientes.<br>Cuando se publique vocabulario nuevo, aparecerá aquí.</div>'+backBtn();
     return;
   }
   const c=p[0];
@@ -1378,25 +1392,18 @@ function dataView(){
   </div>
   <div class="menu"><button class="big" onclick="masteredList()"><span>Ver dominadas</span><span class="n">${done}</span></button></div>
   <h2>Copia de seguridad</h2>
-  <p class="sub">Descarga o copia el archivo completo (fichas + progreso). Guárdalo y compártemelo en el chat para seguimiento.</p>
+  <p class="sub">Descarga o copia el archivo completo (fichas y progreso) y guárdalo fuera de la app. Es lo único que te permite recuperarlo todo si cambias de móvil o borras la app.</p>
   <div class="menu" style="margin-top:10px">
     <button class="primary" onclick="exportData()">Descargar copia</button>
     <button class="ghost" onclick="copyData()">Copiar al portapapeles</button>
   </div>
   <h2>Importar</h2>
-  <p class="sub">Pega aquí una tanda nueva de fichas (te las genero yo) o una copia de seguridad completa.</p>
+  <p class="sub">Pega aquí una copia de seguridad completa para restaurarla, o una tanda nueva de fichas para añadirla.</p>
   <textarea id="imp" placeholder='[{"id":"...","en":"...","es":"...","sense":"...","ipa":"...","fen":"...","fes":"..."}]'></textarea>
   <div class="menu">
     <button class="primary" onclick="importBatch()">Añadir tanda nueva</button>
     <button class="ghost" onclick="restoreBackup()">Restaurar copia completa</button>
-  </div>
-  <h2>Historial de estudio</h2>
-  <p class="sub">Si estudiaste un día y no quedó registrado (sin conexión, en papel o solo entrenando), márcalo aquí para que cuente en la racha.</p>
-  <input type="date" id="fixday" max="${today()}" value="${today()}">
-  <div class="menu">
-    <button class="primary" onclick="markDay()">Marcar ese día como estudiado</button>
-  </div>
-  <p class="hint">Racha actual: <b style="color:var(--brass)">${streakCount()}</b> días · Días registrados: ${Object.keys(S.hist||{}).length}</p>`+backBtn();
+  </div>`+backBtn();
 }
 function masteredList(){
   const list=S.cards.filter(c=>c.st==="done");
@@ -1454,18 +1461,6 @@ function restoreBackup(){
   }catch(e){toast("Formato no válido");}
 }
 
-function markDay(){
-  const v=document.getElementById("fixday").value;
-  if(!v){toast("Elige una fecha");return;}
-  if(v>today()){toast("No se puede marcar un día futuro");return;}
-  if(!S.hist)S.hist={};
-  if(S.hist[v]){toast("Ese día ya estaba registrado");return;}
-  S.hist[v]={p:0,d:0};
-  S.streak=streakCount();
-  save();
-  toast("Día registrado · racha "+S.streak);
-  dataView();
-}
 const backBtn=()=>'<button class="back" onclick="home()">‹ Volver al panel</button>';
 const topBack=(fn)=>'<button class="back" style="padding:10px 0 4px" onclick="'+(fn||"home()")+'">‹ Volver al panel</button>';
 

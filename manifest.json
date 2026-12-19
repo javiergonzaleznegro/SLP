@@ -1,7 +1,7 @@
 {
   "name": "TAVI · Tarjetero de vocabulario",
   "short_name": "TAVI",
-  "description": "Tarjetas para aprender vocabulario de idiomas. Edición español ⇄ inglés.",
+  "description": "Tarjetas para aprender vocabulario de idiomas.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
@@ -11,18 +11,18 @@
   "theme_color": "#0C1B2A",
   "icons": [
     {
-      "src": "icon-180-v6.png",
+      "src": "icon-180-v7.png",
       "sizes": "180x180",
       "type": "image/png"
     },
     {
-      "src": "icon-512-v6.png",
+      "src": "icon-512-v7.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512-v6.png",
+      "src": "icon-512-v7-maskable.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
