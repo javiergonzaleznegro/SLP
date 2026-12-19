@@ -496,7 +496,7 @@ const KEY="bitacora-slp-v1";
    service worker sube en la misma entrega.
    Nota: hasta la 3.9 la app llevó solo dos números, saltándose esta norma. El
    tercero arranca aquí; los números ya publicados no se reescriben. */
-const VERSION="3.9.10";
+const VERSION="3.9.11";
 let S;
 /* Todas las fichas puntúan igual. Hasta la v3.9.2 las expresiones de 4+ palabras
    valían el doble; se quitó porque casi todas se forman con palabras simples
@@ -879,7 +879,7 @@ function review(){
   queue=due.map(c=>c.id);
   qTotal=queue.length;sesOk=0;sesKo=0;lastAct=null;
   if(!qTotal){
-    app.innerHTML='<div class="empty">Sin repasos pendientes.<br>El cuaderno está al día: vuelve mañana.</div>'+backBtn();
+    app.innerHTML='<div class="empty">Sin repasos pendientes.<br>El tarjetero está al día: vuelve mañana.</div>'+backBtn();
     return;
   }
   question();
@@ -1249,7 +1249,7 @@ function learningList(){
   }
   if(list.length>1)h+='<div class="menu" style="margin-top:14px"><button class="primary" onclick="trainStart()">🎯 Entrenar estas '+list.length+' fichas</button></div>';
   else h+='<br>';
-  if(!list.length)h+='<div class="empty">No hay fichas en estudio.<br>Añade palabras nuevas al cuaderno.</div>';
+  if(!list.length)h+='<div class="empty">No hay fichas en estudio.<br>Añade palabras nuevas al tarjetero.</div>';
   list.forEach(c=>{
     const seen=c.seen?'<span class="seen">'+c.seen+' 🏋️</span>':'';
     h+=`<div class="card${c.fav?" fav":""}">${levelRow(c,null,'<span class="rgt">'+seen+favBtn(c)+'</span>')}
@@ -1298,7 +1298,7 @@ function trainStart(){
 }
 function trainCard(){
   if(!tPool.length){
-    app.innerHTML='<div class="empty">Vuelta completada.<br>Sigue con las que aún se resisten o vuelve al cuaderno.</div>'+
+    app.innerHTML='<div class="empty">Vuelta completada.<br>Sigue con las que aún se resisten o vuelve al tarjetero.</div>'+
       '<div class="menu"><button class="primary" onclick="trainStart()">Otra vuelta</button></div>'+
       '<button class="back" onclick="learningList()">‹ Volver a Aprendiendo</button>';
     return;
@@ -1371,7 +1371,7 @@ function newCards(){
 }
 function startLearn(id){
   const c=byId(id);c.st="learning";
-  touchStreak();save();toast("Al cuaderno de Aprendiendo");newCards();
+  touchStreak();save();toast("Al tarjetero de Aprendiendo");newCards();
 }
 function skipCard(id){
   const i=S.cards.findIndex(c=>c.id===id);
