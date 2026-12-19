@@ -512,7 +512,7 @@ const KEY="bitacora-slp-v1";
    service worker sube en la misma entrega.
    Nota: hasta la 3.9 la app llevó solo dos números, saltándose esta norma. El
    tercero arranca aquí; los números ya publicados no se reescriben. */
-const VERSION="3.11.1";
+const VERSION="3.11.2";
 /* Marcador del grupo. Los dos datos salen del proyecto de Firebase de quien
    publica la app (no son secretos: van en cualquier web que use Firebase).
    VACÍOS = el marcador no existe: ni botón ni una sola petición a internet. */
@@ -762,10 +762,10 @@ function home(){
       <span class="mini"><i style="width:${a?a.pct:0}%"></i></span>
       <span class="cap">${a?a.activos+" de "+a.total+(a.total===1?" día":" días"):"aún sin datos"}</span>
     </button>
-    <button class="tile" onclick="weekView()">
+    <button class="tile" onclick="${mActivo()?"boardView()":"weekView()"}">
       <span class="top"><b>${S.streak}</b><span>${S.streak===1?"día de racha":"días de racha"}</span></span>
       <span class="week">${w.dias.map(d=>'<i class="'+(d.on?"on":"")+(d.hoy?" hoy":"")+'"></i>').join("")}</span>
-      <span class="cap go">${ICO.enviar}Compartir</span>
+      <span class="cap go">${ICO.enviar}${mActivo()?"Grupo":"Compartir"}</span>
     </button>
   </div>
   <fieldset class="voyage"><legend>En travesía</legend>
