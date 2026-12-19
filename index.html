@@ -114,9 +114,11 @@ h2{font-family:var(--disp);font-weight:500;letter-spacing:.14em;text-transform:u
   font-family:var(--disp);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 /* ---------- marcador del grupo ---------- */
 .board{padding:4px 16px}
-.brow,.bhead{display:grid;grid-template-columns:22px minmax(0,1fr) 58px 58px;column-gap:10px;row-gap:7px;align-items:center}
-.bhead{padding:10px 0 8px;border-bottom:1px solid var(--line);font-family:var(--disp);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faded)}
-.bhead span{text-align:right;white-space:nowrap}
+.brow,.bhead{display:grid;grid-template-columns:22px minmax(0,1fr) 58px 58px;column-gap:10px;row-gap:8px;align-items:center}
+.t4 .brow,.t4 .bhead{grid-template-columns:22px minmax(0,1fr) 72px 78px}
+.bhead{padding:4px 0 2px;border-bottom:1px solid var(--line);font-family:var(--disp);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faded)}
+.bhead span{text-align:right;white-space:nowrap;padding:12px 0 10px;cursor:pointer}
+.bhead span.on{color:var(--brass)}
 .brow{padding:13px 0;border-bottom:1px solid var(--line)}
 .brow:last-child{border-bottom:0}
 .brow .pos{text-align:center;font-family:var(--disp);font-size:18px;font-weight:600;color:var(--faded)}
@@ -124,13 +126,31 @@ h2{font-family:var(--disp);font-weight:500;letter-spacing:.14em;text-transform:u
 .brow .cifra,.brow .det{text-align:right;font-family:var(--disp);font-weight:600;white-space:nowrap}
 .brow .cifra{font-size:19px;color:var(--brass)}
 .brow .det{font-size:16px;color:var(--ivory)}
-.brow .pie{grid-column:2 / span 3;display:flex;align-items:center;gap:10px}
+.brow .pie{grid-column:2 / span 3;display:flex;align-items:center;gap:10px;min-width:0}
+.brow .pie:empty{display:none}
 .brow .week{gap:3px}
 .brow .week i{flex:0 0 13px}
 .brow .act,.brow .ago{font-size:12.5px;color:var(--faded);white-space:nowrap}
 .brow .ago{margin-left:auto}
+.bars{flex:1;min-width:0}
+.bar{display:block;height:9px;background:var(--ink);border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brass);border-radius:5px}
+.bar.b2{height:5px;margin-top:4px}
+.bar.b2 i{background:var(--faded)}
+.pipe{flex:1;min-width:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;font-size:12px;color:var(--faded)}
+.pipe span{white-space:nowrap}
+.pipe b{color:var(--ivory);font-family:var(--disp);font-size:14px;margin-left:2px}
 .brow.me .nom{color:var(--brass)}
 .brow.old .nom,.brow.old .cifra,.brow.old .det,.brow.old .pie{opacity:.6}
+.t4 .pie{flex-wrap:wrap;row-gap:5px}
+.t4 .pipe{flex:1 0 100%}
+.tabs4{gap:6px}
+.tabs4 button{flex:1;min-width:0;font-size:14px;padding:13px 2px}
+.fbar{display:grid;grid-template-columns:58px minmax(0,1fr) 44px;align-items:center;gap:10px;margin-bottom:9px;font-size:14px;color:var(--faded)}
+.fbar b{text-align:right;font-family:var(--disp);font-size:17px;color:var(--ivory)}
+.fbar .bar{height:12px;border-radius:6px} .fbar .bar.b2{height:12px;margin-top:0}
+.acierto{height:12px;border-radius:6px;overflow:hidden;background:var(--bad)}
+.acierto i{display:block;height:100%;background:var(--ok)}
 .brow{cursor:pointer}
 .kv{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
 .kv:last-of-type{border-bottom:0}
@@ -518,7 +538,7 @@ const KEY="bitacora-slp-v1";
    service worker sube en la misma entrega.
    Nota: hasta la 3.9 la app llevó solo dos números, saltándose esta norma. El
    tercero arranca aquí; los números ya publicados no se reescriben. */
-const VERSION="3.11.3";
+const VERSION="3.11.4";
 /* Marcador del grupo. Los dos datos salen del proyecto de Firebase de quien
    publica la app (no son secretos: van en cualquier web que use Firebase).
    VACÍOS = el marcador no existe: ni botón ni una sola petición a internet. */
@@ -983,21 +1003,29 @@ function alinear(f,hoy){
   if(!(k>0))k=0;
   const d=k>=7?"???????":f.d.slice(k)+"?".repeat(k);
   return {n:f.n,d:d,k:k,act:(d.match(/1/g)||[]).length,r:k<=1?f.r:0,t:f.t,yo:!!f.yo,
-    m:f.f.slice(0,7)===hoy.slice(0,7)?f.m:0,v:k<=1?f.v:-1,x:xLimpio(f.x),v7:f.v,mf:f.m,rf:f.r};
+    m:f.f.slice(0,7)===hoy.slice(0,7)?f.m:0,v:k<=1?f.v:-1,x:xLimpio(f.x),v7:f.v,mf:f.m,rf:f.r,f:f.f,d0:f.d};
 }
-/* Tres clasificaciones, cada una con dos cifras a la vista:
+/* Cuatro pestañas, cada una con dos cifras a la vista:
    «r» RITMO: tarjetas al día en los últimos 7 días y en global;
-   «s» RACHA: racha, últimos 7 días y porcentaje de días en global;
-   «m» PUNTOS: los del mes y los totales.
-   Manda la primera cifra; la segunda desempata.
+   «s» RACHA: racha y porcentaje de días, con los últimos 7 días debajo;
+   «m» PUNTOS: los del mes y los totales;
+   «t» TRAVESÍA: fichas en travesía y dominadas, con el reparto por fases.
+   Manda la columna que se toque (por defecto la primera); la otra desempata.
    Quien lleva un mes sin dar señales no sale. */
 let bTab="r",bL=[],bEstado="ok";
-function boardRows(filas,hoy,tab){
-  const L=filas.filter(filaValida).map(f=>alinear(f,hoy)),nom=(a,b)=>a.n.localeCompare(b.n,"es");
-  const rg=x=>(x.x&&x.x.vd)?x.x.vt/x.x.vd:0, pd=x=>(x.x&&x.x.at)?x.x.ac/x.x.at:0;
-  const ord=tab==="m"?(a,b)=>b.m-a.m||b.t-a.t||nom(a,b):tab==="r"?(a,b)=>b.v-a.v||rg(b)-rg(a)||nom(a,b):(a,b)=>b.r-a.r||b.act-a.act||pd(b)-pd(a)||nom(a,b);
+const bCol={r:0,s:0,m:0,t:0};
+const B_VAL={
+  r:[x=>x.v,x=>(x.x&&x.x.vd)?x.x.vt/x.x.vd:-1],
+  s:[x=>(x.k>1?-1:x.r)*8+x.act,x=>(x.x&&x.x.at)?x.x.ac/x.x.at:-1],
+  m:[x=>x.m,x=>x.t],
+  t:[x=>x.x?x.x.t1+x.x.t7+x.x.t30:-1,x=>x.x?x.x.dm:-1]
+};
+function boardRows(filas,hoy,tab,col){
+  const L=filas.filter(filaValida).map(f=>alinear(f,hoy)),V=B_VAL[tab]||B_VAL.s,c=col?1:0;
+  const ord=(a,b)=>V[c](b)-V[c](a)||V[1-c](b)-V[1-c](a)||a.n.localeCompare(b.n,"es");
   return {viejas:L.filter(x=>x.k>=30).length,L:L.filter(x=>x.k<30).sort(ord)};
 }
+function boardSort(c){bCol[bTab]=c;boardPaint(bEstado);}
 function boardTab(t){bTab=t;boardPaint(bEstado);}
 
 /* --- red: todo con límite de tiempo y sin caché --- */
@@ -1091,62 +1119,89 @@ function boardPaint(estado){
   /* Mi fila sale siempre de este móvil, así va al día aunque no haya conexión. */
   const mia=Object.assign(miFila(),{yo:true});
   const base=((M.visto&&M.visto.filas)||[]).filter(f=>!f.yo);
-  const R=boardRows(mia.n?base.concat([mia]):base,today(),bTab);
+  const R=boardRows(mia.n?base.concat([mia]):base,today(),bTab,bCol[bTab]);
   bL=R.L;bEstado=estado;
   const dec=v=>v.toFixed(1).replace(".",",").replace(",0","");
   const MES=MESES[new Date().getMonth()];
-  const cab=bTab==="m"?[MES,"Total"]:bTab==="r"?["7 días","Global"]:["Racha","% días"];
+  const cab=bTab==="m"?[MES,"Total"]:bTab==="r"?["7 días","Global"]:bTab==="t"?["Travesía","Dominadas"]:["Racha","% días"];
+  /* Barras: en RITMO las dos comparten escala (son la misma unidad, así se ve si
+     la semana va por encima o por debajo de lo habitual); en PUNTOS cada una
+     tiene la suya, porque el total siempre es mucho mayor que el mes. */
+  const num=bTab==="r"?[x=>Math.max(0,x.v)/7,x=>(x.x&&x.x.vd)?x.x.vt/x.x.vd:0]:[x=>x.m,x=>x.t];
+  const m1=Math.max(1e-9,...R.L.map(num[0])),m2=Math.max(1e-9,...R.L.map(num[1])),mc=Math.max(m1,m2);
+  const pc=(v,mx)=>Math.max(v>0?3:0,Math.round(v/mx*100));
   const fila=(x,i)=>{
     const g=x.x;
-    const c1=bTab==="m"?x.m:bTab==="r"?(x.v<0?"–":dec(x.v/7)):(x.k>1?"–":x.r);
-    const c2=bTab==="m"?x.t:bTab==="r"?((g&&g.vd)?dec(g.vt/g.vd):"–"):((g&&g.at)?Math.round(g.ac/g.at*100)+"%":"–");
-    /* Segundo renglón: en RACHA, los últimos 7 días; en cualquier pestaña, el aviso de fila atrasada. */
-    const dias=bTab==="s"?'<span class="week">'+x.d.split("").map(c=>'<i class="'+(c==="1"?"on":c==="?"?"nd":"")+'"></i>').join("")+'</span><small class="act">'+x.act+'/7</small>':"";
+    const c1=bTab==="m"?x.m:bTab==="r"?(x.v<0?"–":dec(x.v/7)):bTab==="t"?(g?g.t1+g.t7+g.t30:"–"):(x.k>1?"–":x.r);
+    const c2=bTab==="m"?x.t:bTab==="r"?((g&&g.vd)?dec(g.vt/g.vd):"–"):bTab==="t"?(g?g.dm:"–"):((g&&g.at)?Math.round(g.ac/g.at*100)+"%":"–");
+    /* Segundo renglón: lo que se ve de un vistazo en cada pestaña. */
+    const vis=bTab==="s"?'<span class="week">'+x.d.split("").map(c=>'<i class="'+(c==="1"?"on":c==="?"?"nd":"")+'"></i>').join("")+'</span><small class="act">'+x.act+'/7</small>'
+      :bTab==="t"?(g?'<span class="pipe"><span>1 día <b>'+g.t1+'</b></span><span>1 semana <b>'+g.t7+'</b></span><span>1 mes <b>'+g.t30+'</b></span><span>retención <b>'+g.tr+'</b></span></span>':"")
+      :'<span class="bars"><span class="bar"><i style="width:'+pc(num[0](x),bTab==="r"?mc:m1)+'%"></i></span><span class="bar b2"><i style="width:'+pc(num[1](x),bTab==="r"?mc:m2)+'%"></i></span></span>';
     const ago=x.k>1?'<small class="ago">hace '+x.k+' días</small>':"";
     return '<div class="brow'+(x.yo?" me":"")+(x.k>1?" old":"")+'" onclick="boardPerson('+i+')"><span class="pos">'+(i+1)+'</span>'+
     '<b class="nom">'+esc(x.n)+(x.yo?" · tú":"")+'</b><b class="cifra">'+c1+'</b><b class="det">'+c2+'</b>'+
-    ((dias||ago)?'<span class="pie">'+dias+ago+'</span>':"")+'</div>';};
+    '<span class="pie">'+vis+ago+'</span></div>';};
   const lema=bTab==="m"?"Puntos ganados este mes y desde el principio."
     :bTab==="r"?"Tarjetas vistas al día, de media: en los últimos 7 días y desde que empezó."
+    :bTab==="t"?"Fichas esperando su comprobación, por fases, y las ya dominadas."
     :"Días seguidos estudiando, los últimos 7 días (hoy a la derecha) y qué parte de todos los días estudia.";
+  const cabeza='<div class="bhead"><span></span><span></span>'+[0,1].map(c=>'<span class="'+(bCol[bTab]===c?"on":"")+'" onclick="boardSort('+c+')">'+cab[c]+(bCol[bTab]===c?" ▾":"")+'</span>').join("")+'</div>';
   const st=estado==="cargando"?"Actualizando…"
     :estado==="ok"?"Actualizado ahora mismo."
     :(M.visto?"Sin conexión: esto es lo último que bajé, "+mHace(M.visto.t)+".":"Sin conexión: aún no he podido bajar el marcador.");
   app.innerHTML=topBack()+`<h2 style="margin-top:6px">Marcador del grupo</h2>
   <p class="sub"><b style="color:var(--ivory)">${esc(grupoNombre(M.grupo))}</b> · ${R.L.length} ${R.L.length===1?"persona":"personas"}</p>
-  <div class="row" style="margin:14px 0 10px">
-    <button class="${bTab==="r"?"primary":"ghost"}" style="flex:1" onclick="boardTab('r')">Ritmo</button>
-    <button class="${bTab==="s"?"primary":"ghost"}" style="flex:1" onclick="boardTab('s')">Racha</button>
-    <button class="${bTab==="m"?"primary":"ghost"}" style="flex:1" onclick="boardTab('m')">Puntos</button>
+  <div class="row tabs4" style="margin:14px 0 10px">
+    <button class="${bTab==="r"?"primary":"ghost"}" onclick="boardTab('r')">Ritmo</button>
+    <button class="${bTab==="s"?"primary":"ghost"}" onclick="boardTab('s')">Racha</button>
+    <button class="${bTab==="m"?"primary":"ghost"}" onclick="boardTab('m')">Puntos</button>
+    <button class="${bTab==="t"?"primary":"ghost"}" onclick="boardTab('t')">Travesía</button>
   </div>
   <p class="hint" style="margin:0 0 10px">${lema}</p>
-  <div class="card board" id="mbd">${R.L.length?'<div class="bhead"><span></span><span></span><span>'+cab[0]+'</span><span>'+cab[1]+'</span></div>'+R.L.map(fila).join(""):'<div class="empty">Todavía no hay nadie.</div>'}</div>
+  <div class="card board${bTab==="t"?" t4":""}" id="mbd">${R.L.length?cabeza+R.L.map(fila).join(""):'<div class="empty">Todavía no hay nadie.</div>'}</div>
   <p class="hint" id="mst" style="margin:0 0 14px">${st}${R.viejas?" "+R.viejas+(R.viejas===1?" persona lleva":" personas llevan")+" más de un mes sin dar señales y no "+(R.viejas===1?"sale":"salen")+".":""}</p>
   <button class="ghost" onclick="boardView()">Actualizar</button>
-  <p class="hint">Manda la primera columna. Toca a alguien para ver su ficha. Tu fila se envía sola cuando estudias con conexión.</p>
+  <p class="hint">Toca el nombre de una columna para ordenar por ella, y a una persona para ver su ficha. Tu fila se envía sola cuando estudias con conexión.</p>
   <button class="helplink" id="mleave" onclick="boardLeave()">Dejar de compartir</button>`+backBtn();
 }
 /* La ficha: todo lo que esa persona envió la última vez, tal cual. Es una foto de
-   ese día, así que arriba dice de cuándo es. */
+   ese día, así que arriba dice de cuándo es. Se dibuja con las mismas piezas que
+   la portada y Progreso: casillas, cuadros de la semana, barras y la travesía
+   en su recuadro de siempre. */
 function boardPerson(i){
   const p=bL[i]; if(!p)return;
-  const x=p.x,dec=v=>(v/7).toFixed(1).replace(".",",").replace(",0","");
-  const kv=(a,b)=>'<div class="kv"><span>'+a+'</span><b>'+b+'</b></div>';
+  const x=p.x,dec=v=>v.toFixed(1).replace(".",",").replace(",0","");
   const cuando=p.k===0?"Datos de hoy.":p.k===1?"Datos de ayer.":"Datos de hace "+p.k+" días: es lo último que envió.";
-  const rep=x?x.ok+x.ko:0;
+  const rep=x?x.ok+x.ko:0,pa=rep?Math.round(x.ok/rep*100):0;
+  const r7=p.v7/7,rg=(x&&x.vd)?x.vt/x.vd:0,mr=Math.max(r7,rg,1e-9);
   const desde=x&&x.ad?(function(){const t=String(x.ad);return parseInt(t.slice(6),10)+" "+MESES[parseInt(t.slice(4,6),10)-1]+" "+t.slice(0,4);})():"";
-  app.innerHTML='<button class="back" style="padding:10px 0 4px" onclick="boardPaint(bEstado)">‹ Volver al marcador</button>'+
-  '<h2 style="margin-top:6px">'+esc(p.n)+(p.yo?" · tú":"")+'</h2><p class="sub">'+cuando+'</p>'+
-  '<div class="stats" style="margin-top:14px"><div class="stat"><b style="color:var(--brass)">'+dec(p.v7)+'</b><span>Tarjetas al día</span></div>'+
-    '<div class="stat"><b style="color:var(--brass)">'+(rep?Math.round(x.ok/rep*100)+"%":"–")+'</b><span>Acierto</span></div>'+
-    '<div class="stat"><b>'+p.rf+'</b><span>Racha días</span></div></div>'+
-  (x?'<div class="card"><p class="lvltxt">Ritmo</p>'+kv("Tarjetas al día, últimos 7 días",dec(p.v7))+kv("Tarjetas al día, global",x.vd?(x.vt/x.vd).toFixed(1).replace(".",",").replace(",0",""):"–")+kv("Vistas en 7 días",p.v7)+kv("Vistas en total",x.vt)+kv("Vistas ese día",x.vh)+
-      kv("Acierto en repasos, 30 días",rep?x.ok+" de "+rep:"sin repasos")+kv("Repasos pendientes ese día",x.du)+'</div>'+
-    '<div class="card"><p class="lvltxt">Puntos</p>'+kv("Esa semana",x.ps)+kv("Ese mes",p.mf)+kv("En total",p.t)+'</div>'+
-    '<div class="card"><p class="lvltxt">Constancia</p>'+kv("Días de los últimos 7",(p.d.match(/1/g)||[]).length+" de 7")+kv("Racha",p.rf+(p.rf===1?" día":" días"))+kv("Racha récord",x.rm+(x.rm===1?" día":" días"))+
-      kv("Días con estudio",x.at?Math.round(x.ac/x.at*100)+"% · "+x.ac+" de "+x.at:"–")+(desde?'<p class="hint">Cuenta desde el '+desde+'.</p>':"")+'</div>'+
-    '<div class="card"><p class="lvltxt">Travesía</p>'+kv("Aprendiendo",x.ap)+kv("1 día",x.t1)+kv("1 semana",x.t7)+kv("1 mes",x.t30)+kv("Retención",x.tr)+kv("Dominadas",x.dm)+kv("Sin empezar",x.pe)+
-      '<p class="hint">Cuántas fichas tiene en cada fase. Cuáles son no se envía.</p></div>'
+  const tot=x?x.ap+x.t1+x.t7+x.t30+x.dm+x.pe:0,emp=x?tot-x.pe:0,pd=(x&&x.at)?Math.round(x.ac/x.at*100):0;
+  const barra=(rot,val,pct,cls)=>'<div class="fbar"><span>'+rot+'</span><span class="bar'+(cls||"")+'"><i style="width:'+Math.max(val>0?3:0,Math.round(pct))+'%"></i></span><b>'+val+'</b></div>';
+  const tile=(v,r,oro)=>'<div class="stat"><b'+(oro?' style="color:var(--brass)"':"")+'>'+v+'</b><span>'+r+'</span></div>';
+  /* los 7 cuadros son los de SU última semana enviada, con la letra de cada día */
+  const semana=p.d0.split("").map(function(c,j){const d=new Date(p.f+"T12:00:00");d.setDate(d.getDate()-(6-j));
+    return '<div class="'+(j===6?"hoy":"")+'"><i class="'+(c==="1"?"on":"")+'"></i>'+DIAS[d.getDay()]+'</div>';}).join("");
+  const volver='<button class="back" style="padding:10px 0 4px" onclick="boardPaint(bEstado)">‹ Volver al marcador</button>';
+  app.innerHTML=volver+'<h2 style="margin-top:6px">'+esc(p.n)+(p.yo?" · tú":"")+'</h2><p class="sub">'+cuando+'</p>'+
+  '<div class="stats" style="margin-top:14px">'+tile(dec(r7),"Tarjetas al día",1)+tile(p.rf,"Racha días",0)+tile(p.t,"Puntos",1)+'</div>'+
+  (x?'<div class="card"><p class="lvltxt" style="margin-bottom:12px">Ritmo · tarjetas al día</p>'+
+      barra("7 días",dec(r7),r7/mr*100)+barra("Global",x.vd?dec(rg):"–",rg/mr*100," b2")+
+      '<p class="hint">'+p.v7+' vistas en 7 días · '+x.vt+' en total · '+x.vh+' ese día.</p>'+
+      '<p class="lvltxt" style="margin:16px 0 8px">Acierto en repasos · 30 días</p>'+
+      (rep?'<div class="acierto"><i style="width:'+pa+'%"></i></div><p class="hint"><b style="color:var(--ivory)">'+pa+'%</b> · '+x.ok+' de '+rep+' sabidas. Repasos pendientes ese día: '+x.du+'.</p>'
+          :'<p class="hint">Sin repasos contestados todavía. Repasos pendientes ese día: '+x.du+'.</p>')+'</div>'+
+    '<div class="card"><p class="lvltxt" style="margin-bottom:14px">Constancia</p><div class="weekbig">'+semana+'</div>'+
+      '<div class="stats" style="margin:16px 0 14px">'+tile(p.rf,"Racha",0)+tile(x.rm,"Récord",0)+tile(x.at?pd+"%":"–","De los días",1)+'</div>'+
+      '<div class="barwrap"><i style="width:'+pd+'%"></i></div>'+
+      '<p class="hint">'+(x.at?x.ac+" de "+x.at+" días con estudio"+(desde?", desde el "+desde:"")+".":"Aún sin días registrados.")+'</p></div>'+
+    '<div class="card"><p class="lvltxt" style="margin-bottom:4px">Puntos</p>'+
+      '<div class="stats" style="margin:10px 0 2px">'+tile(x.ps,"Esa semana",0)+tile(p.mf,"Ese mes",1)+tile(p.t,"Total",0)+'</div></div>'+
+    '<div class="card"><p class="lvltxt" style="margin-bottom:4px">Fichas</p>'+
+      '<div class="stats" style="margin:10px 0 4px">'+tile(x.ap,"Aprendiendo",0)+tile(x.dm,"Dominadas",1)+tile(x.pe,"Sin empezar",0)+'</div>'+
+      '<fieldset class="voyage"><legend>En travesía</legend><span>1 día <b>'+x.t1+'</b></span><span>1 semana <b>'+x.t7+'</b></span><span>1 mes <b>'+x.t30+'</b></span><span>retención <b>'+x.tr+'</b></span></fieldset>'+
+      '<div class="barwrap" style="margin-top:16px"><i style="width:'+(tot?Math.round(emp/tot*100):0)+'%"></i></div>'+
+      '<p class="hint">'+emp+' de '+tot+' fichas empezadas. Cuántas tiene en cada fase; cuáles son no se envía.</p></div>'
    :'<div class="card"><p class="sub">Esta persona aún no ha enviado su ficha completa.</p></div>')+
   '<button class="back" onclick="boardPaint(bEstado)">‹ Volver al marcador</button>';
   window.scrollTo(0,0);
