@@ -144,6 +144,12 @@ h2{font-family:var(--disp);font-weight:500;letter-spacing:.14em;text-transform:u
 .brow.old .nom,.brow.old .cifra,.brow.old .det,.brow.old .pie{opacity:.6}
 .t4 .pie{flex-wrap:wrap;row-gap:5px}
 .t4 .pipe{flex:1 0 100%}
+.packtop{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.packn{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--ink);border:1px solid var(--brass);color:var(--brass);font-family:var(--disp);font-size:14px;font-weight:600}
+.packico{flex:none;font-size:26px;line-height:1}
+.packlang{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.packlang .flags{font-size:19px;line-height:1.1;white-space:nowrap}
+.packtop .favbtn{margin:-10px -10px -10px 0}
 .tabs4{gap:6px}
 .tabs4 button{flex:1;min-width:0;font-size:14px;padding:13px 2px}
 .fbar{display:grid;grid-template-columns:58px minmax(0,1fr) 44px;align-items:center;gap:10px;margin-bottom:9px;font-size:14px;color:var(--faded)}
@@ -569,7 +575,7 @@ const KEY="bitacora-slp-v1";
    service worker sube en la misma entrega.
    Nota: hasta la 3.9 la app llevó solo dos números, saltándose esta norma. El
    tercero arranca aquí; los números ya publicados no se reescriben. */
-const VERSION="3.11.5";
+const VERSION="3.11.6";
 /* Marcador del grupo. Los dos datos salen del proyecto de Firebase de quien
    publica la app (no son secretos: van en cualquier web que use Firebase).
    VACÍOS = el marcador no existe: ni botón ni una sola petición a internet. */
@@ -1806,8 +1812,8 @@ function trainGot(){
    actividad son de la persona y suman de todos.
    Para añadir un paquete: una línea aquí y sus fichas en SEED con su pk. */
 const PACKS=[
-  {nombre:"Inglés · SLP 3",id:"en",par:"Inglés → español",nota:"Palabras y expresiones para el nivel 3 del SLP."},
-  {nombre:"Vocabulario técnico náutico",id:"nau",par:"Inglés → español",nota:"Inglés marítimo de nivel SLP 3 / C1: el barco, navegación, máquinas, averías, carga, remolque y comunicaciones."}
+  {nombre:"Inglés · SLP 3",id:"en",ico:"📘",b1:"🇬🇧",b2:"🇪🇸",par:"Inglés ⇄ español",nota:"Palabras y expresiones para el nivel 3 del SLP."},
+  {nombre:"Vocabulario técnico náutico",id:"nau",ico:"⚓",b1:"🇬🇧",b2:"🇪🇸",par:"Inglés ⇄ español",nota:"Inglés marítimo de nivel SLP 3 / C1: el barco, navegación, máquinas, averías, carga, remolque y comunicaciones."}
 ];
 const packOf=c=>c.pk||PACKS[0].id;
 let curPk=PACKS[0].id;
@@ -1816,12 +1822,28 @@ function packStats(id){
   return {total:L.length,pend:n(c=>c.st==="pending"),apr:n(c=>c.st==="learning"),
           trav:n(c=>!!LV[c.st]),dom:n(c=>c.st==="done")};
 }
+/* Paquetes favoritos: como las palabras del día, pero para mazos. Se guardan con el
+   progreso (S.pkFav) y salen siempre arriba; el número de cada paquete es fijo,
+   el de su orden de publicación, para poder nombrarlo sin dudas. */
+const packFav=id=>(S.pkFav||[]).includes(id);
+function togglePackFav(id,ev){
+  if(ev)ev.stopPropagation();
+  const L=S.pkFav||(S.pkFav=[]),i=L.indexOf(id);
+  if(i>=0)L.splice(i,1);else L.push(id);
+  if(!L.length)delete S.pkFav;
+  save();packsView();
+}
+const packOrder=()=>PACKS.map((k,i)=>({k:k,n:i+1})).sort((a,b)=>(packFav(b.k.id)-packFav(a.k.id))||a.n-b.n);
 function packsView(){
   app.innerHTML=topBack()+`<h2 style="margin-top:6px">Paquetes de palabras</h2>
-  <p class="sub">Elige de dónde quieres añadir palabras nuevas.</p>
-  <div class="man" style="margin-top:14px">${PACKS.map(function(k){
-    const e=packStats(k.id),emp=e.total-e.pend,pct=e.total?Math.round(emp/e.total*100):0;
-    return `<div class="card"><p class="lvltxt">${esc(k.par)}</p><h3>${esc(k.nombre)}</h3>
+  <p class="sub">Elige de dónde quieres añadir palabras nuevas. Con la ★ pones arriba los que estás estudiando.</p>
+  <div class="man" style="margin-top:14px">${packOrder().map(function(o){
+    const k=o.k,e=packStats(k.id),emp=e.total-e.pend,pct=e.total?Math.round(emp/e.total*100):0,f=packFav(k.id);
+    return `<div class="card pack${f?" fav":""}">
+      <div class="packtop"><span class="packn">${o.n}</span><span class="packico">${k.ico||"📦"}</span>
+        <span class="packlang"><span class="flags">${k.b1||""} ⇄ ${k.b2||""}</span><span class="lvltxt">${esc(k.par)}</span></span>
+        <button class="favbtn${f?" on":""}" onclick="togglePackFav('${k.id}',event)" aria-pressed="${f?"true":"false"}" aria-label="${f?"Quitar de favoritos":"Marcar como favorito"}">${f?"★":"☆"}</button></div>
+      <h3>${esc(k.nombre)}</h3>
       <p style="color:var(--faded)">${esc(k.nota)}</p>
       <div class="barwrap" style="margin:12px 0 8px"><i style="width:${pct}%"></i></div>
       <p class="hint" style="margin:0 0 14px">${emp} de ${e.total} empezadas · ${e.apr} aprendiendo · ${e.trav} en travesía · ${e.dom} dominadas</p>
