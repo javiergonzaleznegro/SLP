@@ -110,9 +110,6 @@ h2{font-family:var(--disp);font-weight:500;letter-spacing:.14em;text-transform:u
 .man ul{margin:0 0 10px 18px}
 .man li{margin-bottom:7px}
 .man b{color:var(--brass);font-weight:600}
-.first{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:16px 0 0;min-height:52px;padding:12px 16px;
-  background:rgba(201,160,99,.08);border:1px dashed var(--brass);color:var(--ivory);font-size:15px;text-align:left}
-.first b{color:var(--brass);font-weight:600}
 .helplink{display:block;width:100%;margin:14px 0 0;min-height:48px;background:transparent;color:var(--faded);
   font-family:var(--disp);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 /* ---------- marcador del grupo ---------- */
@@ -515,7 +512,7 @@ const KEY="bitacora-slp-v1";
    service worker sube en la misma entrega.
    Nota: hasta la 3.9 la app llevó solo dos números, saltándose esta norma. El
    tercero arranca aquí; los números ya publicados no se reescriben. */
-const VERSION="3.10.0";
+const VERSION="3.11.0";
 /* Marcador del grupo. Los dos datos salen del proyecto de Firebase de quien
    publica la app (no son secretos: van en cualquier web que use Firebase).
    VACÍOS = el marcador no existe: ni botón ni una sola petición a internet. */
@@ -749,10 +746,7 @@ function home(){
   /* El peldaño encendido es lo que toca ahora: repasar si hay repasos; si no,
      estudiar lo que está en curso; si no hay nada en curso, añadir palabras. */
   const now=due?3:learning?2:pending?1:0;
-  /* Quien abre la app por primera vez (sin historial y sin ninguna ficha empezada)
-     ve arriba la puerta al manual. En cuanto estudia algo, desaparece. */
-  const nuevo=!Object.keys(S.hist||{}).length&&S.cards.every(c=>c.st==="pending");
-  app.innerHTML=`${nuevo?'<button class="first" onclick="helpView()"><span>¿Primera vez? <b>Mira cómo funciona</b></span><span>›</span></button>':""}
+  app.innerHTML=`
   <div class="gauge"><div class="dial" onclick="progressView('d')" style="cursor:pointer">
     <svg viewBox="0 0 190 190">
       <circle cx="95" cy="95" r="88" fill="none" stroke="#24405A" stroke-width="1.5"/>
@@ -780,7 +774,7 @@ function home(){
   <div class="stairs">
     <div class="stair s3"><button class="big${now===3?" now":""}" onclick="review()"><span>Repasar hoy</span><span class="n">${due}</span></button><i class="rise"></i></div>
     <div class="stair s2"><button class="big${now===2?" now":""}" onclick="learningList()"><span>Tarjetero · Aprendiendo</span><span class="n">${learning}</span></button><i class="rise"></i></div>
-    <div class="stair s1"><button class="big${now===1?" now":""}" onclick="newCards()"><span>Añadir palabras nuevas</span><span class="n">${pending}</span></button></div>
+    <div class="stair s1"><button class="big${now===1?" now":""}" onclick="packsView()"><span>Añadir palabras nuevas</span><span class="n">${pending}</span></button></div>
   </div>
   <div class="tools">
     <button onclick="searchView()">${ICO.buscar}<span>Buscar</span></button>
@@ -806,6 +800,7 @@ function helpView(){
   <h2 style="margin-top:6px">Cómo funciona</h2>
   <p class="sub" style="margin-bottom:16px">TAVI te enseña vocabulario con fichas y te lo vuelve a preguntar justo cuando empiezas a olvidarlo. Cada ficha es un significado: una palabra con tres significados son tres fichas.</p>
   <div class="card"><p class="lvltxt">Paso 1</p><h3>Añadir palabras nuevas</h3>
+    <p>Primero eliges el <b>paquete</b> (el mazo de un idioma o un tema); después TAVI te va presentando sus fichas.</p>
     <p>Te presenta una ficha: la palabra, su pronunciación (<b>▶ Escuchar</b> la dice en voz alta), una frase de ejemplo y la traducción.</p>
     <p>Con <b>Empezar a estudiarla</b> pasa a tu tarjetero. Con <b>Más tarde</b> la dejas para otro día.</p></div>
   <div class="card"><p class="lvltxt">Paso 2</p><h3>Tarjetero · Aprendiendo</h3>
@@ -1691,15 +1686,47 @@ function trainGot(){
 }
 
 /* ---------- NUEVAS ---------- */
-function newCards(){
-  const p=S.cards.filter(c=>c.st==="pending");
+/* ---------- PAQUETES ----------
+   Un paquete es un mazo con nombre e idioma. Cada ficha pertenece a uno (campo
+   pk; las que no lo llevan son del primero, que es el mazo de inglés con el
+   que nació la app). El progreso se ve por paquete; los puntos, la racha y la
+   actividad son de la persona y suman de todos.
+   Para añadir un paquete: una línea aquí y sus fichas en SEED con su pk. */
+const PACKS=[
+  {nombre:"Inglés · SLP 3",id:"en",par:"Inglés → español",nota:"Palabras y expresiones para el nivel 3 del SLP."}
+];
+const packOf=c=>c.pk||PACKS[0].id;
+let curPk=PACKS[0].id;
+function packStats(id){
+  const L=S.cards.filter(c=>packOf(c)===id),n=f=>L.filter(f).length;
+  return {total:L.length,pend:n(c=>c.st==="pending"),apr:n(c=>c.st==="learning"),
+          trav:n(c=>!!LV[c.st]),dom:n(c=>c.st==="done")};
+}
+function packsView(){
+  app.innerHTML=topBack()+`<h2 style="margin-top:6px">Paquetes de palabras</h2>
+  <p class="sub">Elige de dónde quieres añadir palabras nuevas.</p>
+  <div class="man" style="margin-top:14px">${PACKS.map(function(k){
+    const e=packStats(k.id),emp=e.total-e.pend,pct=e.total?Math.round(emp/e.total*100):0;
+    return `<div class="card"><p class="lvltxt">${esc(k.par)}</p><h3>${esc(k.nombre)}</h3>
+      <p style="color:var(--faded)">${esc(k.nota)}</p>
+      <div class="barwrap" style="margin:12px 0 8px"><i style="width:${pct}%"></i></div>
+      <p class="hint" style="margin:0 0 14px">${emp} de ${e.total} empezadas · ${e.apr} aprendiendo · ${e.trav} en travesía · ${e.dom} dominadas</p>
+      <button class="primary" onclick="newCards('${k.id}')"${e.pend?"":" disabled"}>${e.pend?"Añadir palabras · quedan "+e.pend:"Paquete completo"}</button></div>`;}).join("")}</div>
+  <p class="hint">Cuando haya más paquetes, de otros idiomas o temas, aparecerán aquí. Tus puntos y tu racha cuentan lo de todos.</p>`+backBtn();
+  window.scrollTo(0,0);
+}
+function newCards(pk){
+  if(pk)curPk=pk;
+  const K=PACKS.find(k=>k.id===curPk)||PACKS[0];
+  const p=S.cards.filter(c=>c.st==="pending"&&packOf(c)===K.id);
+  const volver='<button class="back" style="padding:10px 0 4px" onclick="packsView()">‹ Paquetes</button>';
   if(!p.length){
-    app.innerHTML='<div class="empty">No quedan palabras pendientes.<br>Cuando se publique vocabulario nuevo, aparecerá aquí.</div>'+backBtn();
+    app.innerHTML=volver+'<div class="empty">No quedan palabras pendientes en este paquete.<br>Cuando se publique vocabulario nuevo, aparecerá aquí.</div>'+backBtn();
     return;
   }
   const c=p[0];
-  app.innerHTML=`
-  <h2>Palabra nueva</h2><p class="sub">${p.length} pendientes en la base</p><br>
+  app.innerHTML=volver+`
+  <h2 style="margin-top:6px">Palabra nueva</h2><p class="sub">${esc(K.nombre)} · ${p.length} pendientes</p><br>
   <div class="card">
     <div class="word">${esc(c.en)}</div><div class="ipa">${esc(c.ipa)}</div>
     <div><span class="sense">${esc(c.sense)}</span></div>
