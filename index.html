@@ -123,11 +123,11 @@ h2{font-family:var(--disp);font-weight:500;letter-spacing:.14em;text-transform:u
 .brow .nom{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brow .week{gap:3px}
 .brow .week i{flex:0 0 13px}
-.brow .pie{grid-column:2 / span 2;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.brow .pie small{min-width:0;font-size:12.5px;color:var(--faded);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brow .pie b{flex:none;font-family:var(--disp);font-size:13px;font-weight:600;color:var(--brass)}
+.brow .cifra{text-align:right;font-family:var(--disp);font-size:19px;font-weight:600;color:var(--brass);white-space:nowrap}
+.brow .cifra small{font-size:11px;font-weight:500;color:var(--faded)}
+.brow .det{text-align:right;font-size:12.5px;color:var(--faded);white-space:nowrap}
 .brow.me .nom{color:var(--brass)}
-.brow.old .nom,.brow.old .week,.brow.old .pie{opacity:.6}
+.brow.old .nom,.brow.old .week,.brow.old .cifra,.brow.old .det{opacity:.6}
 .week i.nd{border-style:dashed;background:none}
 .board .empty{padding:26px 6px}
 /* ---------- mi semana ---------- */
@@ -613,6 +613,21 @@ function streakCount(){
   while(S.hist[dayKey(d)]){n++;d.setDate(d.getDate()-1);}
   return n;
 }
+/* Tarjetas vistas: una por cada vez que se enseña la respuesta, en Entrenar o en
+   Repasar hoy, se supiera o no. Va en su propio registro (S.vis), aparte del
+   historial, para no cambiar qué cuenta como día de estudio ni la racha. */
+function logView(){
+  if(!S.vis)S.vis={};
+  const t=today();
+  S.vis[t]=(S.vis[t]||0)+1;
+}
+const vistasDe=k=>((S.vis||{})[k]||0);
+const vistas7=()=>weekData().dias.reduce((a,d)=>a+vistasDe(d.k),0);
+function puntosMes(){
+  const mes=today().slice(0,7);let p=0;
+  Object.keys(S.hist||{}).forEach(k=>{if(k.slice(0,7)===mes)p+=S.hist[k].p||0;});
+  return Math.max(0,p);
+}
 function touchStreak(){
   if(!S.hist)S.hist={};
   const t=today();
@@ -789,10 +804,11 @@ function helpView(){
     <p>Si retrocedes una ficha antes de dominarla, pierdes sus puntos hasta que vuelvas a superarla.</p></div>
   <div class="card"><p class="lvltxt">Constancia</p><h3>Racha y actividad</h3>
     <ul><li><b>Racha</b>: días seguidos en los que has estudiado algo, sea repasar, entrenar o añadir palabras.</li>
+    <li><b>Tarjetas vistas</b>: cuántas respuestas has destapado, en Entrenar o en Repasar hoy, la supieras o no. Está en Progreso.</li>
     <li><b>% de los días</b>: qué parte de los días estudias. En Progreso puedes ponerlo a cero con «Contar desde hoy».</li>
     <li><b>Compartir</b>: tus últimos 7 días en un mensaje, para mandárselo a quien quieras.</li>${mActivo()?"<li><b>Marcador del grupo</b>: opcional, dentro de Mi semana. Si te unes con el código de tu grupo, veis los días de estudio de cada uno.</li>":""}</ul></div>
   <div class="card"><p class="lvltxt">Importante</p><h3>Tus datos</h3>
-    <p>${mActivo()?"Todo se guarda en tu móvil y nadie más ve lo que estudias. La única excepción es el <b>marcador del grupo</b>, y solo si te unes: entonces se envían tu apodo, tus días de estudio, tu racha y tus puntos. Nunca tus fichas.":"Todo se guarda en tu móvil. No hay cuentas ni servidor: nadie más ve lo que estudias."}</p>
+    <p>${mActivo()?"Todo se guarda en tu móvil y nadie más ve lo que estudias. La única excepción es el <b>marcador del grupo</b>, y solo si te unes: entonces se envían tu apodo, tus días de estudio, cuántas tarjetas ves, tu racha y tus puntos. Nunca tus fichas.":"Todo se guarda en tu móvil. No hay cuentas ni servidor: nadie más ve lo que estudias."}</p>
     <p>Por eso, antes de cambiar de móvil o de borrar la app, entra en <b>Datos y copia</b> y pulsa <b>Descargar copia</b>. Con <b>Restaurar copia completa</b> lo recuperas todo.</p></div>
   <div class="card"><p class="lvltxt">En el móvil</p><h3>Instalarla</h3>
     <ul><li><b>iPhone</b>: ábrela en Safari, pulsa Compartir y elige «Añadir a pantalla de inicio».</li>
@@ -843,7 +859,7 @@ function weekView(){
     <input type="text" id="nom" maxlength="24" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Para que se sepa de quién es" value="${esc(S.nombre||"")}" oninput="setName(this.value)" onchange="save()"></label>
   <textarea id="wk" class="sharebox" readonly rows="${weekText().split("\n").length}">${esc(weekText())}</textarea>
   <div class="row"><button class="primary" onclick="shareWeek()">Compartir</button><button class="ghost" onclick="copyWeek()">Copiar</button></div>
-  <p class="hint">${mDentro()?"Estás en el marcador del grupo: tus días, tu racha y tus puntos se envían solos. El recuadro, solo cuando pulsas Compartir.":"Solo sale lo que ves en el recuadro, y solo cuando pulsas Compartir."}</p>
+  <p class="hint">${mDentro()?"Estás en el marcador del grupo: tus cifras de estudio se envían solas. El recuadro, solo cuando pulsas Compartir.":"Solo sale lo que ves en el recuadro, y solo cuando pulsas Compartir."}</p>
   ${mActivo()?'<button class="ghost" id="mgo" style="margin-top:16px" onclick="boardView()">Marcador del grupo'+(mDentro()?" · "+esc(M.grupo):"")+'</button>':""}`+backBtn();
 }
 /* El nombre es opcional y solo sirve para firmar lo que se comparte. Se guarda en
@@ -895,29 +911,34 @@ const grupoLimpio=v=>String(v||"").toLowerCase().normalize("NFD").replace(/[^a-z
 /* Mi fila: lo mismo que enseña «Mi semana», ni una cifra más. */
 function miFila(){
   const w=weekData();
-  return {n:S.nombre||"",d:w.dias.map(x=>x.on?"1":"0").join(""),f:today(),r:streakCount(),t:S.pts};
+  return {n:S.nombre||"",d:w.dias.map(x=>x.on?"1":"0").join(""),f:today(),r:streakCount(),t:S.pts,m:puntosMes(),v:vistas7()};
 }
 const mDia=f=>new Date(f+"T12:00:00").getTime();
 const filaValida=x=>!!x&&typeof x.n==="string"&&x.n.length>0&&x.n.length<=24&&/^[01]{7}$/.test(x.d)
   &&typeof x.f==="string"&&/^\d{4}-\d\d-\d\d$/.test(x.f)&&!isNaN(mDia(x.f))
-  &&Number.isFinite(x.r)&&x.r>=0&&Number.isFinite(x.t)&&x.t>=0;
+  &&[x.r,x.t,x.m,x.v].every(z=>Number.isFinite(z)&&z>=0);
 /* Cada fila cuenta SUS últimos 7 días, hasta el día en que se envió. Para comparar
    a todos en la misma semana se desplaza hasta hoy: los días posteriores a su
    último envío no se saben ("?"), y una racha con más de un día sin noticias no
-   se da por viva. */
+   se da por viva. Los puntos del mes solo valen si el envío es de este mes; las
+   tarjetas vistas, si es de hoy o de ayer. */
 function alinear(f,hoy){
   let k=Math.round((mDia(hoy)-mDia(f.f))/864e5);
   if(!(k>0))k=0;
   const d=k>=7?"???????":f.d.slice(k)+"?".repeat(k);
-  return {n:f.n,d:d,k:k,act:(d.match(/1/g)||[]).length,r:k<=1?f.r:0,t:f.t,yo:!!f.yo};
+  return {n:f.n,d:d,k:k,act:(d.match(/1/g)||[]).length,r:k<=1?f.r:0,t:f.t,yo:!!f.yo,
+    m:f.f.slice(0,7)===hoy.slice(0,7)?f.m:0,v:k<=1?f.v:-1};
 }
-/* Manda quien más días ha estudiado esta semana; a igualdad, racha y luego puntos.
+/* Tres clasificaciones: «s» días estudiados de los últimos 7 (a igualdad, racha);
+   «m» puntos ganados este mes; «r» ritmo, tarjetas vistas en 7 días.
    Quien lleva un mes sin dar señales no sale. */
-function boardRows(filas,hoy){
-  const L=filas.filter(filaValida).map(f=>alinear(f,hoy));
-  return {viejas:L.filter(x=>x.k>=30).length,
-    L:L.filter(x=>x.k<30).sort((a,b)=>b.act-a.act||b.r-a.r||b.t-a.t||a.n.localeCompare(b.n,"es"))};
+let bTab="s";
+function boardRows(filas,hoy,tab){
+  const L=filas.filter(filaValida).map(f=>alinear(f,hoy)),nom=(a,b)=>a.n.localeCompare(b.n,"es");
+  const ord=tab==="m"?(a,b)=>b.m-a.m||b.t-a.t||nom(a,b):tab==="r"?(a,b)=>b.v-a.v||b.act-a.act||nom(a,b):(a,b)=>b.act-a.act||b.r-a.r||b.t-a.t||nom(a,b);
+  return {viejas:L.filter(x=>x.k>=30).length,L:L.filter(x=>x.k<30).sort(ord)};
 }
+function boardTab(t){bTab=t;boardPaint(document.getElementById("mst").dataset.e||"ok");}
 
 /* --- red: todo con límite de tiempo y sin caché --- */
 function mPide(url,opt){
@@ -966,7 +987,7 @@ async function mLeer(){
   const o=r.data||{},filas=[];
   Object.keys(o).forEach(function(uid){
     const x=o[uid];
-    if(filaValida(x))filas.push({yo:uid===M.uid,n:x.n,d:x.d,f:x.f,r:x.r,t:x.t});   // los identificadores ajenos no se guardan
+    if(filaValida(x))filas.push({yo:uid===M.uid,n:x.n,d:x.d,f:x.f,r:x.r,t:x.t,m:x.m,v:x.v});   // los identificadores ajenos no se guardan
   });
   M.visto={t:Date.now(),filas:filas};mSave();
   return filas;
@@ -986,7 +1007,7 @@ function boardView(){
   <p class="sub">Compara tus días de estudio con los de tu grupo.</p>
   <div class="man"><div class="card" style="margin-top:14px"><p class="lvltxt">Ahora está apagado</p>
     <p style="margin-top:8px">Si te unes, este móvil enviará a un servidor (Firebase, de Google), cuando estudies y haya conexión:</p>
-    <ul><li>tu apodo,</li><li>qué días de los últimos 7 has estudiado,</li><li>tu racha y tus puntos totales,</li><li>la fecha del envío.</li></ul>
+    <ul><li>tu apodo,</li><li>qué días de los últimos 7 has estudiado y cuántas tarjetas has visto,</li><li>tu racha y tus puntos, totales y del mes,</li><li>la fecha del envío.</li></ul>
     <p>Nada más: ni tus fichas ni tu historial. Lo ve quien tenga el código del grupo. Puedes dejarlo cuando quieras y tu fila se borra.</p></div></div>
   <label class="namefield"><span class="lvltxt">Tu apodo</span>
     <input type="text" id="nom" maxlength="24" autocomplete="off" autocapitalize="words" enterkeyhint="next" placeholder="Como te verán los demás" value="${esc(S.nombre||"")}" oninput="setName(this.value)" onchange="save()"></label>
@@ -1010,20 +1031,34 @@ function boardPaint(estado){
   /* Mi fila sale siempre de este móvil, así va al día aunque no haya conexión. */
   const mia=Object.assign(miFila(),{yo:true});
   const base=((M.visto&&M.visto.filas)||[]).filter(f=>!f.yo);
-  const R=boardRows(mia.n?base.concat([mia]):base,today());
-  const fila=(x,i)=>'<div class="brow'+(x.yo?" me":"")+(x.k>1?" old":"")+'"><span class="pos">'+(i+1)+'</span>'+
-    '<b class="nom">'+esc(x.n)+(x.yo?" · tú":"")+'</b>'+
+  const R=boardRows(mia.n?base.concat([mia]):base,today(),bTab);
+  const media=v=>(v/7).toFixed(1).replace(".",",").replace(",0","");
+  const fila=(x,i)=>{
+    const cifra=bTab==="m"?x.m+"<small> pts</small>":bTab==="r"?(x.v<0?"–":media(x.v)+"<small>/día</small>"):x.act+"<small>/7</small>";
+    const det=x.k>1?"hace "+x.k+" días":bTab==="m"?x.t+" en total":bTab==="r"?x.v+" en 7 días":"racha "+x.r;
+    return '<div class="brow'+(x.yo?" me":"")+(x.k>1?" old":"")+'"><span class="pos">'+(i+1)+'</span>'+
+    '<b class="nom">'+esc(x.n)+(x.yo?" · tú":"")+'</b><b class="cifra">'+cifra+'</b>'+
     '<span class="week">'+x.d.split("").map(c=>'<i class="'+(c==="1"?"on":c==="?"?"nd":"")+'"></i>').join("")+'</span>'+
-    '<span class="pie"><small>'+(x.k===0?"Racha "+x.r+" · "+x.t+(x.t===1?" punto":" puntos"):x.k===1?"Racha "+x.r+" · sin datos de hoy":"Lleva "+x.k+" días sin enviar")+'</small><b>'+x.act+'/7</b></span></div>';
+    '<small class="det">'+det+'</small></div>';};
+  const MESL=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  const lema=bTab==="m"?"Puntos ganados en "+MESL[new Date().getMonth()]+"."
+    :bTab==="r"?"Tarjetas vistas al día, de media, en los últimos 7 días."
+    :"Días con estudio de los últimos 7. Hoy, a la derecha.";
   const st=estado==="cargando"?"Actualizando…"
     :estado==="ok"?"Actualizado ahora mismo."
     :(M.visto?"Sin conexión: esto es lo último que bajé, "+mHace(M.visto.t)+".":"Sin conexión: aún no he podido bajar el marcador.");
   app.innerHTML=topBack()+`<h2 style="margin-top:6px">Marcador del grupo</h2>
-  <p class="sub">Grupo <b style="color:var(--ivory)">${esc(M.grupo)}</b> · últimos 7 días, hoy a la derecha.</p>
-  <div class="card board" id="mbd" style="margin-top:14px">${R.L.length?R.L.map(fila).join(""):'<div class="empty">Todavía no hay nadie.</div>'}</div>
-  <p class="hint" id="mst" style="margin:0 0 14px">${st}${R.viejas?" "+R.viejas+(R.viejas===1?" persona lleva":" personas llevan")+" más de un mes sin dar señales y no "+(R.viejas===1?"sale":"salen")+".":""}</p>
+  <p class="sub">Grupo <b style="color:var(--ivory)">${esc(M.grupo)}</b> · ${R.L.length} ${R.L.length===1?"persona":"personas"}</p>
+  <div class="row" style="margin:14px 0 10px">
+    <button class="${bTab==="s"?"primary":"ghost"}" style="flex:1" onclick="boardTab('s')">Semana</button>
+    <button class="${bTab==="m"?"primary":"ghost"}" style="flex:1" onclick="boardTab('m')">Mes</button>
+    <button class="${bTab==="r"?"primary":"ghost"}" style="flex:1" onclick="boardTab('r')">Ritmo</button>
+  </div>
+  <p class="hint" style="margin:0 0 10px">${lema}</p>
+  <div class="card board" id="mbd">${R.L.length?R.L.map(fila).join(""):'<div class="empty">Todavía no hay nadie.</div>'}</div>
+  <p class="hint" id="mst" data-e="${estado}" style="margin:0 0 14px">${st}${R.viejas?" "+R.viejas+(R.viejas===1?" persona lleva":" personas llevan")+" más de un mes sin dar señales y no "+(R.viejas===1?"sale":"salen")+".":""}</p>
   <button class="ghost" onclick="boardView()">Actualizar</button>
-  <p class="hint">Tu fila se envía sola cuando estudias con conexión. Los días punteados son días sin datos de esa persona.</p>
+  <p class="hint">Tu fila se envía sola cuando estudias con conexión. Los cuadros punteados son días sin datos de esa persona.</p>
   <button class="helplink" id="mleave" onclick="boardLeave()">Dejar de compartir</button>`+backBtn();
 }
 async function boardJoin(){
@@ -1151,6 +1186,7 @@ function reveal(){
       <button class="speak" onclick="speak('${esc(c.en).replace(/'/g,"\\'")}. ${esc(c.fen).replace(/'/g,"\\'")}')">▶ Escuchar</button>${assocBlock(c)}`;
   }
   ans.classList.remove("hidden");
+  logView();save();
   document.getElementById("controls").innerHTML=`
     <div class="row">
       <button class="badbtn" onclick="fail()">✗ No la sabía</button>
@@ -1378,6 +1414,21 @@ function progressView(tab){
     caption="Puntos por mes · últimos 6 meses";
   }
   const per=tab==="d"?"día":tab==="w"?"semana":"mes";
+  /* Tarjetas vistas, en los mismos tramos que la gráfica de puntos. */
+  const vd=[],vl=[];
+  if(tab==="d"){for(let i=13;i>=0;i--){const k=addDays(-i);vd.push(vistasDe(k));vl.push(parseInt(k.slice(8),10));}}
+  else if(tab==="w"){
+    const base=new Date();base.setDate(base.getDate()-((base.getDay()+6)%7));
+    for(let j=7;j>=0;j--){const st=new Date(base);st.setDate(base.getDate()-j*7);let n=0;
+      for(let d=0;d<7;d++){const dd=new Date(st);dd.setDate(st.getDate()+d);n+=vistasDe(dayKey(dd));}
+      vd.push(n);vl.push(st.getDate()+"/"+(st.getMonth()+1));}
+  }else{
+    for(let j=5;j>=0;j--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-j);
+      const key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");let n=0;
+      Object.keys(S.vis||{}).forEach(k=>{if(k.slice(0,7)===key)n+=S.vis[k];});
+      vd.push(n);vl.push(MESES[d.getMonth()]);}
+  }
+  const v7=vistas7(),vMedia=(v7/7).toFixed(1).replace(".",",").replace(",0","");
   app.innerHTML=`
   <h2>Progreso</h2>
   <div class="stats">
@@ -1394,6 +1445,11 @@ function progressView(tab){
     <p class="lvltxt" style="margin-bottom:12px">${caption}</p>
     ${chart}
     <p class="hint">★ = dominadas ese ${per} · Puntos por ficha: 1 / 3 / 10</p>
+  </div>
+  <div class="card" id="vcard">
+    <p class="lvltxt" style="margin-bottom:12px">Tarjetas vistas por ${per}</p>
+    ${bars(vd,vl,vd.map(()=>0))}
+    <p class="hint">Hoy: <b style="color:var(--ivory)">${vistasDe(today())}</b> · media de los últimos 7 días: <b style="color:var(--ivory)">${vMedia}</b> al día. Cuenta cada vez que ves la respuesta, en Entrenar o en Repasar hoy.</p>
   </div>
   <h2>Actividad</h2>
   ${(()=>{const a=activity();
@@ -1540,7 +1596,7 @@ function trainCard(){
 function trainReveal(){
   const c=byId(tPool[0]);
   c.seen=(c.seen||0)+1;          // la repetición se cuenta aquí, al mostrar
-  touchStreak();save();
+  logView();touchStreak();save();
   const back=tDir==="en"
     ?`<div class="divider"></div><div class="word">${esc(c.es)}</div><div><span class="sense">${esc(c.sense)}</span></div><div class="phrase es">${esc(c.fes)}</div>${assocBlock(c)}`
     :`<div class="divider"></div><div class="word">${esc(c.en)}</div><div class="ipa">${esc(c.ipa)}</div><div class="phrase">${esc(c.fen)}</div><button class="speak" onclick="speak('${esc(c.en).replace(/'/g,"\\'")}. ${esc(c.fen).replace(/'/g,"\\'")}')">▶ Escuchar</button>${assocBlock(c)}`;
