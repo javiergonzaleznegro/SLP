@@ -575,7 +575,7 @@ const KEY="bitacora-slp-v1";
    service worker sube en la misma entrega.
    Nota: hasta la 3.9 la app llevó solo dos números, saltándose esta norma. El
    tercero arranca aquí; los números ya publicados no se reescriben. */
-const VERSION="3.11.6";
+const VERSION="3.11.7";
 /* Marcador del grupo. Los dos datos salen del proyecto de Firebase de quien
    publica la app (no son secretos: van en cualquier web que use Firebase).
    VACÍOS = el marcador no existe: ni botón ni una sola petición a internet. */
@@ -899,7 +899,7 @@ function helpView(){
     <ul><li><b>Racha</b>: días seguidos en los que has estudiado algo, sea repasar, entrenar o añadir palabras.</li>
     <li><b>Tarjetas vistas</b>: cuántas respuestas has destapado, en Entrenar o en Repasar hoy, la supieras o no. Está en Progreso.</li>
     <li><b>% de los días</b>: qué parte de los días estudias. En Progreso puedes ponerlo a cero con «Contar desde hoy».</li>
-    <li><b>Compartir</b>: tus últimos 7 días en un mensaje, para mandárselo a quien quieras.</li>${mActivo()?"<li><b>Marcador del grupo</b>: opcional, dentro de Mi semana. Si te unes con el código de tu grupo, veis los días de estudio de cada uno.</li>":""}</ul></div>
+    ${mActivo()?"<li><b>Grupo</b>: opcional. Toca la casilla de la racha, únete al Grupo TAVI o a otro con su código, y veis el ritmo, la racha, los puntos y la travesía de cada uno. Desde ahí puedes invitar a más gente y cambiar de grupo o de apodo.</li>":""}</ul></div>
   <div class="card"><p class="lvltxt">Importante</p><h3>Tus datos</h3>
     <p>${mActivo()?"Todo se guarda en tu móvil y nadie más ve lo que estudias. La única excepción es el <b>marcador del grupo</b>, y solo si te unes: entonces se envían tu apodo, tus días de estudio, tu ritmo, tu racha, tus puntos y cuántas fichas tienes en cada fase. Nunca qué palabras son.":"Todo se guarda en tu móvil. No hay cuentas ni servidor: nadie más ve lo que estudias."}</p>
     <p>Por eso, antes de cambiar de móvil o de borrar la app, entra en <b>Datos y copia</b> y pulsa <b>Descargar copia</b>. Con <b>Restaurar copia completa</b> lo recuperas todo.</p></div>
@@ -1198,8 +1198,9 @@ function boardPaint(estado){
   <p class="hint" style="margin:0 0 10px">${lema}</p>
   <div class="card board${bTab==="t"?" t4":""}" id="mbd">${R.L.length?cabeza+R.L.map(fila).join(""):'<div class="empty">Todavía no hay nadie.</div>'}</div>
   <p class="hint" id="mst" style="margin:0 0 14px">${st}${R.viejas?" "+R.viejas+(R.viejas===1?" persona lleva":" personas llevan")+" más de un mes sin dar señales y no "+(R.viejas===1?"sale":"salen")+".":""}</p>
-  <button class="ghost" onclick="boardView()">Actualizar</button>
+  <div class="row"><button class="ghost" onclick="boardView()">Actualizar</button><button class="ghost" id="minv" onclick="boardInvite()">Invitar</button></div>
   <p class="hint">Toca el nombre de una columna para ordenar por ella, y a una persona para ver su ficha. Tu fila se envía sola cuando estudias con conexión.</p>
+  <button class="ghost" id="medit" style="margin-top:6px" onclick="boardEdit()">Cambiar de grupo o de apodo</button>
   <button class="helplink" id="mleave" onclick="boardLeave()">Dejar de compartir</button>`+backBtn();
 }
 /* La ficha: todo lo que esa persona envió la última vez, tal cual. Es una foto de
@@ -1242,6 +1243,61 @@ function boardPerson(i){
    :'<div class="card"><p class="sub">Esta persona aún no ha enviado su ficha completa.</p></div>')+
   '<button class="back" onclick="boardPaint(bEstado)">‹ Volver al marcador</button>';
   window.scrollTo(0,0);
+}
+/* Invitar: el enlace de la app y el grupo en el que estás, listos para mandar. */
+function inviteText(){
+  const gen=M.grupo===GRUPO_GENERAL.codigo;
+  return "Únete al "+grupoNombre(M.grupo)+" de TAVI y nos picamos con el vocabulario.\n"+
+    "https://javiergonzaleznegro.github.io/SLP/\n"+
+    "Ábrela, añádela a la pantalla de inicio y toca la casilla de la racha (Grupo)."+
+    (gen?" El Grupo TAVI ya viene puesto.":" Código del grupo: "+M.grupo);
+}
+function boardInvite(){
+  const t=inviteText();
+  if(navigator.share){navigator.share({text:t}).catch(function(){});return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast("Invitación copiada");},function(){toast("Código del grupo: "+M.grupo);});return;}
+  toast("Código del grupo: "+M.grupo);
+}
+/* Cambiar de grupo o de apodo sin salir: al cambiar de grupo se borra la fila del
+   anterior (si el servidor no contesta, no se cambia nada) y se escribe en el nuevo. */
+function boardEdit(){
+  if(!mDentro()){boardView();return;}
+  const gen=M.grupo===GRUPO_GENERAL.codigo;
+  app.innerHTML='<button class="back" style="padding:10px 0 4px" onclick="boardPaint(bEstado)">‹ Volver al marcador</button>'+`<h2 style="margin-top:6px">Tu grupo y tu apodo</h2>
+  <p class="sub">Ahora estás en <b style="color:var(--ivory)">${esc(grupoNombre(M.grupo))}</b>.</p>
+  <label class="namefield"><span class="lvltxt">Tu apodo</span>
+    <input type="text" id="nom" maxlength="24" autocomplete="off" autocapitalize="words" value="${esc(S.nombre||"")}"></label>
+  <label class="namefield"><span class="lvltxt">Código del grupo</span>
+    <input type="text" id="mgr" maxlength="24" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Mínimo 6 letras o números" value="${esc(M.grupo)}"></label>
+  ${gen?"":'<button class="ghost" style="margin-bottom:10px" onclick="document.getElementById(\'mgr\').value=GRUPO_GENERAL.codigo">Poner el '+GRUPO_GENERAL.nombre+'</button>'}
+  <button class="primary" id="msave" onclick="boardSave()">Guardar</button>
+  <p class="hint">«${GRUPO_GENERAL.codigo}» es el ${GRUPO_GENERAL.nombre}, el general. Al cambiar de grupo, tu fila se borra del anterior y pasa al nuevo; tu progreso no cambia.</p>`;
+  window.scrollTo(0,0);
+}
+async function boardSave(){
+  const n=String(document.getElementById("nom").value||"").replace(/\s+/g," ").trim().slice(0,24);
+  const g=grupoLimpio(document.getElementById("mgr").value),b=document.getElementById("msave");
+  if(!n){toast("Escribe tu apodo");return;}
+  if(g.length<6){toast("El código necesita 6 letras o números");return;}
+  if(navigator.onLine===false){toast("Sin conexión: cámbialo cuando tengas cobertura");return;}
+  b.disabled=true;b.textContent="Guardando…";
+  try{
+    const tok=await mToken();
+    if(g!==M.grupo){
+      const r=await mPide(mUrl(M.grupo+"/"+M.uid,tok),{method:"DELETE"});
+      if(!r.ok)throw new Error("baja");
+      M.grupo=g;delete M.visto;
+    }
+    S.nombre=n;save();
+    delete M.enviado;mSave();
+    await mEnviar();
+    await mLeer();
+    toast("Guardado");
+    boardView();
+  }catch(e){
+    toast("No he podido conectar. No se ha cambiado nada.");
+    b.disabled=false;b.textContent="Guardar";
+  }
 }
 async function boardJoin(){
   const g=grupoLimpio(document.getElementById("mgr").value),b=document.getElementById("mjoin");
@@ -1647,7 +1703,7 @@ function progressView(tab){
         ${a.reiniciada?'<button class="ghost" onclick="restoreActivity()">Volver al principio</button>':""}
       </div>
     </div>
-    <button class="ghost" style="margin-bottom:6px" onclick="weekView()">Compartir mi semana</button>`;})()}
+`;})()}
   ${(()=>{const d=S.cards.filter(c=>c.seen>0).sort((a,b)=>b.seen-a.seen).slice(0,8);
     if(!d.length)return "";
     return '<h2>Las que más cuestan</h2><p class="sub">Repeticiones de entrenamiento y fallos de repaso.</p>'+
