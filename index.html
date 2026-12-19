@@ -115,6 +115,21 @@ h2{font-family:var(--disp);font-weight:500;letter-spacing:.14em;text-transform:u
 .first b{color:var(--brass);font-weight:600}
 .helplink{display:block;width:100%;margin:14px 0 0;min-height:48px;background:transparent;color:var(--faded);
   font-family:var(--disp);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+/* ---------- marcador del grupo ---------- */
+.board{padding:4px 16px}
+.brow{display:grid;grid-template-columns:22px minmax(0,1fr) auto;column-gap:12px;row-gap:6px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.brow:last-child{border-bottom:0}
+.brow .pos{grid-row:1 / span 2;text-align:center;font-family:var(--disp);font-size:18px;font-weight:600;color:var(--faded)}
+.brow .nom{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brow .week{gap:3px}
+.brow .week i{flex:0 0 13px}
+.brow .pie{grid-column:2 / span 2;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.brow .pie small{min-width:0;font-size:12.5px;color:var(--faded);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brow .pie b{flex:none;font-family:var(--disp);font-size:13px;font-weight:600;color:var(--brass)}
+.brow.me .nom{color:var(--brass)}
+.brow.old .nom,.brow.old .week,.brow.old .pie{opacity:.6}
+.week i.nd{border-style:dashed;background:none}
+.board .empty{padding:26px 6px}
 /* ---------- mi semana ---------- */
 .weekbig{display:flex;justify-content:space-between}
 .weekbig div{display:flex;flex-direction:column;align-items:center;gap:7px;font-family:var(--disp);font-size:10px;letter-spacing:.1em;color:var(--faded)}
@@ -496,7 +511,11 @@ const KEY="bitacora-slp-v1";
    service worker sube en la misma entrega.
    Nota: hasta la 3.9 la app llevó solo dos números, saltándose esta norma. El
    tercero arranca aquí; los números ya publicados no se reescriben. */
-const VERSION="3.9.11";
+const VERSION="3.10.0";
+/* Marcador del grupo. Los dos datos salen del proyecto de Firebase de quien
+   publica la app (no son secretos: van en cualquier web que use Firebase).
+   VACÍOS = el marcador no existe: ni botón ni una sola petición a internet. */
+const MARCADOR={db:"",key:""};
 let S;
 /* Todas las fichas puntúan igual. Hasta la v3.9.2 las expresiones de 4+ palabras
    valían el doble; se quitó porque casi todas se forman con palabras simples
@@ -728,6 +747,7 @@ function home(){
   </div>
   <button class="helplink" onclick="helpView()">Cómo funciona</button>
   <p class="version" style="margin-top:2px">Tarjetas para aprender vocabulario de idiomas<br>TAVI · <span>v${VERSION}</span></p>`;
+  mSync();
 }
 
 /* ---------- MANUAL ----------
@@ -770,13 +790,13 @@ function helpView(){
   <div class="card"><p class="lvltxt">Constancia</p><h3>Racha y actividad</h3>
     <ul><li><b>Racha</b>: días seguidos en los que has estudiado algo, sea repasar, entrenar o añadir palabras.</li>
     <li><b>% de los días</b>: qué parte de los días estudias. En Progreso puedes ponerlo a cero con «Contar desde hoy».</li>
-    <li><b>Compartir</b>: tus últimos 7 días en un mensaje, para mandárselo a quien quieras.</li></ul></div>
+    <li><b>Compartir</b>: tus últimos 7 días en un mensaje, para mandárselo a quien quieras.</li>${mActivo()?"<li><b>Marcador del grupo</b>: opcional, dentro de Mi semana. Si te unes con el código de tu grupo, veis los días de estudio de cada uno.</li>":""}</ul></div>
   <div class="card"><p class="lvltxt">Importante</p><h3>Tus datos</h3>
-    <p>Todo se guarda en tu móvil. No hay cuentas ni servidor: nadie más ve lo que estudias.</p>
+    <p>${mActivo()?"Todo se guarda en tu móvil y nadie más ve lo que estudias. La única excepción es el <b>marcador del grupo</b>, y solo si te unes: entonces se envían tu apodo, tus días de estudio, tu racha y tus puntos. Nunca tus fichas.":"Todo se guarda en tu móvil. No hay cuentas ni servidor: nadie más ve lo que estudias."}</p>
     <p>Por eso, antes de cambiar de móvil o de borrar la app, entra en <b>Datos y copia</b> y pulsa <b>Descargar copia</b>. Con <b>Restaurar copia completa</b> lo recuperas todo.</p></div>
   <div class="card"><p class="lvltxt">En el móvil</p><h3>Instalarla</h3>
     <ul><li><b>iPhone</b>: ábrela en Safari, pulsa Compartir y elige «Añadir a pantalla de inicio».</li>
-    <li><b>Android</b>: ábrela en Chrome, abre el menú ⋮ y elige «Instalar aplicación».</li></ul>
+    <li><b>Android</b>: ábrela en Chrome, abre el menú ⋮ y elige «Añadir a pantalla de inicio» y después «Instalar».</li></ul>
     <p>Una vez instalada funciona sin conexión. Para recibir las mejoras, ábrela de vez en cuando con conexión.</p></div>
   </div>`+backBtn();
   window.scrollTo(0,0);
@@ -784,8 +804,9 @@ function helpView(){
 
 /* ---------- MI SEMANA ----------
    Los últimos 7 días en un texto corto para pegar en un chat y picarse con los
-   demás. No hay servidor: nada sale del móvil hasta que se pulsa Compartir, y
-   lo único que sale son estas cifras. */
+   demás. Nada sale del móvil hasta que se pulsa Compartir, y lo único que sale
+   son estas cifras. La única excepción es el marcador del grupo, más abajo, y
+   solo para quien se une a propósito. */
 const DIAS="DLMXJVS";                       // getDay(): 0 = domingo
 function weekData(){
   const dias=[];let act=0,p=0,d=0;
@@ -822,7 +843,8 @@ function weekView(){
     <input type="text" id="nom" maxlength="24" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Para que se sepa de quién es" value="${esc(S.nombre||"")}" oninput="setName(this.value)" onchange="save()"></label>
   <textarea id="wk" class="sharebox" readonly rows="${weekText().split("\n").length}">${esc(weekText())}</textarea>
   <div class="row"><button class="primary" onclick="shareWeek()">Compartir</button><button class="ghost" onclick="copyWeek()">Copiar</button></div>
-  <p class="hint">Solo sale lo que ves en el recuadro, y solo cuando pulsas Compartir.</p>`+backBtn();
+  <p class="hint">${mDentro()?"Estás en el marcador del grupo: tus días, tu racha y tus puntos se envían solos. El recuadro, solo cuando pulsas Compartir.":"Solo sale lo que ves en el recuadro, y solo cuando pulsas Compartir."}</p>
+  ${mActivo()?'<button class="ghost" id="mgo" style="margin-top:16px" onclick="boardView()">Marcador del grupo'+(mDentro()?" · "+esc(M.grupo):"")+'</button>':""}`+backBtn();
 }
 /* El nombre es opcional y solo sirve para firmar lo que se comparte. Se guarda en
    el móvil con el resto del progreso y viaja en la copia de seguridad. Al teclear
@@ -845,6 +867,203 @@ function copyWeek(){
   };
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,aMano);
   else aMano();
+}
+
+/* ---------- MARCADOR DEL GRUPO (opcional, apagado por defecto) ----------
+   Para picarse sin mandar nada a mano. Quien se une envía desde su móvil,
+   cuando estudia y hay conexión, SOLO esto: apodo, qué días de los últimos 7
+   ha estudiado, racha, puntos totales y la fecha. Ni fichas ni historial.
+   · Unirse es una decisión de cada móvil: el estado va en MK, aparte de KEY,
+     así que restaurar una copia en otro teléfono NO se pone a compartir sola.
+   · Cada móvil tiene una identidad anónima (sin correo ni contraseña) y las
+     reglas del servidor solo le dejan escribir y borrar su propia fila.
+   · Lo que llega del servidor lo han escrito otras personas: se valida y se
+     escapa antes de pintarlo. */
+const MK="tavi-marcador-v1";
+const M_ALTA="https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=";
+const M_BAJA="https://identitytoolkit.googleapis.com/v1/accounts:delete?key=";
+const M_RENUEVA="https://securetoken.googleapis.com/v1/token?key=";
+let M={};
+function mLoad(){try{M=JSON.parse(localStorage.getItem(MK)||"{}")||{};}catch(e){M={};}}
+function mSave(){try{localStorage.setItem(MK,JSON.stringify(M));}catch(e){}}
+const mActivo=()=>!!(MARCADOR.db&&MARCADOR.key);           // ¿existe el marcador en esta publicación?
+const mDentro=()=>mActivo()&&!!(M.on&&M.grupo&&M.uid);     // ¿se ha unido este móvil?
+mLoad();
+
+/* El código del grupo: solo minúsculas y cifras, para que no haya dudas al dictarlo. */
+const grupoLimpio=v=>String(v||"").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"").slice(0,24);
+/* Mi fila: lo mismo que enseña «Mi semana», ni una cifra más. */
+function miFila(){
+  const w=weekData();
+  return {n:S.nombre||"",d:w.dias.map(x=>x.on?"1":"0").join(""),f:today(),r:streakCount(),t:S.pts};
+}
+const mDia=f=>new Date(f+"T12:00:00").getTime();
+const filaValida=x=>!!x&&typeof x.n==="string"&&x.n.length>0&&x.n.length<=24&&/^[01]{7}$/.test(x.d)
+  &&typeof x.f==="string"&&/^\d{4}-\d\d-\d\d$/.test(x.f)&&!isNaN(mDia(x.f))
+  &&Number.isFinite(x.r)&&x.r>=0&&Number.isFinite(x.t)&&x.t>=0;
+/* Cada fila cuenta SUS últimos 7 días, hasta el día en que se envió. Para comparar
+   a todos en la misma semana se desplaza hasta hoy: los días posteriores a su
+   último envío no se saben ("?"), y una racha con más de un día sin noticias no
+   se da por viva. */
+function alinear(f,hoy){
+  let k=Math.round((mDia(hoy)-mDia(f.f))/864e5);
+  if(!(k>0))k=0;
+  const d=k>=7?"???????":f.d.slice(k)+"?".repeat(k);
+  return {n:f.n,d:d,k:k,act:(d.match(/1/g)||[]).length,r:k<=1?f.r:0,t:f.t,yo:!!f.yo};
+}
+/* Manda quien más días ha estudiado esta semana; a igualdad, racha y luego puntos.
+   Quien lleva un mes sin dar señales no sale. */
+function boardRows(filas,hoy){
+  const L=filas.filter(filaValida).map(f=>alinear(f,hoy));
+  return {viejas:L.filter(x=>x.k>=30).length,
+    L:L.filter(x=>x.k<30).sort((a,b)=>b.act-a.act||b.r-a.r||b.t-a.t||a.n.localeCompare(b.n,"es"))};
+}
+
+/* --- red: todo con límite de tiempo y sin caché --- */
+function mPide(url,opt){
+  const c=new AbortController(),t=setTimeout(function(){c.abort();},9000);
+  return fetch(url,Object.assign({signal:c.signal,cache:"no-store"},opt||{}))
+    .then(r=>r.text().then(x=>{let d=null;try{d=x?JSON.parse(x):null;}catch(e){}return {ok:r.ok,status:r.status,data:d};}))
+    .finally(function(){clearTimeout(t);});
+}
+/* Identidad anónima de este móvil: se crea al unirse y se renueva sola. */
+async function mToken(){
+  const ahora=Date.now();
+  if(M.it&&M.exp&&M.exp-ahora>60000)return M.it;
+  if(M.rt){
+    const r=await mPide(M_RENUEVA+MARCADOR.key,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},
+      body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(M.rt)});
+    if(r.ok&&r.data&&r.data.id_token){
+      M.it=r.data.id_token;M.rt=r.data.refresh_token||M.rt;M.uid=r.data.user_id||M.uid;
+      M.exp=ahora+(+r.data.expires_in||3600)*1000;mSave();return M.it;
+    }
+    if(r.status!==400&&r.status!==401&&r.status!==403)throw new Error("red");   // fallo pasajero: la identidad se conserva
+  }
+  const r=await mPide(M_ALTA+MARCADOR.key,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({returnSecureToken:true})});
+  if(!(r.ok&&r.data&&r.data.idToken&&r.data.localId))throw new Error("alta");
+  M.it=r.data.idToken;M.rt=r.data.refreshToken;M.uid=r.data.localId;M.exp=ahora+(+r.data.expiresIn||3600)*1000;
+  delete M.enviado;mSave();
+  return M.it;
+}
+const mUrl=(ruta,tok)=>MARCADOR.db.replace(/\/+$/,"")+"/g/"+ruta+".json?auth="+encodeURIComponent(tok);
+/* Sube mi fila solo si ha cambiado desde el último envío. */
+async function mEnviar(){
+  if(!mDentro()||navigator.onLine===false)return false;
+  const f=miFila(); if(!f.n)return false;
+  const huella=JSON.stringify(f);
+  if(M.enviado===huella)return true;
+  const tok=await mToken();
+  const r=await mPide(mUrl(M.grupo+"/"+M.uid,tok),{method:"PUT",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(Object.assign({},f,{u:{".sv":"timestamp"}}))});
+  if(!r.ok)throw new Error("envio");
+  M.enviado=huella;mSave();
+  return true;
+}
+async function mLeer(){
+  const tok=await mToken();
+  const r=await mPide(mUrl(M.grupo,tok));
+  if(!r.ok)throw new Error("lectura");
+  const o=r.data||{},filas=[];
+  Object.keys(o).forEach(function(uid){
+    const x=o[uid];
+    if(filaValida(x))filas.push({yo:uid===M.uid,n:x.n,d:x.d,f:x.f,r:x.r,t:x.t});   // los identificadores ajenos no se guardan
+  });
+  M.visto={t:Date.now(),filas:filas};mSave();
+  return filas;
+}
+/* Envío callado al volver al panel: si no hay nada nuevo, no toca la red. */
+let mOcupado=false;
+function mSync(){
+  if(!mDentro()||mOcupado)return;
+  mOcupado=true;
+  mEnviar().catch(function(){}).then(function(){mOcupado=false;});
+}
+
+function boardView(){
+  if(!mActivo()){home();return;}
+  if(!mDentro()){
+    app.innerHTML=topBack()+`<h2 style="margin-top:6px">Marcador del grupo</h2>
+  <p class="sub">Compara tus días de estudio con los de tu grupo.</p>
+  <div class="man"><div class="card" style="margin-top:14px"><p class="lvltxt">Ahora está apagado</p>
+    <p style="margin-top:8px">Si te unes, este móvil enviará a un servidor (Firebase, de Google), cuando estudies y haya conexión:</p>
+    <ul><li>tu apodo,</li><li>qué días de los últimos 7 has estudiado,</li><li>tu racha y tus puntos totales,</li><li>la fecha del envío.</li></ul>
+    <p>Nada más: ni tus fichas ni tu historial. Lo ve quien tenga el código del grupo. Puedes dejarlo cuando quieras y tu fila se borra.</p></div></div>
+  <label class="namefield"><span class="lvltxt">Tu apodo</span>
+    <input type="text" id="nom" maxlength="24" autocomplete="off" autocapitalize="words" enterkeyhint="next" placeholder="Como te verán los demás" value="${esc(S.nombre||"")}" oninput="setName(this.value)" onchange="save()"></label>
+  <label class="namefield"><span class="lvltxt">Código del grupo</span>
+    <input type="text" id="mgr" maxlength="24" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Mínimo 6 letras o números" value="${esc(M.grupo||"")}"></label>
+  <button class="primary" id="mjoin" onclick="boardJoin()">Unirme y compartir</button>
+  <p class="hint">¿Eres el primero? Inventa el código y pásaselo a los demás.</p>`+backBtn();
+    window.scrollTo(0,0);
+    return;
+  }
+  boardPaint("cargando");
+  window.scrollTo(0,0);
+  if(navigator.onLine===false){boardPaint("sinred");return;}
+  mEnviar().catch(function(){}).then(mLeer).then(
+    function(){if(document.getElementById("mbd"))boardPaint("ok");},
+    function(){if(document.getElementById("mbd"))boardPaint("sinred");});
+}
+const mHace=t=>{const m=Math.round((Date.now()-t)/60000);
+  return m<1?"ahora mismo":m<60?"hace "+m+" min":m<1440?"hace "+Math.round(m/60)+" h":"hace "+Math.round(m/1440)+" días";};
+function boardPaint(estado){
+  /* Mi fila sale siempre de este móvil, así va al día aunque no haya conexión. */
+  const mia=Object.assign(miFila(),{yo:true});
+  const base=((M.visto&&M.visto.filas)||[]).filter(f=>!f.yo);
+  const R=boardRows(mia.n?base.concat([mia]):base,today());
+  const fila=(x,i)=>'<div class="brow'+(x.yo?" me":"")+(x.k>1?" old":"")+'"><span class="pos">'+(i+1)+'</span>'+
+    '<b class="nom">'+esc(x.n)+(x.yo?" · tú":"")+'</b>'+
+    '<span class="week">'+x.d.split("").map(c=>'<i class="'+(c==="1"?"on":c==="?"?"nd":"")+'"></i>').join("")+'</span>'+
+    '<span class="pie"><small>'+(x.k===0?"Racha "+x.r+" · "+x.t+(x.t===1?" punto":" puntos"):x.k===1?"Racha "+x.r+" · sin datos de hoy":"Lleva "+x.k+" días sin enviar")+'</small><b>'+x.act+'/7</b></span></div>';
+  const st=estado==="cargando"?"Actualizando…"
+    :estado==="ok"?"Actualizado ahora mismo."
+    :(M.visto?"Sin conexión: esto es lo último que bajé, "+mHace(M.visto.t)+".":"Sin conexión: aún no he podido bajar el marcador.");
+  app.innerHTML=topBack()+`<h2 style="margin-top:6px">Marcador del grupo</h2>
+  <p class="sub">Grupo <b style="color:var(--ivory)">${esc(M.grupo)}</b> · últimos 7 días, hoy a la derecha.</p>
+  <div class="card board" id="mbd" style="margin-top:14px">${R.L.length?R.L.map(fila).join(""):'<div class="empty">Todavía no hay nadie.</div>'}</div>
+  <p class="hint" id="mst" style="margin:0 0 14px">${st}${R.viejas?" "+R.viejas+(R.viejas===1?" persona lleva":" personas llevan")+" más de un mes sin dar señales y no "+(R.viejas===1?"sale":"salen")+".":""}</p>
+  <button class="ghost" onclick="boardView()">Actualizar</button>
+  <p class="hint">Tu fila se envía sola cuando estudias con conexión. Los días punteados son días sin datos de esa persona.</p>
+  <button class="helplink" id="mleave" onclick="boardLeave()">Dejar de compartir</button>`+backBtn();
+}
+async function boardJoin(){
+  const g=grupoLimpio(document.getElementById("mgr").value),b=document.getElementById("mjoin");
+  if(!S.nombre){toast("Escribe tu apodo");return;}
+  if(g.length<6){toast("El código necesita 6 letras o números");return;}
+  if(navigator.onLine===false){toast("Sin conexión: únete cuando tengas cobertura");return;}
+  save();
+  b.disabled=true;b.textContent="Uniéndome…";
+  try{
+    M.grupo=g;delete M.visto;delete M.enviado;
+    await mToken();
+    M.on=true;mSave();
+    await mEnviar();
+    await mLeer();
+    boardView();
+  }catch(e){
+    M.on=false;mSave();
+    toast("No he podido conectar. Prueba otra vez.");
+    b.disabled=false;b.textContent="Unirme y compartir";
+  }
+}
+/* Dejarlo borra la fila en el servidor y la identidad de este móvil. Va con
+   confirmación en dos toques, y solo se da por hecho si el servidor contesta. */
+async function boardLeave(){
+  const b=document.getElementById("mleave");
+  if(!b.dataset.c){b.dataset.c="1";b.textContent="¿Seguro? Se borra tu fila";b.style.color="var(--bad)";return;}
+  b.disabled=true;b.textContent="Borrando…";
+  try{
+    const tok=await mToken();
+    const r=await mPide(mUrl(M.grupo+"/"+M.uid,tok),{method:"DELETE"});
+    if(!r.ok)throw new Error("baja");
+    mPide(M_BAJA+MARCADOR.key,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({idToken:tok})}).catch(function(){});
+    M={};try{localStorage.removeItem(MK);}catch(e){}
+    toast("Hecho: tu fila está borrada");
+    boardView();
+  }catch(e){
+    toast("Sin conexión no puedo borrar tu fila");
+    b.disabled=false;delete b.dataset.c;b.textContent="Dejar de compartir";b.style.color="";
+  }
 }
 
 /* ---------- REPASO ---------- */
