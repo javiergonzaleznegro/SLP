@@ -128,8 +128,8 @@ h2{font-family:var(--disp);font-weight:500;letter-spacing:.14em;text-transform:u
 .brow .det{font-size:16px;color:var(--ivory)}
 .brow .pie{grid-column:2 / span 3;display:flex;align-items:center;gap:10px;min-width:0}
 .brow .pie:empty{display:none}
-.brow .week{gap:3px}
-.brow .week i{flex:0 0 13px}
+.brow .week{gap:3px;flex:none}
+.brow .week i{flex:none;width:13px;height:13px;aspect-ratio:auto}  /* tamaño fijo: Safari no cuenta flex-basis al medir la tira */
 .brow .act,.brow .ago{font-size:12.5px;color:var(--faded);white-space:nowrap}
 .brow .ago{margin-left:auto}
 .bars{flex:1;min-width:0}
@@ -578,7 +578,7 @@ const KEY="bitacora-slp-v1";
    service worker sube en la misma entrega.
    Nota: hasta la 3.9 la app llevó solo dos números, saltándose esta norma. El
    tercero arranca aquí; los números ya publicados no se reescriben. */
-const VERSION="3.11.8";
+const VERSION="3.11.9";
 /* Marcador del grupo. Los dos datos salen del proyecto de Firebase de quien
    publica la app (no son secretos: van en cualquier web que use Firebase).
    VACÍOS = el marcador no existe: ni botón ni una sola petición a internet. */
