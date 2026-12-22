@@ -694,14 +694,14 @@ const KEY="bitacora-slp-v1";
    service worker sube en la misma entrega.
    Nota: hasta la 3.9 la app llevó solo dos números, saltándose esta norma. El
    tercero arranca aquí; los números ya publicados no se reescriben. */
-const VERSION="3.12.0";
+const VERSION="3.12.1";
 /* Marcador del grupo. Los dos datos salen del proyecto de Firebase de quien
    publica la app (no son secretos: van en cualquier web que use Firebase).
    VACÍOS = el marcador no existe: ni botón ni una sola petición a internet. */
 const MARCADOR={db:"https://tavi-76436-default-rtdb.europe-west1.firebasedatabase.app",key:"AIzaSyBWW2pwuKRifRhVRTdTrU_sMv4mZV17UJE"};
-/* La copia automática en internet está hecha y probada, pero apagada: necesita que se
-   publiquen antes sus reglas en Firebase. Con true aparece en «Datos y copia». */
-const COPIA_EN_NUBE=false;
+/* La copia automática en internet. Necesita sus reglas en Firebase (apartado «c»), puestas
+   el 22 de diciembre de 2026. Con false desaparece de la app sin tocar nada más. */
+const COPIA_EN_NUBE=true;
 let S;
 /* Todas las fichas puntúan igual. Hasta la v3.9.2 las expresiones de 4+ palabras
    valían el doble; se quitó porque casi todas se forman con palabras simples
