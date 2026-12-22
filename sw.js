@@ -5,7 +5,7 @@
      Así las actualizaciones entran solas sin quedarse pegada una versión vieja.
    - Iconos y manifiesto: cache-first (no cambian casi nunca).
    Al publicar una versión nueva, sube el número de CACHE. */
-const CACHE = "bitacora-slp-v67";
+const CACHE = "bitacora-slp-v68";
 const SHELL = ["./", "./index.html", "./manifest.json"];
 
 self.addEventListener("install", function (e) {
@@ -23,6 +23,10 @@ self.addEventListener("activate", function (e) {
   );
 });
 
+function guardada() {
+  return caches.match("./index.html").then(function (hit) { return hit || caches.match("./"); });
+}
+
 self.addEventListener("fetch", function (e) {
   var req = e.request;
   if (req.method !== "GET") return;
@@ -31,6 +35,8 @@ self.addEventListener("fetch", function (e) {
   /* Lo que va a otro servidor (el marcador del grupo) no pasa por aquí: si se
      guardara en caché, el marcador enseñaría siempre la primera respuesta. */
   if (url.origin !== self.location.origin) return;
+  /* Los paquetes de palabras tampoco: lo descargado se queda en la propia app, con el progreso. */
+  if (url.pathname.indexOf("/packs/") !== -1) return;
   var isApp = req.mode === "navigate" ||
               url.pathname.endsWith("/") ||
               url.pathname.endsWith("index.html");
@@ -39,14 +45,13 @@ self.addEventListener("fetch", function (e) {
     /* NETWORK-FIRST: intenta la red; si falla, usa la copia guardada. */
     e.respondWith(
       fetch(req).then(function (resp) {
+        if (resp.type === "opaqueredirect") return resp;      // si la app se muda de dirección, se sigue el salto
+        /* Un error pasajero del servidor no es la app: ni se guarda ni se enseña, si hay copia. */
+        if (!resp.ok) return guardada().then(function (hit) { return hit || resp; });
         var copy = resp.clone();
         caches.open(CACHE).then(function (c) { c.put("./index.html", copy); });
         return resp;
-      }).catch(function () {
-        return caches.match("./index.html").then(function (hit) {
-          return hit || caches.match("./");
-        });
-      })
+      }).catch(guardada)
     );
     return;
   }
@@ -56,6 +61,7 @@ self.addEventListener("fetch", function (e) {
     caches.match(req).then(function (hit) {
       if (hit) return hit;
       return fetch(req).then(function (resp) {
+        if (!resp.ok) return resp;
         var copy = resp.clone();
         caches.open(CACHE).then(function (c) { c.put(req, copy); });
         return resp;

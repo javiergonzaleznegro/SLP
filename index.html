@@ -212,9 +212,9 @@ button{font-family:var(--body);cursor:pointer;border:none;border-radius:14px;fon
 .progress{font-family:var(--disp);font-size:11px;letter-spacing:.2em;color:var(--faded);text-transform:uppercase;text-align:center;margin:14px 0}
 .hint{font-size:13px;color:var(--faded);margin-top:8px;line-height:1.5}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--brass);color:#20180b;
-  font-weight:600;border-radius:24px;padding:10px 22px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+  font-weight:600;border-radius:24px;padding:10px 22px;width:max-content;max-width:calc(100vw - 32px);text-align:center;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
 .toast.show{opacity:1}
-textarea{width:100%;min-height:110px;background:var(--ink);border:1px solid var(--line);border-radius:12px;
+textarea{display:block;width:100%;min-height:110px;background:var(--ink);border:1px solid var(--line);border-radius:12px;
   color:var(--ivory);font-family:Menlo,monospace;font-size:12px;padding:10px;margin:8px 0}
 input[type=date],input[type=search]{width:100%;background:var(--ink);border:1px solid var(--line);border-radius:12px;
   color:var(--ivory);font-family:var(--body);font-size:16px;padding:12px;margin:10px 0 4px}
@@ -228,6 +228,7 @@ input[type=search]{-webkit-appearance:none;appearance:none}
 .chip.on{background:var(--brass);border-color:var(--brass);color:var(--ink);font-weight:600}
 .hitrow i{margin-left:auto;font-family:var(--disp);font-size:10px;letter-spacing:.1em;color:var(--brass);text-transform:uppercase;font-style:normal;white-space:nowrap}
 .hidden{display:none}
+/* ---------- la asociación: su botón y su caja ---------- */
 .assocbtn{background:transparent;border:1px dashed var(--brass);color:var(--brass);border-radius:24px;
   padding:8px 16px;font-size:14px;margin-top:12px;width:100%}
 .assoc{margin-top:12px;background:#0e2033;border:1px solid var(--line);border-left:3px solid var(--brass);
@@ -235,6 +236,67 @@ input[type=search]{-webkit-appearance:none;appearance:none}
 .amn{margin:0 0 12px;font-family:var(--serif);font-size:15px;line-height:1.55;color:var(--ivory)}
 .amn:last-child{margin-bottom:0}
 .amn span{display:block;font-family:var(--disp);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);margin-bottom:3px}
+.amn b{color:var(--brass);font-weight:700}
+/* primer nivel: los dibujos y el resumen */
+.dib{text-align:center;font-size:clamp(34px,11.6vw,46px);line-height:1.2;letter-spacing:.12em;text-indent:.12em;white-space:nowrap;margin:0 0 9px}
+.dib.d4{font-size:clamp(27px,8.8vw,36px)}      /* la propia puede llevar cuatro */
+.anclas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 4px}
+.anclas span{border:1px solid var(--line);border-radius:20px;padding:5px 13px;font-size:15px;line-height:1.35;color:var(--ivory);background:var(--ink);text-align:center}
+.anclas b,.cuento b{color:var(--brass);font-weight:700}
+.cuento{font-size:16px;line-height:1.5;color:var(--ivory);margin:0 0 4px}
+.cuento i{font-style:normal;color:var(--brass);letter-spacing:.1em}
+.asmas{display:block;margin:4px auto -6px;padding:0 18px;min-height:44px;background:transparent;color:var(--brass);font-size:15px}
+/* segundo nivel: entera */
+.entera{border-top:1px dashed var(--line);margin-top:10px;padding-top:14px}
+.entera>.lvltxt{margin:0 0 10px}
+.entera>.anclas{margin-bottom:14px}
+.entera .row{margin-top:16px}
+.entera .row .ghost{flex:1 1 auto;width:auto;display:flex;align-items:center;justify-content:center;gap:8px;margin:0;min-height:46px;padding:0 6px;font-size:14.5px;border-radius:23px;white-space:nowrap}
+@media(max-width:340px){.entera .row{gap:7px}.entera .row .ghost{font-size:13.5px;gap:5px;padding:0 3px}}
+/* la pista */
+#pista .dib{margin:18px 0 12px;font-size:clamp(38px,13.2vw,52px)}
+#pista .dib.d4{font-size:clamp(34px,10.6vw,44px)}
+#pista .cuento{margin-top:14px}
+#controls,#tctrl,.assoc{scroll-margin-bottom:calc(18px + env(safe-area-inset-bottom))}
+#controls .row .primary,#tctrl .row .primary{flex:1.5;width:auto}
+#controls .row .ghost,#tctrl .row .ghost{flex:1;width:auto}
+#cctrl{position:sticky;bottom:0;z-index:2;margin:0 -16px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(12,27,42,0),var(--ink) 14px)}
+/* ---------- tu propia asociación y la postal ---------- */
+.q{font-size:16.5px;line-height:1.45;margin:0}
+.q b{color:var(--brass);font-weight:700}
+.mia textarea{min-height:112px;margin:13px 0 0;padding:13px 14px;font-family:var(--body);font-size:16.5px;line-height:1.45;resize:none}
+.mia textarea::placeholder{color:#4d6c88}
+.mia .hint{font-size:14px;margin:8px 0 0}
+.mia .row{margin-top:14px}
+.mia .row button{flex:1;min-height:50px;padding:0 6px;font-size:15.5px;border-radius:14px;white-space:normal}
+.sig{font-size:18px;color:var(--faded);margin:8px 0 14px}
+.postal{display:block;width:100%;max-width:min(100%,62vh);margin:0 auto;border-radius:16px}
+/* ---------- tus paquetes y el catálogo ---------- */
+.big.mas{background:transparent;border:1px dashed var(--brass);color:var(--brass);margin:0 0 14px;font-weight:600}
+.big.mas .n{font-size:22px;line-height:1}
+.gsel.idi{margin:16px 0 4px}
+.gsel.idi button{font-family:var(--body);font-size:16px;letter-spacing:0;padding:0 18px}
+.prow{display:grid;grid-template-columns:52px minmax(0,1fr) 40px;align-items:center;gap:14px;width:100%;min-height:74px;margin:0 0 10px;padding:10px 14px 10px 12px;
+  background:var(--panel);border:1px solid var(--line);border-radius:15px;color:var(--ivory);text-align:left}
+.prow:active{background:#1a3350}
+.prow .sello{display:flex;flex-direction:column;align-items:center;justify-content:center;width:52px;height:52px;border-radius:13px;background:var(--ink);border:1px solid var(--line);
+  font-family:var(--disp);font-size:21px;font-weight:600;line-height:1.05;color:var(--brass)}
+.prow .sello small{font-size:10px;letter-spacing:.12em;font-weight:500}
+.prow .sello.dib2{font-size:26px;font-family:var(--body)}
+.prow .d b{display:block;font-size:17px;font-weight:600;line-height:1.28}
+.prow .d span{display:block;font-size:14px;color:var(--faded);margin-top:3px}
+.prow .m{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--brass);color:var(--brass);font-size:20px;line-height:1}
+.prow.on{border-color:var(--brass);background:#1b3149}
+.prow.on .m{background:var(--brass);color:#20180b;font-weight:700}
+.prow .m.baja{animation:baja .8s ease-in-out infinite alternate}      /* descargándose */
+@keyframes baja{to{opacity:.3;transform:translateY(3px)}}
+@media(prefers-reduced-motion:reduce){.prow .m.baja{animation:none}}
+/* ---------- novedades ---------- */
+.nov{margin:6px 0 18px}
+.nov div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid #2b4a66;font-size:16.5px;line-height:1.42}
+.nov div:first-child{border-top:0}
+.nov i{font-style:normal;font-size:25px;line-height:1.1;text-align:center}
+.nov b{color:var(--brass);font-weight:600}
 .seen{font-family:var(--disp);font-size:10px;letter-spacing:.1em;color:var(--faded);margin-left:auto;text-transform:uppercase}
 /* ---- Palabras del día (favoritas) ---- */
 .rgt{margin-left:auto;display:flex;align-items:center;gap:10px}
@@ -395,21 +457,21 @@ input[type=search]{-webkit-appearance:none;appearance:none}
 <script>
 /* ================= DATOS INICIALES ================= */
 const SEED = [
-{id:"underway-nav",en:"underway",es:"en marcha, navegando",sense:"náutico: hacerse a la mar",ipa:"/ˌʌndəˈweɪ/",fen:"The ship got underway at dawn.",fes:"El buque se hizo a la mar al amanecer."},
-{id:"underway-gen",en:"underway",es:"en curso, en desarrollo",sense:"general: algo que ya ha empezado",ipa:"/ˌʌndəˈweɪ/",fen:"A new training programme is underway.",fes:"Un nuevo programa de instrucción está en curso."},
+{id:"underway-nav",en:"underway",es:"en marcha, navegando",sense:"náutico: hacerse a la mar",ipa:"/ˌʌndəˈweɪ/",fen:"The ship got underway at dawn.",fes:"El buque se hizo a la mar al amanecer.",assoc:{bridge:"under = debajo; way = camino",scene:"Amanece. Se larga el último cabo y, DEBAJO del casco, el agua que llevaba toda la noche quieta se convierte en CAMINO y echa a correr hacia popa. Ya no estás atracado: navegas.",funny:"El café nota que el suelo se ha puesto en marcha y se asoma al borde de la taza a mirar.",recall:"El camino que ya corre bajo el casco: underway = en marcha, navegando.",why:"En el reglamento de abordajes tiene definición exacta: un buque está underway si no está fondeado, ni amarrado, ni varado. Hacerse a la mar es to get underway."}},
+{id:"underway-gen",en:"underway",es:"en curso, en desarrollo",sense:"general: algo que ya ha empezado",ipa:"/ˌʌndəˈweɪ/",fen:"A new training programme is underway.",fes:"Un nuevo programa de instrucción está en curso.",assoc:{bridge:"under = debajo; way = camino: ya corre bajo los pies",scene:"Llegas tarde al primer día de curso. Abres la puerta y el aula entera va rodando: DEBAJO de los pupitres corre un CAMINO y el profesor explica en marcha. Esto ya ha empezado: te toca subirte.",funny:"El último en llegar persigue su pupitre con la mochila abierta y va dejando un rastro de bolígrafos.",recall:"El camino ya corre debajo y no te ha esperado: underway = en curso.",why:"Es el mismo underway del buque que navega, llevado a planes, obras y negociaciones. Va detrás del verbo: the project is underway."}},
 {id:"watch-guard",en:"watch",es:"guardia",sense:"turno de servicio a bordo",ipa:"/wɒtʃ/",fen:"I am on watch from midnight to four.",fes:"Estoy de guardia de doce a cuatro.",assoc:{bridge:"el reloj (watch) con gorra",scene:"El oficial de guardia es un RELOJ de pared gigante con gorra de plato, plantado en el puente, vigilando sus cuatro horas. Cuando termina el turno, se le acaba la cuerda y se queda tieso.",funny:"Al relevarlo le dan cuerda con una llave del tamaño de un timón y revive de golpe, pidiendo café.",recall:"El reloj que vigila su turno: watch = guardia (y reloj, y vigilar).",why:"Es el mismo watch del reloj de pulsera: una guardia no es otra cosa que un turno medido por el reloj."}},
 {id:"drill-sim",en:"drill",es:"simulacro, ejercicio",sense:"práctica de adiestramiento",ipa:"/drɪl/",fen:"We ran a fire drill before getting underway.",fes:"Hicimos un simulacro de incendio antes de zarpar.",assoc:{bridge:"el taladro (drill) que repite y repite",scene:"Suena la alarma y toda la dotación corre al simulacro de incendio. Quien lo dirige lleva un TALADRO gigante y perfora el mismo punto una vez, y otra, y otra: repetir hasta que salga perfecto.",funny:"El taladro atraviesa la cubierta y asoma en la cámara de oficiales, justo en mitad del café de la mañana.",recall:"Repetir el mismo movimiento hasta dominarlo: drill = simulacro, ejercicio.",why:"Es la misma palabra que taladro, y por el mismo motivo: ambos consisten en repetir el mismo gesto sin parar."}},
-{id:"drill-tool",en:"drill",es:"taladro",sense:"herramienta",ipa:"/drɪl/",fen:"You will need a drill to fix that bracket.",fes:"Necesitarás un taladro para fijar ese soporte."},
+{id:"drill-tool",en:"drill",es:"taladro",sense:"herramienta",ipa:"/drɪl/",fen:"You will need a drill to fix that bracket.",fes:"Necesitarás un taladro para fijar ese soporte.",assoc:{bridge:"drill suena a lo que hace: drrril",scene:"Domingo, ocho de la mañana. Al otro lado de la pared, el vecino fija un soporte y su máquina grita su propio nombre: DRRRIL, DRRRIL, DRRRIL.",funny:"La broca asoma por el cabecero de tu cama, da los buenos días y pregunta si molesta.",recall:"La máquina que grita su nombre: drill = taladro.",why:"La palabra imita el ruido. Y de perforar el mismo punto una y otra vez sale el otro drill: el ejercicio que se repite hasta que sale solo."}},
 {id:"vessel",en:"vessel",es:"buque, embarcación",sense:"término formal",ipa:"/ˈvesl/",fen:"All vessels must report their position.",fes:"Todos los buques deben comunicar su posición.",assoc:{bridge:"vasija (misma raíz: latín vascellum)",scene:"En mitad de la bahía flota un VASO gigante de cristal con la dotación dentro, saludando desde el borde. Un buque no es más que un recipiente que flota.",funny:"Un gigante se acerca a beber del vaso y se lleva a media dotación en el primer trago.",recall:"El recipiente que flota: vessel = buque, embarcación.",why:"vessel y «vasija» vienen de la misma palabra latina. Por eso en inglés vessel también es un recipiente."}},
-{id:"readiness",en:"readiness",es:"alistamiento, disponibilidad",sense:"estado de preparación",ipa:"/ˈredinəs/",fen:"The crew maintained a high state of readiness.",fes:"La dotación mantuvo un alto grado de alistamiento."},
-{id:"deploy",en:"deploy",es:"desplegar",sense:"enviar fuerzas o medios",ipa:"/dɪˈplɔɪ/",fen:"The unit was deployed overseas for six months.",fes:"La unidad fue desplegada en el extranjero seis meses."},
+{id:"readiness",en:"readiness",es:"alistamiento, disponibilidad",sense:"estado de preparación",ipa:"/ˈredinəs/",fen:"The crew maintained a high state of readiness.",fes:"La dotación mantuvo un alto grado de alistamiento.",assoc:{bridge:"ready = listo; -ness = el estado de",scene:"Toda la dotación está en los tacos de salida, rodilla en tierra. El juez ha dicho READY y ahí siguen, sin moverse, LISTOS para salir en cualquier momento. Ese estar a punto es lo que se mide.",funny:"Llevan tres días así, y el cocinero les da la sopa sin que nadie levante las manos del suelo.",recall:"Estar listo y seguir estándolo: readiness = alistamiento, disponibilidad.",why:"Ready + -ness, como happy y happiness: la y pasa a i. Suele llevar grado: a high state of readiness. Y en las carreras se dice ready, steady, go!"}},
+{id:"deploy",en:"deploy",es:"desplegar",sense:"enviar fuerzas o medios",ipa:"/dɪˈplɔɪ/",fen:"The unit was deployed overseas for six months.",fes:"La unidad fue desplegada en el extranjero seis meses.",assoc:{bridge:"de playa",scene:"La unidad llega al otro lado del mundo como quien va DE PLAYA: del camión salen sombrillas, mesas plegables y tumbonas, y en diez minutos lo tienen todo extendido por la arena. Se quedan seis meses.",funny:"El sargento clava la sombrilla del puesto de mando y el viento se la lleva con él agarrado.",recall:"Llegan de playa y lo extienden todo: deploy = desplegar.",why:"«Deploy» suena a «de playa». Y por dentro es desplegar: las dos vienen del latín plicare, doblar. Vale para tropas, para medios y hasta para programas informáticos."}},
 {id:"deterrence",en:"deterrence",es:"disuasión",sense:"estrategia de defensa",ipa:"/dɪˈterəns/",fen:"Nuclear deterrence remains a pillar of NATO strategy.",fes:"La disuasión nuclear sigue siendo un pilar de la estrategia de la OTAN.",assoc:{bridge:"de terror",scene:"Ante la puerta del castillo, un dragón colosal escupe fuego solo para enseñar lo que puede hacer. Los ejércitos enemigos, muertos DE TERROR, dan media vuelta sin llegar a atacar: nadie se atreve.",funny:"El dragón ni pelea; basta con que bostece llamas y una tostada gigante cae del cielo para que huyan todos.",recall:"Meter tanto miedo que el enemigo no se atreva a atacar es deterrence: disuasión.",why:"«deter» suena a «de terror»; el enemigo que se retira aterrado sin combatir fija «disuadir»."}},
-{id:"chain-command",en:"chain of command",es:"cadena de mando",sense:"jerarquía militar",ipa:"/tʃeɪn əv kəˈmɑːnd/",fen:"Report the issue through the chain of command.",fes:"Comunica el problema por la cadena de mando."},
-{id:"roe",en:"rules of engagement",es:"reglas de enfrentamiento",sense:"normas de uso de la fuerza",ipa:"/ruːlz əv ɪnˈɡeɪdʒmənt/",fen:"The rules of engagement were briefed before the mission.",fes:"Las reglas de enfrentamiento se expusieron antes de la misión."},
-{id:"briefing",en:"briefing",es:"reunión informativa, exposición",sense:"antes de una actividad",ipa:"/ˈbriːfɪŋ/",fen:"Attendance at the morning briefing is mandatory.",fes:"La asistencia a la reunión informativa matinal es obligatoria."},
+{id:"chain-command",en:"chain of command",es:"cadena de mando",sense:"jerarquía militar",ipa:"/tʃeɪn əv kəˈmɑːnd/",fen:"Report the issue through the chain of command.",fes:"Comunica el problema por la cadena de mando.",assoc:{bridge:"chain = cadena; command = mando",scene:"El parte sube de mano en mano por una CADENA de gente: del cabo al sargento, del sargento al alférez, y así hasta arriba. Si intentas saltarte un ESLABÓN, la cadena se tensa y te devuelve a tu sitio.",funny:"Cuando llega arriba lleva tantas huellas de dedos que el almirante lo manda enmarcar.",recall:"El parte que sube eslabón a eslabón: chain of command = cadena de mando.",why:"Se dice igual en los dos idiomas. La trampa es command: es mando u orden, nunca «comando», que se escribe commando. Y el parte va THROUGH the chain of command."}},
+{id:"roe",en:"rules of engagement",es:"reglas de enfrentamiento",sense:"normas de uso de la fuerza",ipa:"/ruːlz əv ɪnˈɡeɪdʒmənt/",fen:"The rules of engagement were briefed before the mission.",fes:"Las reglas de enfrentamiento se expusieron antes de la misión.",assoc:{bridge:"engagement = compromiso, el del anillo; y también combate",scene:"Dos caballeros se encuentran en el puente del castillo. Uno hinca la rodilla y saca un ANILLO. Por dentro lleva grabadas las REGLAS: quién puede atacar, cuándo y con qué. Leídas, empieza el combate.",funny:"El otro contesta «sí, quiero» y se baja la visera.",recall:"El anillo con las normas del combate: rules of engagement = reglas de enfrentamiento.",why:"Engagement es comprometerse: entre novios, la pedida de mano; entre fuerzas, entrar en combate. La sigla, ROE, se usa también en español."}},
+{id:"briefing",en:"briefing",es:"reunión informativa, exposición",sense:"antes de una actividad",ipa:"/ˈbriːfɪŋ/",fen:"Attendance at the morning briefing is mandatory.",fes:"La asistencia a la reunión informativa matinal es obligatoria.",assoc:{bridge:"brief = breve",scene:"Siete de la mañana, sala llena, asistencia obligatoria. Quien expone pone sobre la mesa un reloj de arena diminuto: tiene que ser BREVE. Dice qué, quién, cuándo y dónde, y se sienta.",funny:"Con las prisas ha salido en calzoncillos, que en inglés, cómo no, son briefs.",recall:"Breve y antes de actuar: briefing = reunión informativa.",why:"Viene de brief, breve. Es ANTES de la actividad; la de después es el debriefing. El verbo es to brief: the crew was briefed."}},
 {id:"liaison",en:"liaison",es:"enlace",sense:"persona o función de coordinación",ipa:"/liˈeɪzɒn/",fen:"She acts as liaison between both navies.",fes:"Ella actúa de enlace entre ambas armadas.",assoc:{bridge:"Leia (Star Wars)",scene:"La princesa LEIA corre de una base rebelde a otra sin descanso, llevando mensajes secretos en un holograma («ayúdame, Obi-Wan»). Es la que conecta y coordina a los dos bandos para que se entiendan.",funny:"Lleva tantos mensajes a la vez que los moños se le llenan de notas adhesivas y parece un tablón de anuncios andante.",recall:"La persona que enlaza y coordina a dos partes es liaison: enlace.",why:"«liaison» empieza sonando como «Lei-a»; Leia haciendo de puente entre bandos fija «enlace»."}},
 {id:"overhaul",en:"overhaul",es:"revisión general, puesta a punto",sense:"mantenimiento a fondo",ipa:"/ˈəʊvəhɔːl/",fen:"The engine needs a complete overhaul.",fes:"El motor necesita una revisión general completa.",assoc:{bridge:"over + haul (halar, tirar del cabo)",scene:"En el dique, la dotación HALA todos los cabos del aparejo y los va pasando POR ENCIMA, uno a uno, palmo a palmo, sin dejarse ni un chicote. De ahí nació la palabra: repasar el aparejo entero tirando de él.",funny:"Halan con tantas ganas que el buque sale del agua y queda colgando como un jamón en la viga.",recall:"Repasar el aparejo entero, cabo por cabo, es overhaul: revisión general a fondo.",why:"Etimología náutica real: over + haul (halar). Era literalmente pasar revista al aparejo tirando de cada cabo; hoy vale para el motor entero."}},
-{id:"seamanship",en:"seamanship",es:"marinería, arte de navegar",sense:"destreza del marino",ipa:"/ˈsiːmənʃɪp/",fen:"Good seamanship prevented a collision.",fes:"La buena marinería evitó un abordaje."},
+{id:"seamanship",en:"seamanship",es:"marinería, arte de navegar",sense:"destreza del marino",ipa:"/ˈsiːmənʃɪp/",fen:"Good seamanship prevented a collision.",fes:"La buena marinería evitó un abordaje.",assoc:{bridge:"sea = mar; man = hombre; ship = barco",scene:"En una sola palabra caben los tres: el MAR, el HOMBRE y el BARCO. Él nota el viento en la oreja, mete timón antes de que nadie diga nada y los dos buques se cruzan sin tocarse.",funny:"Le da dos palmaditas al mamparo para agradecérselo, y juraría que el barco le ha guiñado un portillo.",recall:"Mar, hombre y barco entendiéndose: seamanship = marinería, arte de navegar.",why:"Ese -ship final no es «barco», aunque ayude: es el arte o la condición de algo, como en leadership o friendship."}},
 {id:"convey",en:"convey",es:"transmitir",sense:"una idea o sensación",ipa:"/kənˈveɪ/",fen:"It is hard to convey how demanding sea duty is.",fes:"Es difícil transmitir lo exigente que es el servicio en la mar.",assoc:{bridge:"conveyor belt (cinta transportadora)",scene:"Una CINTA TRANSPORTADORA gigante sale de la cabeza de una persona y lleva sus ideas, envueltas como paquetes, directas a la cabeza de otra. Cada idea viaja por la cinta y se entrega intacta al otro lado.",funny:"Una idea demasiado grande atasca la cinta y hay que empujarla con una carretilla entre tres operarios.",recall:"Llevar una idea de una mente a otra y entregarla es convey: transmitir.",why:"convey está dentro de «conveyor belt», la cinta que transporta; y es justo lo que hace Leia (liaison), que convey sus mensajes de un bando a otro."}},
 {id:"grasp-und",en:"grasp",es:"comprender, captar",sense:"entender una idea",ipa:"/ɡrɑːsp/",fen:"It took me a while to grasp the concept.",fes:"Tardé un poco en captar el concepto.",assoc:{bridge:"grasp suena a grapa: agarrar con el puño",scene:"Hulk, verde y enorme, ve flotar una idea como una bombilla encendida. La AGARRA al vuelo y la aprieta en el puño con la fuerza de una GRAPA de acero. Al abrir la mano se le ilumina la cara: la ha entendido.",funny:"De tanto apretarla la idea sale aplastada como un acordeón y tiene que inflarla soplando antes de usarla.",recall:"Agarrar una idea con la mano es entenderla: grasp = comprender, captar.",why:"«grasp» suena a «grapa» y agarrar es la base. En español hacemos lo mismo: «captar» y «pillar» una idea. Es el mismo grasp de sujetar con la mano."}},
 {id:"grasp-hold",en:"grasp",es:"agarrar, asir",sense:"sujetar con la mano",ipa:"/ɡrɑːsp/",fen:"He grasped the rail as the ship rolled.",fes:"Se agarró al pasamanos cuando el buque dio un balance.",assoc:{bridge:"grapa",scene:"Hulk, furioso y verde, AGARRA una grapadora del tamaño de un autobús. De un puñetazo clava una GRAPA de acero que une dos rascacielos, y luego se agarra él mismo a un puente con las dos manos para no caer.",funny:"La grapa es tan grande que las palomas la usan de tobogán.",recall:"El agarre bestial de Hulk sujetando la grapa es grasp: agarrar con fuerza.",why:"«grasp» suena a «grap(a)»; el agarre potente fija el significado."}},
@@ -424,15 +486,15 @@ const SEED = [
 {id:"account-share",en:"account for",es:"representar, suponer",sense:"una parte o proporción",ipa:"/əˈkaʊnt fɔː/",fen:"Fuel accounts for a third of the budget.",fes:"El combustible representa un tercio del presupuesto.",assoc:{bridge:"account = cuenta: el ábaco que mide",scene:"Te preguntan cuánto pesa el combustible en el presupuesto. Sacas un ÁBACO gigante y apartas sus bolas: ocupan una fila entera de las tres. Un tercio del total es suyo.",funny:"Las bolas del combustible están tan gordas que no dejan sitio a las demás y se caen al suelo.",recall:"Contar cuánto ocupa dentro del total: account for = representar, suponer.",why:"account es cuenta: aquí no das cuentas, cuentas cuánto ocupa. Misma raíz que account for «dar razón de algo»."}},
 {id:"carry-out",en:"carry out",es:"llevar a cabo, realizar",sense:"una tarea o plan",ipa:"/ˈkæri aʊt/",fen:"The inspection was carried out last week.",fes:"La inspección se llevó a cabo la semana pasada.",assoc:{bridge:"carry = llevar; out = hasta fuera, hasta el final",scene:"Te dan una orden metida en una caja. No basta con cogerla: la LLEVAS hasta la puerta y la sacas FUERA, al mundo real, donde ya está hecha.",funny:"El que la lleva hasta media cubierta y la suelta ve cómo la caja le persigue por el pasillo hasta que la saca entera.",recall:"Llevar algo hasta fuera, hasta que está hecho: carry out = llevar a cabo.",why:"En español decimos igual: llevar a CABO, llevarlo hasta el extremo. Ese extremo es el out."}},
 {id:"comply",en:"comply with",es:"cumplir, acatar",sense:"una norma u orden",ipa:"/kəmˈplaɪ wɪð/",fen:"All personnel must comply with safety regulations.",fes:"Todo el personal debe cumplir las normas de seguridad.",assoc:{bridge:"comply suena a «cumplo»",scene:"Un inspector te planta delante un reglamento del tamaño de una puerta. Te cuadras y dices COMPLY, que suena a CUMPLO. El reglamento se cierra satisfecho.",funny:"El que lo dice con los dedos cruzados ve cómo el reglamento se abre solo por la página que ha incumplido.",recall:"COMPLY suena a CUMPLO: comply with = cumplir, acatar.",why:"Mismo origen latino que «cumplir». Y ojo: siempre lleva WITH detrás, nunca va solo."}},
-{id:"assess",en:"assess",es:"evaluar, valorar",sense:"analizar una situación",ipa:"/əˈses/",fen:"We need to assess the damage before sailing.",fes:"Tenemos que evaluar los daños antes de navegar."},
+{id:"assess",en:"assess",es:"evaluar, valorar",sense:"analizar una situación",ipa:"/əˈses/",fen:"We need to assess the damage before sailing.",fes:"Tenemos que evaluar los daños antes de navegar.",assoc:{bridge:"asesor (misma raíz: latín assessor)",scene:"Tras el golpe llega el ASESOR con casco, libreta y lupa. Antes de dejaros zarpar recorre el buque entero y le pone nota a cada abolladura: esta, leve; esta, grave; esta, tres semanas de astillero.",funny:"Le pone nota hasta al café de la cámara: un cuatro y medio, y recomienda no navegar con él.",recall:"El asesor que pone nota a los daños: assess = evaluar, valorar.",why:"Las dos vienen del que se sentaba al lado del juez para ayudarle a decidir. Se dice a-SÉS, con la fuerza al final. El nombre es assessment."}},
 {id:"nevertheless",en:"nevertheless",es:"no obstante, sin embargo",sense:"conector formal de contraste",ipa:"/ˌnevəðəˈles/",fen:"The sea was rough; nevertheless, we completed the exercise.",fes:"La mar estaba dura; no obstante, completamos el ejercicio.",assoc:{bridge:"never + the + less (nunca lo menos)",scene:"Al orador le cortan el micrófono, le apagan la luz y le echan un jarro de agua fría encima. Y aun así NUNCA se hace MENOS: se sube a la mesa y termina el discurso a voz en grito, chorreando.",funny:"Media bancada le aplaude con guantes de boxeo puestos, que suenan como truenos.",recall:"Nunca menos, pase lo que pase: nevertheless = no obstante, sin embargo.",why:"Pártela en never + the + less: por mucho que le echen encima, no se reduce ni un milímetro."}},
-{id:"furthermore",en:"furthermore",es:"además, es más",sense:"conector formal de adición",ipa:"/ˌfɜːðəˈmɔː/",fen:"Furthermore, the new system reduces fuel consumption.",fes:"Además, el nuevo sistema reduce el consumo de combustible."},
+{id:"furthermore",en:"furthermore",es:"además, es más",sense:"conector formal de adición",ipa:"/ˌfɜːðəˈmɔː/",fen:"Furthermore, the new system reduces fuel consumption.",fes:"Además, el nuevo sistema reduce el consumo de combustible.",assoc:{bridge:"further = más lejos; more = más",scene:"El orador no lee sus argumentos: los dispara con arco. El primero llega a mitad de la sala; el segundo, MÁS LEJOS; y cuando ya todos van a aplaudir saca uno MÁS, que atraviesa la pared del fondo.",funny:"Cruza la calle y se clava en la puerta del ministerio, con acuse de recibo.",recall:"Un argumento más, y más lejos: furthermore = además, es más.",why:"Sirve para lo mismo que moreover: altérnalos y no te repites. Abre la frase y lleva coma detrás: Furthermore, …"}},
 {id:"albeit",en:"albeit",es:"aunque, si bien",sense:"concesivo culto",ipa:"/ɔːlˈbiːɪt/",fen:"It was a useful course, albeit a demanding one.",fes:"Fue un curso útil, aunque exigente.",assoc:{bridge:"all be it → «aunque (así) sea»",scene:"Un caballero medieval negocia la rendición de un castillo. El enemigo le ofrece un trato durísimo y él, cruzándose de brazos, acaba cediendo a regañadientes: «Está bien... ALL BE IT (sea como sea, aunque me cueste sangre), acepto el trato».",funny:"Firma con cara de asco mientras el dragón, detrás, le seca una lágrima con la punta del ala.",recall:"Ese «sí, pero...», ese «sea como sea, aunque no me guste», es albeit: aunque, si bien.",why:"albeit viene de «all be it» (aunque ello sea) y suena «ol-BI-it», con la «be» dentro; el caballero que cede «sea como sea» fija «aunque»."}},
 {id:"notwithstanding",en:"notwithstanding",es:"a pesar de, pese a",sense:"concesivo formal",ipa:"/ˌnɒtwɪθˈstændɪŋ/",fen:"Notwithstanding the weather, the drill went ahead.",fes:"A pesar del tiempo, el simulacro siguió adelante.",assoc:{bridge:"not withstanding (nada lo resiste/detiene)",scene:"El mismo caballero del castillo marcha hacia la batalla en mitad de una tormenta brutal: granizo del tamaño de melones, rayos, viento huracanado. Nada lo detiene; avanza A PESAR DE todo, con la armadura humeante.",funny:"El granizo rebota en su yelmo tocando una melodía, pero él sigue caminando como si tal cosa.",recall:"Seguir adelante y que nada te frene, pese a todo, es notwithstanding: a pesar de.",why:"se parte en not + withstanding: nada «resiste/detiene» su avance; el caballero cruzando la tormenta fija «a pesar de»."}},
 {id:"hence",en:"hence",es:"por lo tanto, de ahí",sense:"consecuencia formal",ipa:"/hens/",fen:"The radar failed; hence the delay.",fes:"El radar falló; de ahí el retraso.",assoc:{bridge:"hens (gallinas) — suena igual",scene:"El presidente golpea el mazo y anuncia la consecuencia: «el radar falló, POR LO TANTO...». Y por la puerta del hemiciclo entran volando cien GALLINAS cacareando, una por cada consecuencia.",funny:"Las gallinas ponen huevos en los escaños y, al romperse, cada huevo dice con voz grave «por lo tanto».",recall:"Las gallinas que llegan detrás de la causa: hence = por lo tanto, de ahí.",why:"hence suena casi igual que hens. Cuanto más absurdo, mejor se queda pegado."}},
 {id:"even-though",en:"even though",es:"aun cuando, a pesar de que",sense:"concesivo con hechos reales",ipa:"/ˈiːvn ðəʊ/",fen:"Even though I was exhausted, I kept studying.",fes:"Aun estando agotado, seguí estudiando.",assoc:{bridge:"though = aunque; even = por mucho que sea así",scene:"Estás empapado y helado en el puente. Es un HECHO, no una hipótesis. Y aun así sigues la guardia hasta el relevo.",funny:"El relevo llega seco porque ha venido por dentro, y no entiende de qué te quejas.",recall:"Aunque sea verdad, sigue siendo así: even though = aun cuando, a pesar de que.",why:"La trampa es EVEN IF. Even though va con hechos reales («llueve, y aun así salgo»); even if va con hipótesis («aunque lloviera, saldría»). Confundirlos canta mucho."}},
 {id:"some-extent",en:"to some extent",es:"hasta cierto punto",sense:"matizar una afirmación",ipa:"/tə sʌm ɪkˈstent/",fen:"To some extent, I agree with that view.",fes:"Hasta cierto punto, coincido con esa opinión.",assoc:{bridge:"extent = extensión, hasta dónde llega",scene:"Sacas la cinta métrica y la extiendes, pero no del todo: la paras a la mitad y la sujetas ahí. Hasta ahí llegas, y ni un palmo más.",funny:"La cinta intenta recogerse sola y acabas defendiendo tu matiz a dos manos.",recall:"La cinta extendida solo hasta la mitad: to some extent = hasta cierto punto.",why:"Es el matizador más rentable del examen: te permite dar la razón a medias sin comprometerte. To a large extent, to some extent, to a certain extent."}},
-{id:"arguably",en:"arguably",es:"posiblemente, podría decirse",sense:"opinión defendible",ipa:"/ˈɑːɡjuəbli/",fen:"It is arguably the best warship of its class.",fes:"Es posiblemente el mejor buque de guerra de su clase."},
+{id:"arguably",en:"arguably",es:"posiblemente, podría decirse",sense:"opinión defendible",ipa:"/ˈɑːɡjuəbli/",fen:"It is arguably the best warship of its class.",fes:"Es posiblemente el mejor buque de guerra de su clase.",assoc:{bridge:"argue = argumentar; -ably = se puede",scene:"En el muelle, un marinero defiende que su buque es el mejor de su clase. Saca fotos, datos y una maqueta. Nadie lo firmaría ante notario, pero tampoco hay quien se lo tumbe: se puede ARGUMENTAR.",funny:"A medianoche sigue argumentando con un noray, y el noray asiente.",recall:"Se puede argumentar que sí: arguably = posiblemente, podría decirse.",why:"La trampa: suena a «discutible», y es al revés. Juega a favor. Arguably the best quiere decir que hay buenas razones para creerlo."}},
 {id:"could-argued",en:"it could be argued that",es:"podría argumentarse que",sense:"introducir opinión con cautela",ipa:"/ɪt kʊd bi ˈɑːɡjuːd ðæt/",fen:"It could be argued that discipline matters more than talent.",fes:"Podría argumentarse que la disciplina importa más que el talento.",assoc:{bridge:"podría argumentarse... ¿por quién? No se dice",scene:"Sueltas una opinión fuerte en la reunión, pero en vez de firmarla la dejas sobre la mesa en un sobre sin remite. La idea está ahí; tu nombre no.",funny:"Alguien pregunta quién lo ha dicho y todos miran al techo, incluido tú.",recall:"La opinión sin remite: it could be argued that = podría argumentarse que.",why:"Es pasiva a propósito: el inglés formal usa este recurso para plantear una idea sin asumirla. En examen escrito da nivel inmediato."}},
 {id:"as-far",en:"as far as I am concerned",es:"por lo que a mí respecta",sense:"opinión personal marcada",ipa:"/əz fɑːr əz aɪm kənˈsɜːnd/",fen:"As far as I am concerned, the plan is sound.",fes:"Por lo que a mí respecta, el plan es sólido.",assoc:{bridge:"as far as = hasta donde llega mi terreno",scene:"Trazas un círculo a tu alrededor en la cubierta y dices: dentro de esto decido yo, y esto es lo que opino. Fuera del círculo no me meto.",funny:"El círculo lo pintas tan grande que abarca el puente y el Comandante se encuentra dentro.",recall:"Hasta donde llega mi terreno: as far as I am concerned = por lo que a mí respecta.",why:"Marca que es TU opinión y nada más, y además acota: dentro de mi competencia. Variantes útiles: as far as I know, as far as the budget is concerned."}},
 {id:"by-large",en:"by and large",es:"en líneas generales",sense:"valoración global",ipa:"/baɪ ənd lɑːdʒ/",fen:"By and large, the deployment was a success.",fes:"En líneas generales, el despliegue fue un éxito.",assoc:{bridge:"bailan largo (by and large)",scene:"Son las tres de la mañana en una boda. ¿Qué tal ha ido? Ya nadie se acuerda del discurso del padrino ni de si la sopa llegó fría: la pista sigue llena y la gente lleva horas sin sentarse. Si BAILAN LARGO, la boda fue bien.",funny:"El abuelo ha soltado el bastón y se marca un breakdance, y el cura da vueltas con la sotana al hombro y los zapatos en la mano.",recall:"«Bailan largo» suena a by and large: si bailan largo, en líneas generales fue bien.",why:"Aparte del sonido, la escena es el significado: juzgas la boda entera por un indicador amplio, sin entrar en detalles. (De paso: el origen real es náutico, «by» ceñido y «large» a viento largo.)"}},
@@ -472,11 +534,11 @@ const SEED = [
 {id:"enhance",en:"enhance",es:"mejorar, potenciar",sense:"aumentar la calidad de algo",ipa:"/ɪnˈhɑːns/",fen:"Training enhances both confidence and skill.",fes:"El adiestramiento potencia la confianza y la destreza.",assoc:{bridge:"ensanche (suena a «en-hans»)",scene:"El marinero flaco entra en el gimnasio del buque y, tras el adiestramiento, sale ENSANCHADO: el doble de ancho, el doble de firme, el doble de seguro.",funny:"Se ensancha tanto que ya no cabe por la escotilla y tienen que sacarlo por la torreta con una grúa.",recall:"Lo que se ensancha, mejora: enhance = mejorar, potenciar.",why:"enhance suena a «ensanche». No es solo crecer: es ganar calidad."}},
 {id:"hinder",en:"hinder",es:"dificultar, entorpecer",sense:"frenar un avance",ipa:"/ˈhɪndə/",fen:"Poor visibility hindered the operation.",fes:"La escasa visibilidad dificultó la operación.",assoc:{bridge:"hindú",scene:"Un elefante HINDÚ colosal, cubierto de joyas, se sienta plácidamente en mitad de una autopista de ocho carriles. Nadie puede pasar: se forma un atasco de mil coches que pitan mientras el elefante se abanica con las orejas, tan tranquilo.",funny:"Reparte té a los conductores atrapados mientras la cola llega hasta el horizonte.",recall:"El elefante hindú que bloquea el paso es hinder: dificultar, entorpecer.",why:"«hinder» suena a «hindú»; el estorbo gigante fija «dificultar»."}},
 {id:"tackle",en:"tackle",es:"abordar, atajar",sense:"un problema con decisión",ipa:"/ˈtækl/",fen:"We must tackle the problem at its root.",fes:"Debemos atajar el problema de raíz.",assoc:{bridge:"tacle (el placaje de rugby)",scene:"El problema viene corriendo hacia ti por el pasillo como un delantero de rugby de 120 kilos. En vez de esquivarlo, bajas el hombro y le haces un TACLE que lo tumba de raíz.",funny:"El problema se levanta pidiendo repetición al árbitro y le haces otro tacle, por si acaso.",recall:"Placar el problema en lugar de esquivarlo: tackle = abordar, atajar.",why:"«Tacle» se usa igual en español: la imagen y el sonido van juntos."}},
-{id:"overcome",en:"overcome",es:"superar, vencer",sense:"una dificultad",ipa:"/ˌəʊvəˈkʌm/",fen:"She overcame her fear of speaking in public.",fes:"Superó su miedo a hablar en público."},
-{id:"accomplish",en:"accomplish",es:"lograr, cumplir",sense:"un objetivo o misión",ipa:"/əˈkʌmplɪʃ/",fen:"The mission was accomplished without incident.",fes:"La misión se cumplió sin incidentes."},
-{id:"drawback",en:"drawback",es:"inconveniente, desventaja",sense:"punto débil de un plan",ipa:"/ˈdrɔːbæk/",fen:"The main drawback is the cost.",fes:"El principal inconveniente es el coste."},
+{id:"overcome",en:"overcome",es:"superar, vencer",sense:"una dificultad",ipa:"/ˌəʊvəˈkʌm/",fen:"She overcame her fear of speaking in public.",fes:"Superó su miedo a hablar en público.",assoc:{bridge:"over = por encima; come = venir, llegar",scene:"Le toca hablar en público y el miedo se planta delante: un muro de tres metros con dientes. Ella coge carrerilla, PASA POR ENCIMA y cae de pie al otro lado, justo delante del micrófono.",funny:"El miedo, desde abajo, levanta un cartel con la nota del salto: un diez.",recall:"Pasar por encima de lo que te frena: overcome = superar, vencer.",why:"Superar lleva lo mismo dentro: súper, por encima. En pasado, overcame; el participio vuelve a ser overcome. Va con fear, difficulties, obstacles."}},
+{id:"accomplish",en:"accomplish",es:"lograr, cumplir",sense:"un objetivo o misión",ipa:"/əˈkʌmplɪʃ/",fen:"The mission was accomplished without incident.",fes:"La misión se cumplió sin incidentes.",assoc:{bridge:"accomplish suena a cómplice",scene:"Tres de la mañana. Tú y tu CÓMPLICE, con antifaz, vais tachando la lista: pasillo, hecho; puerta, hecho; nevera, hecho. Misión cumplida, sin un solo incidente.",funny:"El botín es media tortilla, y os la coméis de pie celebrándolo en voz baja.",recall:"Con tu cómplice, misión cumplida: accomplish = lograr, cumplir.",why:"Cómplice en inglés es accomplice, casi igual. No lo confundas con comply: comply with es cumplir una norma; accomplish, lograr un objetivo."}},
+{id:"drawback",en:"drawback",es:"inconveniente, desventaja",sense:"punto débil de un plan",ipa:"/ˈdrɔːbæk/",fen:"The main drawback is the cost.",fes:"El principal inconveniente es el coste.",assoc:{bridge:"draw = tirar; back = hacia atrás",scene:"El plan es redondo y sales corriendo con él bajo el brazo. A los tres pasos algo TIRA de ti HACIA ATRÁS: llevas la factura enganchada al cinturón con una goma.",funny:"Corres en el sitio, como en los dibujos animados, y la factura aprovecha para crecer.",recall:"Lo que tira de un buen plan hacia atrás: drawback = inconveniente.",why:"No tumba el plan: lo frena. Va mucho en the main drawback is… Y no es setback, que es un revés que te ocurre por el camino."}},
 {id:"asset",en:"asset",es:"baza, activo",sense:"algo valioso que se posee",ipa:"/ˈæset/",fen:"Language skills are a real asset in NATO posts.",fes:"Los idiomas son una verdadera baza en puestos OTAN.",assoc:{bridge:"AS (el naipe que te guardas)",scene:"En la mesa de negociación de la OTAN, cuando parece que estás perdido, sacas el AS de la manga: hablas cuatro idiomas. Ese as cambia la partida.",funny:"Te salen tantos ases de la manga que la mesa se hunde y los demás recogen y se van.",recall:"Tu as es tu baza: asset = baza, activo.",why:"asset empieza por AS, y una baza es exactamente eso: la carta buena que tienes."}},
-{id:"outcome",en:"outcome",es:"resultado, desenlace",sense:"de un proceso",ipa:"/ˈaʊtkʌm/",fen:"The outcome of the talks is still uncertain.",fes:"El resultado de las conversaciones aún es incierto."},
+{id:"outcome",en:"outcome",es:"resultado, desenlace",sense:"de un proceso",ipa:"/ˈaʊtkʌm/",fen:"The outcome of the talks is still uncertain.",fes:"El resultado de las conversaciones aún es incierto.",assoc:{bridge:"out = fuera; come = venir: lo que acaba saliendo",scene:"Llevan días negociando a puerta cerrada. En la plaza, todos miran la chimenea: lo que SALGA por ahí dirá cómo ha terminado. ¿Humo blanco o humo negro?",funny:"Sale rosa, y hay que ir a buscar el manual.",recall:"Lo que sale al final: outcome = resultado, desenlace.",why:"Es el final de un proceso, incierto hasta que llega: the outcome of the talks, of the election. El verbo de la familia es turn out, resultar."}},
 {id:"milestone",en:"milestone",es:"hito",sense:"logro que marca una etapa",ipa:"/ˈmaɪlstəʊn/",fen:"Passing the SLP will be a milestone in my career.",fes:"Aprobar el SLP será un hito en mi carrera.",assoc:{bridge:"mile + stone (la piedra miliar)",scene:"El corredor de maratón pasa junto a una PIEDRA enorme con un número tallado. Cada piedra marca una etapa conquistada. Al llegar a la que pone SLP, la piedra se enciende como una farola.",funny:"Se la quiere llevar a casa de recuerdo y se queda bloqueado abrazado a ella en mitad de la carretera.",recall:"La piedra que marca una etapa conseguida: milestone = hito.",why:"mile + stone: las calzadas romanas tenían una piedra por cada milla para saber cuánto llevabas hecho."}},
 {id:"insight",en:"insight",es:"comprensión profunda, perspectiva",sense:"visión clara de un asunto",ipa:"/ˈɪnsaɪt/",fen:"The course gave me valuable insight into leadership.",fes:"El curso me dio una valiosa comprensión del liderazgo.",assoc:{bridge:"in + sight (vista hacia DENTRO)",scene:"El mismo búho sabio que mira hacia atrás se posa en tu hombro, te enfoca DENTRO de la cabeza con una linterna y ve los engranajes girando: entiende por dentro cómo funciona todo.",funny:"Dentro de la cabeza hay un hámster corriendo en una rueda que, al verse iluminado, saluda con la patita.",recall:"Ver por dentro: insight = comprensión profunda, perspectiva.",why:"in + sight = vista hacia dentro. Es el mismo búho de hindsight (mira atrás) y de foresee (mira adelante): tres miradas, tres palabras."}},
 {id:"foresee",en:"foresee",es:"prever",sense:"anticipar lo que vendrá",ipa:"/fɔːˈsiː/",fen:"Nobody could foresee the storm.",fes:"Nadie pudo prever el temporal.",assoc:{bridge:"fore + see (ver POR DELANTE)",scene:"El mismo búho se adelanta volando por la proa del buque, se planta kilómetros por delante y ve el temporal antes de que llegue. Vuelve a toda ala y avisa al puente.",funny:"Trae un paraguas diminuto entre las garras como prueba del temporal, y no le cabe ni la cabeza debajo.",recall:"Ver lo que viene antes de que llegue: foresee = prever.",why:"fore = delante. Completa el trío del búho: hindsight mira atrás, insight mira dentro, foresee mira adelante."}},
@@ -485,33 +547,33 @@ const SEED = [
 {id:"moor",en:"moor",es:"amarrar",sense:"sujetar el buque a puerto",ipa:"/mʊə/",fen:"The frigate moored alongside at noon.",fes:"La fragata amarró al costado a mediodía.",assoc:{bridge:"MUUU (suena /muə/)",scene:"La fragata entra a puerto y el cabo de amarre lo dan a una VACA colosal plantada en el muelle, que hace MUUU mientras le pasan el cabo por los cuernos. La vaca es la bita.",funny:"La vaca se despista, da dos pasos hacia el pienso y se lleva la fragata detrás como un globo.",recall:"Dar el cabo a la vaca que hace MUU: moor = amarrar.",why:"moor se pronuncia casi «muu»; el mugido te deja la palabra pegada al muelle."}},
 {id:"berth",en:"berth",es:"atraque, puesto de atraque",sense:"lugar del buque en puerto",ipa:"/bɜːθ/",fen:"The harbour has no free berths today.",fes:"El puerto no tiene atraques libres hoy.",assoc:{bridge:"Bert (Barrio Sésamo)",scene:"BERT, el de la uniceja, ahora gigantesco, intenta aparcar un transatlántico en un hueco minúsculo entre dos yates. Suda, gira un volante enorme y grita «¡a la izquierda, a la izquierda!» hasta que el barco encaja con un CLONC en su plaza.",funny:"Ernie lo dirige desde el muelle con dos paletas de ping-pong, muerto de risa.",recall:"Bert metiendo el barco en su plaza es berth: el puesto de atraque.",why:"«berth» suena a «Bert»; la maniobra de aparcar el barco fija «atraque»."}},
 {id:"gale",en:"gale",es:"temporal, vendaval",sense:"viento muy fuerte en la mar",ipa:"/ɡeɪl/",fen:"A gale forced us to change course.",fes:"Un temporal nos obligó a cambiar de rumbo.",assoc:{bridge:"Gales",scene:"El país entero de GALES sale volando por los aires arrastrado por un viento monstruoso: ovejas, castillos y jugadores de rugby girando en un tornado gigante sobre el mar.",funny:"Un dragón galés se aferra desesperado a una farola gritando, con la bufanda estirada tres kilómetros por el vendaval.",recall:"El vendaval que se lleva Gales entero es gale: temporal, vendaval.",why:"«gale» suena casi igual que «Gales»; el viento que arrasa el país fija «temporal»."}},
-{id:"treaty",en:"treaty",es:"tratado",sense:"acuerdo entre naciones",ipa:"/ˈtriːti/",fen:"Both nations signed a defence treaty.",fes:"Ambas naciones firmaron un tratado de defensa."},
-{id:"alliance",en:"alliance",es:"alianza",sense:"unión entre países o fuerzas",ipa:"/əˈlaɪəns/",fen:"NATO is the most successful alliance in history.",fes:"La OTAN es la alianza más exitosa de la historia."},
-{id:"warfare",en:"warfare",es:"guerra, arte de la guerra",sense:"forma de combatir",ipa:"/ˈwɔːfeə/",fen:"Cyber warfare is a growing threat.",fes:"La guerra cibernética es una amenaza creciente."},
+{id:"treaty",en:"treaty",es:"tratado",sense:"acuerdo entre naciones",ipa:"/ˈtriːti/",fen:"Both nations signed a defence treaty.",fes:"Ambas naciones firmaron un tratado de defensa.",assoc:{bridge:"treat = trato, como en «truco o trato»",scene:"Noche de Halloween. Dos presidentes se abren la puerta a la vez. «¿Truco o TRATO?» «Trato.» Y en vez de caramelos sacan un pergamino y se ponen a firmar.",funny:"Los caramelos se reparten después, por cuotas y con intérprete.",recall:"Truco o trato, y firman: treaty = tratado.",why:"Treat y treaty son familia, como trato y tratado. Se firma con sign y se ratifica con ratify. El plural es treaties."}},
+{id:"alliance",en:"alliance",es:"alianza",sense:"unión entre países o fuerzas",ipa:"/əˈlaɪəns/",fen:"NATO is the most successful alliance in history.",fes:"La OTAN es la alianza más exitosa de la historia.",assoc:{bridge:"alianza, como el anillo de boda",scene:"En el altar no hay dos novios: hay una fila de países. Uno a uno se ponen la misma ALIANZA de oro y prometen lo mismo: si tocan a uno, nos tocan a todos.",funny:"El arroz lo tiran con votación previa y en dos idiomas oficiales.",recall:"La alianza que se ponen los países: alliance = alianza.",why:"Casi la misma palabra; lo que cambia es la fuerza, que va en medio: a-LÁI-ans. De ahí salen ally, aliado, y the Allies, los Aliados."}},
+{id:"warfare",en:"warfare",es:"guerra, arte de la guerra",sense:"forma de combatir",ipa:"/ˈwɔːfeə/",fen:"Cyber warfare is a growing threat.",fes:"La guerra cibernética es una amenaza creciente.",assoc:{bridge:"war = guerra; fare = tarifa, la del taxi",scene:"Un general para un taxi: «A la guerra». El taxista señala el cartel de TARIFAS: terrestre, naval, aérea y la más nueva, la cibernética, que no sale ni del garaje.",funny:"Lo primero que le cobran es la bajada de bandera, y el general se lo toma como algo personal.",recall:"Cada forma de guerra, con su tarifa: warfare = guerra, arte de la guerra.",why:"War es la guerra; warfare, la manera de hacerla. Por eso suele llevar apellido: naval, cyber, trench warfare. Y no tiene plural."}},
 {id:"threat",en:"threat",es:"amenaza",sense:"peligro potencial",ipa:"/θret/",fen:"Hybrid threats are difficult to detect.",fes:"Las amenazas híbridas son difíciles de detectar.",assoc:{bridge:"three (tres) — mismo arranque THR-",scene:"El vigía del castillo grita desde la torre: en el horizonte aparecen TRES velas negras. Todavía no ha pasado nada, nadie ha disparado, pero esas tres siluetas lo cambian todo. Eso es la amenaza.",funny:"El dragón, de los nervios, cuenta las velas con las garras una y otra vez y siempre le salen cuatro.",recall:"Lo que aún no te ha hecho daño pero puede hacértelo: threat = amenaza.",why:"Se agarra a THREE porque comparten el arranque THR-: lengua entre los dientes, nunca «tret»."}},
-{id:"ceasefire",en:"ceasefire",es:"alto el fuego",sense:"cese de hostilidades",ipa:"/ˈsiːsfaɪə/",fen:"The ceasefire collapsed after two days.",fes:"El alto el fuego se rompió a los dos días."},
+{id:"ceasefire",en:"ceasefire",es:"alto el fuego",sense:"cese de hostilidades",ipa:"/ˈsiːsfaɪə/",fen:"The ceasefire collapsed after two days.",fes:"El alto el fuego se rompió a los dos días.",assoc:{bridge:"cease = cesar; fire = fuego",scene:"Un árbitro cruza el campo de batalla cerrando llaves de gas, una a una: clic, clic, clic. CESA el FUEGO y se hace un silencio enorme. A los dos días, alguien enciende una cerilla.",funny:"Era para las velas de una tarta, pero ya nadie se fía.",recall:"Cesa el fuego: ceasefire = alto el fuego.",why:"Es literal: cease, cesar, y fire, fuego. No es la paz, es la pausa. Se acuerda (agree), se rompe (break) o se viene abajo (collapse)."}},
 {id:"casualty",en:"casualty",es:"baja, víctima",sense:"herido o muerto en operación",ipa:"/ˈkæʒuəlti/",fen:"The operation ended without casualties.",fes:"La operación terminó sin bajas.",assoc:{bridge:"se disfraza de «casualidad»",scene:"CASUALTY se presenta ante el tribunal vestida de trébol de cuatro hojas: «soy la casualidad». El juez abre la puerta del fondo y entran camilleros con heridos de la operación. «Tú no eres la suerte: tú eres la BAJA.»",funny:"Al caérsele el trébol aparece debajo un casco militar abollado, y el trébol se marchita de golpe en el suelo.",recall:"Nada de casualidad: casualty = baja, víctima.",why:"Es de los falsos amigos más peligrosos del examen: suena a «casualidad» y significa justo lo contrario de algo afortunado."}},
 {id:"withdrawal",en:"withdrawal",es:"retirada",sense:"repliegue de fuerzas",ipa:"/wɪðˈdrɔːəl/",fen:"The withdrawal was completed ahead of schedule.",fes:"La retirada se completó antes de lo previsto.",assoc:{bridge:"with + draw (echar hacia atrás)",scene:"Tras el asedio, el ejército del caballero da media vuelta y se repliega: arrastran HACIA ATRÁS (draw back) las catapultas, los estandartes y hasta el dragón, alejándose del castillo en orden.",funny:"El dragón se resiste a irse y lo llevan a rastras como un perro que no quiere salir del parque.",recall:"Echar las tropas hacia atrás y replegarse es withdrawal: retirada. (También «sacar» dinero del cajero.)",why:"withdrawal = with + draw, «draw back» es echar hacia atrás; el ejército replegándose fija «retirada»."}},
 {id:"breach",en:"breach",es:"brecha; incumplimiento; violación",sense:"rotura o quebrantamiento (de un muro, una norma, la seguridad)",ipa:"/briːtʃ/",fen:"The leak was a serious breach of security.",fes:"La filtración fue una grave brecha de seguridad.",assoc:{bridge:"brecha (casi la misma palabra)",scene:"Un ariete golpea la muralla del castillo y abre una BRECHA enorme; por ese boquete se cuela el enemigo. La misma imagen sirve cuando alguien abre una brecha en la seguridad y por ahí se escapa un secreto.",funny:"Por la brecha entran los soldados... y detrás el dragón, que se queda atascado a medias moviendo las patitas en el aire.",recall:"Una rotura en el muro, o el quebrantamiento de una norma o de la seguridad, es breach: brecha, incumplimiento.",why:"breach y «brecha» vienen de la misma raíz y suenan casi igual; el boquete en la muralla fija el significado."}},
-{id:"surveillance",en:"surveillance",es:"vigilancia",sense:"observación continua",ipa:"/səˈveɪləns/",fen:"The area is under constant surveillance.",fes:"La zona está bajo vigilancia constante."},
-{id:"intelligence-mil",en:"intelligence",es:"inteligencia, información",sense:"información militar",ipa:"/ɪnˈtelɪdʒəns/",fen:"Intelligence reports confirmed the movement of troops.",fes:"Los informes de inteligencia confirmaron el movimiento de tropas."},
-{id:"deployment",en:"deployment",es:"despliegue",sense:"misión fuera de la base",ipa:"/dɪˈplɔɪmənt/",fen:"This is her third deployment abroad.",fes:"Este es su tercer despliegue en el extranjero."},
-{id:"task-force",en:"task force",es:"fuerza operativa, agrupación",sense:"unidad creada para una misión",ipa:"/ˈtɑːsk fɔːs/",fen:"A naval task force was sent to the area.",fes:"Se envió una agrupación naval a la zona."},
-{id:"headquarters",en:"headquarters",es:"cuartel general",sense:"centro de mando",ipa:"/ˌhedˈkwɔːtəz/",fen:"Orders came directly from headquarters.",fes:"Las órdenes llegaron directamente del cuartel general."},
+{id:"surveillance",en:"surveillance",es:"vigilancia",sense:"observación continua",ipa:"/səˈveɪləns/",fen:"The area is under constant surveillance.",fes:"La zona está bajo vigilancia constante.",assoc:{bridge:"sur = sobre; veill = velar",scene:"En lo alto de la muralla arde una VELA toda la noche. Quien la sostiene no duerme: VELA SOBRE el valle entero, y donde cae la luz, él mira.",funny:"A dos kilómetros, un conejo se rasca la oreja y queda anotado con hora y firma.",recall:"Velar desde arriba: surveillance = vigilancia.",why:"Es francés: sur, sobre, y veiller, velar. Se está UNDER surveillance, no tiene plural y suena se-VÉI-lans."}},
+{id:"intelligence-mil",en:"intelligence",es:"inteligencia, información",sense:"información militar",ipa:"/ɪnˈtelɪdʒəns/",fen:"Intelligence reports confirmed the movement of troops.",fes:"Los informes de inteligencia confirmaron el movimiento de tropas.",assoc:{bridge:"inteligencia: los datos sueltos, ya encajados",scene:"Sobre la mesa hay mil datos sueltos: una foto, un ruido, un rastro de barro. Alguien los va ENCAJANDO hasta que el puzle enseña lo que nadie había dicho: las tropas se mueven.",funny:"Falta una pieza, y es la del gato, que está dormido encima.",recall:"Los datos sueltos, ya encajados: intelligence = inteligencia, información.",why:"Casi igual que en español. La diferencia con information: intelligence es la información contrastada y analizada. Va sin artículo y en singular: intelligence suggests that…"}},
+{id:"deployment",en:"deployment",es:"despliegue",sense:"misión fuera de la base",ipa:"/dɪˈplɔɪmənt/",fen:"This is her third deployment abroad.",fes:"Este es su tercer despliegue en el extranjero.",assoc:{bridge:"ploy = doblez: abrir el mapa doblez a doblez",scene:"Abre un mapa enorme en el suelo del salón. Cada DOBLEZ que deshace enseña un país más lejano: el primer viaje, el segundo… En el tercero clava la chincheta y hace la maleta.",funny:"Luego no hay forma humana de volver a doblar el mapa, así que se lo lleva puesto, como una capa.",recall:"Abrir el mapa hasta donde te toca: deployment = despliegue.",why:"El verbo es deploy y, con -ment, la misión entera, de ida y vuelta: a six-month deployment. Quien está en ella está ON deployment."}},
+{id:"task-force",en:"task force",es:"fuerza operativa, agrupación",sense:"unidad creada para una misión",ipa:"/ˈtɑːsk fɔːs/",fen:"A naval task force was sent to the area.",fes:"Se envió una agrupación naval a la zona.",assoc:{bridge:"task = tarea; force = fuerza",scene:"El almirante escribe una TAREA en la pizarra y pide voluntarios: dos fragatas, un buque de apoyo, un helicóptero. Esa FUERZA existe solo para eso. Hecha la tarea, se borra la pizarra y cada uno a su puerto.",funny:"El helicóptero levanta una pala y pregunta si la tarea cuenta para nota.",recall:"La fuerza que se junta para una tarea: task force = fuerza operativa, agrupación.",why:"Lo que la define es que es temporal: se monta para una misión y luego se deshace. Por eso vale también fuera de lo militar, para un equipo creado para un asunto."}},
+{id:"headquarters",en:"headquarters",es:"cuartel general",sense:"centro de mando",ipa:"/ˌhedˈkwɔːtəz/",fen:"Orders came directly from headquarters.",fes:"Las órdenes llegaron directamente del cuartel general.",assoc:{bridge:"head = cabeza; quarters = alojamiento",scene:"El edificio tiene forma de CABEZA y dentro se ALOJA el mando. Por los ojos, que son ventanas, se ve a la gente pensar; por la boca, que es la puerta, salen las órdenes.",funny:"Cuando la reunión se alarga, a la fachada le salen ojeras.",recall:"Donde se aloja la cabeza: headquarters = cuartel general.",why:"Acaba siempre en s, aunque sea uno solo: a headquarters. La abreviatura es HQ. Y vale para empresas: la sede central."}},
 {id:"enlist",en:"enlist",es:"alistarse",sense:"ingresar en las fuerzas armadas",ipa:"/ɪnˈlɪst/",fen:"He enlisted in the navy at eighteen.",fes:"Se alistó en la armada a los dieciocho.",assoc:{bridge:"en la lista",scene:"Un joven entra en la oficina de reclutamiento, coge un bolígrafo enorme y escribe su nombre EN LA LISTA de la Armada. En cuanto firma, le cae del techo el uniforme entero, ya puesto.",funny:"La lista es tan larga que baja tres pisos por la escalera y sale por la puerta a la calle.",recall:"Apuntarse, poner tu nombre en la lista para servir, es enlist: alistarse.",why:"enlist = en + list, «poner en la lista»; suena «en-list» ≈ «en la lista», y alistarse es exactamente eso."}},
-{id:"escalate",en:"escalate",es:"escalar, intensificarse",sense:"un conflicto que crece",ipa:"/ˈeskəleɪt/",fen:"The conflict could escalate quickly.",fes:"El conflicto podría intensificarse rápidamente."},
+{id:"escalate",en:"escalate",es:"escalar, intensificarse",sense:"un conflicto que crece",ipa:"/ˈeskəleɪt/",fen:"The conflict could escalate quickly.",fes:"El conflicto podría intensificarse rápidamente.",assoc:{bridge:"escalator = escalera mecánica",scene:"Dos vecinos discuten al pie de una ESCALERA MECÁNICA. Cada palabra más alta los sube un peldaño, y otro, y otro: ninguno ha dado un paso y ya van por el quinto piso.",funny:"Empezaron por una plaza de garaje, y arriba los espera una comisión de paz con los cascos puestos.",recall:"La pelea que sube sola, sin andar: escalate = intensificarse, escalar.",why:"El verbo salió de escalator, y no al revés: primero fue la escalera. Sube solo y cuesta pararlo. Lo contrario es de-escalate."}},
 {id:"rely-on",en:"rely on",es:"depender de, confiar en",sense:"necesitar algo o a alguien",ipa:"/rɪˈlaɪ ɒn/",fen:"Modern ships rely on complex software.",fes:"Los buques modernos dependen de programas complejos.",assoc:{bridge:"rely suena a «relé»",scene:"Todo el circuito del buque cuelga de un RELÉ del tamaño de un puño. Si ese relé falla, se apaga medio submarino. Todo depende de él.",funny:"El relé lo sabe y se pavonea: lleva una pegatina que pone «sin mí no vais a ninguna parte».",recall:"El relé del que cuelga todo: rely on = depender de, confiar en.",why:"«rely» suena a «relé», y un relé es justo eso: la pieza de la que depende el resto. Siempre con ON."}},
-{id:"human-rights",en:"human rights",es:"derechos humanos",sense:"tema recurrente del examen",ipa:"/ˌhjuːmən ˈraɪts/",fen:"Human rights must be protected even in wartime.",fes:"Los derechos humanos deben protegerse incluso en tiempo de guerra."},
-{id:"refugee",en:"refugee",es:"refugiado",sense:"quien huye de su país",ipa:"/ˌrefjuˈdʒiː/",fen:"Thousands of refugees crossed the border.",fes:"Miles de refugiados cruzaron la frontera."},
-{id:"asylum",en:"asylum",es:"asilo",sense:"protección en otro país",ipa:"/əˈsaɪləm/",fen:"They applied for asylum in a neighbouring country.",fes:"Solicitaron asilo en un país vecino."},
-{id:"freedom-speech",en:"freedom of speech",es:"libertad de expresión",sense:"derecho fundamental",ipa:"/ˌfriːdəm əv ˈspiːtʃ/",fen:"Freedom of speech is a cornerstone of democracy.",fes:"La libertad de expresión es una piedra angular de la democracia."},
-{id:"rule-of-law",en:"rule of law",es:"estado de derecho",sense:"imperio de la ley",ipa:"/ˌruːl əv ˈlɔː/",fen:"The rule of law guarantees equal treatment.",fes:"El estado de derecho garantiza un trato igualitario."},
+{id:"human-rights",en:"human rights",es:"derechos humanos",sense:"tema recurrente del examen",ipa:"/ˌhjuːmən ˈraɪts/",fen:"Human rights must be protected even in wartime.",fes:"Los derechos humanos deben protegerse incluso en tiempo de guerra.",assoc:{bridge:"right = derecha, la mano, y también derecho",scene:"Cada persona, nada más nacer, levanta la manita DERECHA. Ahí van sus derechos: nadie se los ha prestado y nadie se los puede bajar, tampoco en tiempo de guerra.",funny:"El zurdo de la familia también levanta la derecha, por si acaso.",recall:"La mano derecha que nadie te puede bajar: human rights = derechos humanos.",why:"Right es la mano derecha y también el derecho. El orden va al revés que en español y solo hay una s: human rights, nunca «humans rights»."}},
+{id:"refugee",en:"refugee",es:"refugiado",sense:"quien huye de su país",ipa:"/ˌrefjuˈdʒiː/",fen:"Thousands of refugees crossed the border.",fes:"Miles de refugiados cruzaron la frontera.",assoc:{bridge:"refugio; y -ee, la persona",scene:"Llueve sobre la frontera. Una mujer cruza con un niño de la mano buscando REFUGIO. Alguien abre un paraguas y caben los dos, y los de detrás, y los de más atrás.",funny:"El paraguas no se acaba nunca, y a quien lo sujeta le han puesto una silla y la merienda.",recall:"Quien busca refugio: refugee = refugiado.",why:"El sitio es refuge; la persona, refugee. Ese -ee final se lleva la fuerza, re-fiu-YÍ, y señala a la persona, como en trainee."}},
+{id:"asylum",en:"asylum",es:"asilo",sense:"protección en otro país",ipa:"/əˈsaɪləm/",fen:"They applied for asylum in a neighbouring country.",fes:"Solicitaron asilo en un país vecino.",assoc:{bridge:"asilo: donde ya no te pueden coger",scene:"Un hombre perseguido cruza el pueblo corriendo y agarra la aldaba de la iglesia. Los soldados frenan en seco: ahí dentro NO SE LE PUEDE TOCAR. Ha pedido asilo.",funny:"Los soldados esperan fuera y, como hace frío, acaban llamando ellos también.",recall:"La puerta donde ya no te pueden tocar: asylum = asilo.",why:"Viene del griego: «sin derecho a capturar». Se pide con apply for y se concede con grant. Suena a-SÁI-lam. La residencia de mayores es otra cosa: a nursing home."}},
+{id:"freedom-speech",en:"freedom of speech",es:"libertad de expresión",sense:"derecho fundamental",ipa:"/ˌfriːdəm əv ˈspiːtʃ/",fen:"Freedom of speech is a cornerstone of democracy.",fes:"La libertad de expresión es una piedra angular de la democracia.",assoc:{bridge:"free = libre; speech = hablar, discurso",scene:"En mitad de la plaza hay un micrófono LIBRE, sin dueño. Quien quiere sube, HABLA y se baja. Unos aplauden y otros se van, pero nadie corta el cable.",funny:"Una paloma se posa en el micro, suelta dos minutos de discurso y se lleva la ovación de la tarde.",recall:"El micrófono libre de la plaza: freedom of speech = libertad de expresión.",why:"En inglés la libertad es de palabra: speech, hablar. También se dice freedom of expression. Londres tiene una esquina para eso: Speakers’ Corner, en Hyde Park."}},
+{id:"rule-of-law",en:"rule of law",es:"estado de derecho",sense:"imperio de la ley",ipa:"/ˌruːl əv ˈlɔː/",fen:"The rule of law guarantees equal treatment.",fes:"El estado de derecho garantiza un trato igualitario.",assoc:{bridge:"rule = mandar; law = ley",scene:"En el trono no hay rey: hay un libro con corona. Aquí MANDA la LEY. El duque y el panadero hacen la misma cola y reciben el mismo trato.",funny:"El duque intenta colarse y el libro, sin levantar la voz, se abre por la página que dice que no.",recall:"Manda la ley, no el rey: rule of law = estado de derecho.",why:"Aquí rule no es regla: es mandar, como en ruler, gobernante. No lo traduzcas palabra por palabra: «state of law» suena a calco."}},
 {id:"moreover",en:"moreover",es:"además, es más",sense:"conector formal de adición",ipa:"/mɔːrˈəʊvə/",fen:"Moreover, the evidence supports this view.",fes:"Además, las pruebas respaldan esta opinión.",assoc:{bridge:"more + over (uno MÁS por ENCIMA)",scene:"El orador apila argumentos sobre la mesa. Cuando todos creen que ha terminado, saca uno MÁS y lo coloca ENCIMA del montón. Y otro. La torre llega al techo del hemiciclo.",funny:"El último argumento pesa tanto que la mesa se hunde y el montón sale por el suelo rodando.",recall:"Uno más encima del montón: moreover = además, es más.",why:"more + over, literal: añadir por encima de lo ya dicho."}},
 {id:"whereas",en:"whereas",es:"mientras que",sense:"contraste entre dos ideas",ipa:"/weərˈæz/",fen:"Some favour dialogue, whereas others prefer sanctions.",fes:"Unos prefieren el diálogo, mientras que otros prefieren las sanciones.",assoc:{bridge:"where (dónde): aquí y allí",scene:"En el hemiciclo, dos diputados hablan a la vez desde lados opuestos. El presidente los va señalando alternativamente: AQUÍ se prefiere el diálogo, MIENTRAS QUE ALLÍ se prefieren las sanciones.",funny:"La sala se parte en dos por el pasillo central y cada mitad se aleja flotando con sus escaños puestos.",recall:"Señalar un lado y el otro: whereas = mientras que.",why:"Lleva where (dónde) dentro: marca el contraste entre dos posturas, no entre dos momentos."}},
-{id:"consequently",en:"consequently",es:"en consecuencia",sense:"conector de resultado",ipa:"/ˈkɒnsɪkwəntli/",fen:"The budget was cut; consequently, the project stopped.",fes:"El presupuesto se recortó; en consecuencia, el proyecto se detuvo."},
+{id:"consequently",en:"consequently",es:"en consecuencia",sense:"conector de resultado",ipa:"/ˈkɒnsɪkwəntli/",fen:"The budget was cut; consequently, the project stopped.",fes:"El presupuesto se recortó; en consecuencia, el proyecto se detuvo.",assoc:{bridge:"con + sequ: lo que sigue detrás",scene:"Una fila de fichas de dominó. Alguien tira la primera, la del presupuesto, y la que la SIGUE cae, y la siguiente, y la siguiente… hasta que la última apaga el interruptor del proyecto.",funny:"La última intentaba hacerse la despistada, pero le tocaba, y ha caído con mucha dignidad.",recall:"Lo que cae detrás: consequently = en consecuencia.",why:"Casi igual que en español, con la fuerza al principio: CÓN-si-cuent-li. Suele ir tras punto o punto y coma, y con coma detrás."}},
 {id:"provided-that",en:"provided that",es:"siempre que, a condición de que",sense:"condición formal",ipa:"/prəˈvaɪdɪd ðət/",fen:"You will pass provided that you practise daily.",fes:"Aprobarás siempre que practiques a diario.",assoc:{bridge:"provided = provisto; si se provee la condición",scene:"Te dan permiso para salir a puerto con una condición escrita en un papel: estar de vuelta a las seis. El permiso existe mientras ese papel se cumpla. Si no, se evapora.",funny:"Vuelves a las seis y un minuto y el papel se autodestruye con mucho teatro.",recall:"El permiso que vive mientras se cumpla la condición: provided that = siempre que.",why:"Es un IF más formal y más exigente: marca que la condición es imprescindible. También vale providing that, y en lo más formal, provided solo."}},
-{id:"one-hand",en:"on the one hand",es:"por una parte",sense:"abre un contraste; va con on the other hand",ipa:"/ɒn ðə ˈwʌn hænd/",fen:"On the one hand, technology saves time.",fes:"Por una parte, la tecnología ahorra tiempo."},
-{id:"other-hand",en:"on the other hand",es:"por otra parte",sense:"cierra el contraste",ipa:"/ɒn ði ˈʌðə hænd/",fen:"On the other hand, it creates dependence.",fes:"Por otra parte, crea dependencia."},
+{id:"one-hand",en:"on the one hand",es:"por una parte",sense:"abre un contraste; va con on the other hand",ipa:"/ɒn ðə ˈwʌn hænd/",fen:"On the one hand, technology saves time.",fes:"Por una parte, la tecnología ahorra tiempo.",assoc:{bridge:"one = una; hand = mano",scene:"Sales a hablar con los dos puños cerrados. Abres solo UNA MANO y enseñas lo que hay: la tecnología ahorra tiempo. La otra sigue cerrada, y toda la sala la mira.",funny:"Un niño de la primera fila jura que en la cerrada hay un caramelo.",recall:"La primera mano que abres: on the one hand = por una parte.",why:"En español repartimos por partes; en inglés, por manos. Lleva the: on THE one hand. Y promete una segunda idea: si no va a llegar, no lo uses."}},
+{id:"other-hand",en:"on the other hand",es:"por otra parte",sense:"cierra el contraste",ipa:"/ɒn ði ˈʌðə hænd/",fen:"On the other hand, it creates dependence.",fes:"Por otra parte, crea dependencia.",assoc:{bridge:"other = la otra; hand = mano",scene:"Ya has enseñado lo que llevabas en una mano: la tecnología ahorra tiempo. Ahora abres LA OTRA y sale justo lo contrario: crea dependencia. Las dos quedan a la vista, como una balanza.",funny:"Un mago te mira con pena desde la última fila: él habría sacado una paloma.",recall:"La otra mano, la que lleva la contra: on the other hand = por otra parte.",why:"Responde a on the one hand, aunque también puede ir solo. Siempre trae contraste: si la segunda idea va en la misma dirección, lo tuyo es moreover."}},
 {id:"in-terms-of",en:"in terms of",es:"en cuanto a, en términos de",sense:"acotar el aspecto tratado",ipa:"/ɪn ˈtɜːmz əv/",fen:"In terms of cost, the plan is reasonable.",fes:"En cuanto al coste, el plan es razonable.",assoc:{bridge:"terms = los términos en que se mide algo",scene:"Comparas dos buques. Si los mides en TÉRMINOS de velocidad, gana uno; si los mides en términos de autonomía, gana el otro. Antes de comparar hay que decir en qué unidad.",funny:"Los mides en términos de cafetera y gana un tercero que no estaba en la comparación.",recall:"Decir en qué unidad estás midiendo: in terms of = en cuanto a.",why:"Sirve para acotar el aspecto del que hablas y evitar discusiones cruzadas. En examen oral da tiempo a pensar mientras lo dices."}},
 {id:"when-comes-to",en:"when it comes to",es:"en lo que respecta a",sense:"introducir un tema",ipa:"/wen ɪt ˈkʌmz tə/",fen:"When it comes to discipline, the navy sets the standard.",fes:"En lo que respecta a la disciplina, la armada marca la pauta.",assoc:{bridge:"cuando la conversación LLEGA a ese tema",scene:"En la sobremesa se habla de mil cosas y el otro va tranquilo. Pero la conversación LLEGA al tema del presupuesto y se le cambia la cara: ahí ya es otra historia.",funny:"Llega al tema del presupuesto y se levanta a por café con una urgencia sospechosa.",recall:"Cuando la cosa llega a ESE tema: when it comes to = en lo que respecta a.",why:"Introduce el tema concreto en el que las cosas cambian. Ojo: detrás va sustantivo o -ing, nunca infinitivo. When it comes to PLANNING, not to plan."}},
 {id:"take-granted",en:"take for granted",es:"dar por sentado",sense:"no valorar lo que se tiene",ipa:"/ˌteɪk fə ˈɡrɑːntɪd/",fen:"We should not take security for granted.",fes:"No debemos dar por sentada la seguridad.",assoc:{bridge:"grant = conceder",scene:"El rey CONCEDE cada mañana agua, pan y protección sin que nadie se lo pida. Los habitantes salen, tienden el vaso sin levantar la vista y siguen a lo suyo. Un día deja de concederlo y se arma el caos.",funny:"Tres días después siguen tendiendo el vaso al aire, bebiendo nada y comentando el tiempo.",recall:"Tomarlo como ya concedido: take for granted = dar por sentado.",why:"grant = conceder; tomar algo «por concedido» es no valorarlo."}},
@@ -522,25 +584,25 @@ const SEED = [
 {id:"matter-fact",en:"as a matter of fact",es:"de hecho",sense:"reforzar o corregir",ipa:"/əz ə ˌmætər əv ˈfækt/",fen:"As a matter of fact, I have already finished.",fes:"De hecho, ya he terminado.",assoc:{bridge:"matter of fact = cuestión de HECHO, no de opinión",scene:"Alguien dice algo aproximado y tú abres el cuaderno de bitácora y lees la hora exacta. No estás opinando: estás poniendo un hecho encima de la mesa.",funny:"La hora exacta resulta ser aún peor que la aproximada y todos preferían no saberla.",recall:"Un hecho encima de la mesa: as a matter of fact = de hecho.",why:"Sirve para dos cosas: reforzar lo dicho o corregir suavemente al otro. Ojo con as a matter of FACT, que es de hecho, frente a in fact, más neutro."}},
 {id:"state-art",en:"state of the art",es:"lo último, puntero",sense:"como adjetivo: state-of-the-art",ipa:"/ˌsteɪt əv ði ˈɑːt/",fen:"The frigate carries state-of-the-art radar.",fes:"La fragata lleva un radar puntero.",assoc:{bridge:"art = oficio, técnica (no «arte»)",scene:"En un museo, la última sala enseña hasta dónde ha llegado el OFICIO a día de hoy. Lo que hay ahí es lo más avanzado que existe.",funny:"La pieza de la última sala es un sonar tan moderno que detecta lo que vas a pensar.",recall:"Lo más avanzado del oficio hoy: state of the art = lo último, puntero.",why:"«art» aquí es oficio o técnica, como en «artes de pesca». Delante del sustantivo va con guiones: a state-of-the-art sonar."}},
 {id:"breakthrough",en:"breakthrough",es:"avance decisivo",sense:"logro que cambia las cosas",ipa:"/ˈbreɪkθruː/",fen:"The team achieved a breakthrough in machine learning.",fes:"El equipo logró un avance decisivo en aprendizaje automático.",assoc:{bridge:"break + through (romper y ATRAVESAR)",scene:"Ya está abierta la brecha en la muralla. Ahora el ejército la ATRAVIESA en tromba y toma el castillo de una sola acometida: lo que durante meses no avanzaba, se resuelve en un minuto.",funny:"El dragón, que la otra vez se quedó encajado en la brecha moviendo las patitas, ahora pasa de largo silbando.",recall:"Romper y atravesar de golpe: breakthrough = avance decisivo.",why:"break + through, y encadena con breach: primero la brecha, después el avance que la aprovecha."}},
-{id:"cutting-edge",en:"cutting-edge",es:"puntero, de vanguardia",sense:"tecnología de última generación",ipa:"/ˌkʌtɪŋ ˈedʒ/",fen:"She works with cutting-edge technology.",fes:"Trabaja con tecnología de vanguardia."},
-{id:"reliable",en:"reliable",es:"fiable",sense:"digno de confianza",ipa:"/rɪˈlaɪəbl/",fen:"We need reliable data to decide.",fes:"Necesitamos datos fiables para decidir."},
-{id:"accurate",en:"accurate",es:"preciso, exacto",sense:"sin errores",ipa:"/ˈækjərət/",fen:"The forecast proved remarkably accurate.",fes:"El pronóstico resultó notablemente preciso."},
-{id:"endurance",en:"endurance",es:"resistencia",sense:"capacidad de aguante físico",ipa:"/ɪnˈdjʊərəns/",fen:"Cardio training builds endurance.",fes:"El entrenamiento cardiovascular desarrolla la resistencia."},
-{id:"strength",en:"strength",es:"fuerza",sense:"física; también punto fuerte",ipa:"/streŋθ/",fen:"Strength work twice a week is enough.",fes:"Trabajar la fuerza dos veces por semana es suficiente."},
+{id:"cutting-edge",en:"cutting-edge",es:"puntero, de vanguardia",sense:"tecnología de última generación",ipa:"/ˌkʌtɪŋ ˈedʒ/",fen:"She works with cutting-edge technology.",fes:"Trabaja con tecnología de vanguardia.",assoc:{bridge:"cutting = que corta; edge = filo",scene:"Un sable corta el aire. Hay una parte que llega a todo antes que el resto: el FILO. Justo ahí, en ese milímetro, ha puesto ella su mesa y su portátil. Lo demás viene detrás.",funny:"Para levantarse a por café necesita permiso y guantes de malla.",recall:"El filo es lo primero que llega: cutting-edge = puntero, de vanguardia.",why:"Delante del nombre lleva guion: cutting-edge technology. Suelto, no: at the cutting edge. Es hermano de state of the art, un punto más atrevido."}},
+{id:"reliable",en:"reliable",es:"fiable",sense:"digno de confianza",ipa:"/rɪˈlaɪəbl/",fen:"We need reliable data to decide.",fes:"Necesitamos datos fiables para decidir.",assoc:{bridge:"rely = confiar; -able = se puede",scene:"Se apaga el radar, se apaga el GPS, se apaga hasta la cafetera. La aguja magnética sigue ahí, señalando el norte como si nada. De ella te FÍAS para decidir.",funny:"Alguien le pregunta la hora, por probar, y también la acierta.",recall:"En quien se puede confiar: reliable = fiable.",why:"Rely on es confiar en, y con -able, en quien se puede. Acaba igual que fiable. Suena ri-LÁI-a-bol, y su contrario es unreliable."}},
+{id:"accurate",en:"accurate",es:"preciso, exacto",sense:"sin errores",ipa:"/ˈækjərət/",fen:"The forecast proved remarkably accurate.",fes:"El pronóstico resultó notablemente preciso.",assoc:{bridge:"accu-, como en acupuntura: justo en el punto",scene:"El hombre del tiempo le hace ACUPUNTURA al mapa: clava la aguja en un punto exacto y dice «aquí, a las cinco y diez». A las cinco y diez, justo ahí, llueve.",funny:"Llueve solo en el agujerito que ha dejado la aguja.",recall:"Donde clava la aguja, acierta: accurate = preciso, exacto.",why:"El parecido con acupuntura es solo de sonido: Á-kiu-rat, la fuerza al principio. En realidad viene de «hecho con cuidado». El nombre es accuracy."}},
+{id:"endurance",en:"endurance",es:"resistencia",sense:"capacidad de aguante físico",ipa:"/ɪnˈdjʊərəns/",fen:"Cardio training builds endurance.",fes:"El entrenamiento cardiovascular desarrolla la resistencia.",assoc:{bridge:"lleva dentro durar: en-dur-ance",scene:"Carrera de fondo. Los demás se van parando como juguetes sin cuerda. Ella lleva pilas nuevas: sigue, y DURA, y DURA, y DURA, kilómetro tras kilómetro.",funny:"Cruza la meta, no se entera y la tienen que parar en la provincia de al lado.",recall:"La que dura y dura: endurance = resistencia.",why:"El verbo es endure, soportar. Es la resistencia de fondo; la fuerza es strength. Así se llamaba el barco de Shackleton, que pasó meses atrapado en el hielo."}},
+{id:"strength",en:"strength",es:"fuerza",sense:"física; también punto fuerte",ipa:"/streŋθ/",fen:"Strength work twice a week is enough.",fes:"Trabajar la fuerza dos veces por semana es suficiente.",assoc:{bridge:"una sola vocal levanta siete consonantes",scene:"En el gimnasio, una E pequeñita se pone en el centro de la barra. A un lado le cuelgan S, T y R; al otro, N, G, T y H. Respira, aprieta los dientes y levanta las SIETE ella sola.",funny:"Como un lado pesa más, la barra se tuerce, y por eso la palabra se atraganta un poco al decirla.",recall:"Una vocal con siete consonantes a cuestas: strength = fuerza.",why:"La palabra hace lo que dice. Sale de strong, como length sale de long. Y en plural, your strengths, son tus puntos fuertes."}},
 {id:"pace",en:"pace",es:"ritmo",sense:"de juego, de trabajo",ipa:"/peɪs/",fen:"Learn to control the pace of the game.",fes:"Aprende a controlar el ritmo del partido.",assoc:{bridge:"paso (mismo origen: latín passus)",scene:"El base del equipo bota el balón marcando el PASO: cuando acelera, los diez jugadores corren; cuando frena, el partido entero se detiene. Él manda en el ritmo.",funny:"Frena del todo y hasta el reloj del marcador se queda quieto, con el árbitro a media zancada.",recall:"Quien marca el paso marca el ritmo: pace = ritmo.",why:"pace y «paso» vienen del mismo latín passus. El ritmo no es más que la medida del paso."}},
-{id:"commitment",en:"commitment",es:"compromiso, dedicación",sense:"entrega constante",ipa:"/kəˈmɪtmənt/",fen:"Success demands daily commitment.",fes:"El éxito exige compromiso diario."},
-{id:"perseverance",en:"perseverance",es:"perseverancia",sense:"constancia ante la dificultad",ipa:"/ˌpɜːsɪˈvɪərəns/",fen:"Perseverance matters more than motivation.",fes:"La perseverancia importa más que la motivación."},
+{id:"commitment",en:"commitment",es:"compromiso, dedicación",sense:"entrega constante",ipa:"/kəˈmɪtmənt/",fen:"Success demands daily commitment.",fes:"El éxito exige compromiso diario.",assoc:{bridge:"con mi mente",scene:"Seis de la mañana y lloviendo. El cuerpo dice que no va. «Pues voy CON MI MENTE», contesta ella; y la mente se ata las zapatillas y sale a entrenar. Y mañana, otra vez.",funny:"El cuerpo la alcanza en la segunda vuelta, en pijama y pidiendo perdón.",recall:"Con mi mente, todos los días: commitment = compromiso, dedicación.",why:"«Commitment» suena a «con mi mente». Y ojo con el falso amigo: compromise no es compromiso, es ceder cada uno un poco para llegar a un acuerdo."}},
+{id:"perseverance",en:"perseverance",es:"perseverancia",sense:"constancia ante la dificultad",ipa:"/ˌpɜːsɪˈvɪərəns/",fen:"Perseverance matters more than motivation.",fes:"La perseverancia importa más que la motivación.",assoc:{bridge:"perseverancia, gota a gota",scene:"Una GOTA cae sobre una roca, y otra, y otra. La motivación vino el primer día con confeti y se fue a comer. La gota sigue. A los cien años, la roca tiene un agujero.",funny:"La motivación vuelve para la foto y se pone delante.",recall:"La gota que no falla ni un día: perseverance = perseverancia.",why:"Casi igual que en español, pero la fuerza se mueve: per-si-VÍ-rans. El verbo es persevere, per-si-VÍR. Y acaba en -ance, con a, igual que endurance."}},
 {id:"setback",en:"setback",es:"revés, contratiempo",sense:"obstáculo temporal",ipa:"/ˈsetbæk/",fen:"Treat every setback as a lesson.",fes:"Trata cada revés como una lección.",assoc:{bridge:"empujón hacia atrás (set back)",scene:"Un tenista sube eufórico al podio, levanta la copa... y una mano gigante que baja del cielo lo EMPUJA HACIA ATRÁS escaleras abajo. Rueda hasta el aparcamiento entre trompetas de victoria que se desinflan.",funny:"La copa rebota detrás de él, escalón a escalón, haciendo «bong, bong, bong».",recall:"Ese empujón que te echa para atrás justo cuando ganabas es un setback: un revés.",why:"«set back» significa literalmente «echar hacia atrás»; el empujón fija «contratiempo»."}},
 {id:"in-charge",en:"in charge of",es:"al mando de, a cargo de",sense:"con responsabilidad sobre algo",ipa:"/ɪn ˈtʃɑːdʒ əv/",fen:"She is in charge of the engineering department.",fes:"Ella está al mando del departamento de máquinas.",assoc:{bridge:"charge = carga que te echan encima",scene:"Una BATERÍA gigante con galones de oficial en el costado manda en toda la sala de máquinas. La responsabilidad se la han cargado encima, y ahí está, al mando.",funny:"Cuando algo sale mal echa chispas por los bornes y se le quedan los galones torcidos.",recall:"La carga que te echan encima es el mando: in charge of = al mando de.",why:"Las tres acepciones de charge son la misma idea: algo que se carga sobre alguien."}},
 {id:"charge-money",en:"charge",es:"cobrar",sense:"pedir dinero por algo",ipa:"/tʃɑːdʒ/",fen:"They charged us twice for the same service.",fes:"Nos cobraron dos veces por el mismo servicio.",assoc:{bridge:"charge = carga: lo que te cargan en la cuenta",scene:"Una BATERÍA con galones de oficial te da electricidad y acto seguido, muy digna, te extiende una factura: te COBRA cada vatio. Te lo ha CARGADO en la cuenta.",funny:"Al reclamarle te suelta un calambre y te devuelve la factura con recargo por protestar.",recall:"Lo que te carga en la cuenta: to charge = cobrar.",why:"charge es siempre cargar algo sobre alguien: la responsabilidad, la energía o el importe."}},
 {id:"charge-battery",en:"charge",es:"cargar",sense:"una batería o dispositivo",ipa:"/tʃɑːdʒ/",fen:"Charge the radio before the watch.",fes:"Carga la radio antes de la guardia.",assoc:{bridge:"charge = cargar, llenar",scene:"Una BATERÍA con galones de oficial se enchufa y se CARGA de energía hasta que los bornes brillan y zumba de puro llena.",funny:"Se carga tanto que levita un palmo y hay que sujetarla con cabos para que no salga por la escotilla.",recall:"Llenar de energía: to charge = cargar.",why:"Es el sentido más literal de charge: llenar algo. De ahí salen el mando (te cargan la responsabilidad) y el cobro (te cargan el importe)."}},
-{id:"sovereignty",en:"sovereignty",es:"soberanía",sense:"poder supremo de un Estado",ipa:"/ˈsɒvrənti/",fen:"The treaty respects the sovereignty of every member state.",fes:"El tratado respeta la soberanía de cada Estado miembro."},
-{id:"sanctions",en:"sanctions",es:"sanciones",sense:"medidas punitivas entre Estados",ipa:"/ˈsæŋkʃənz/",fen:"The council imposed economic sanctions on the regime.",fes:"El consejo impuso sanciones económicas al régimen."},
-{id:"accountability",en:"accountability",es:"rendición de cuentas",sense:"responsabilidad de dar explicaciones",ipa:"/əˌkaʊntəˈbɪləti/",fen:"Leadership requires accountability at every level.",fes:"El liderazgo exige rendición de cuentas a todos los niveles."},
+{id:"sovereignty",en:"sovereignty",es:"soberanía",sense:"poder supremo de un Estado",ipa:"/ˈsɒvrənti/",fen:"The treaty respects the sovereignty of every member state.",fes:"El tratado respeta la soberanía de cada Estado miembro.",assoc:{bridge:"reign = reinar: sove-reign-ty",scene:"Cada vecino del valle tiene su castillo, y dentro REINA él. Firman tratados, comparten el puente y se prestan la sal, pero en el castillo de cada uno no entra a mandar nadie más.",funny:"El del castillo más pequeño tiene una alfombra, un gallo y un himno de cuarenta minutos.",recall:"En su castillo reina cada uno: sovereignty = soberanía.",why:"Lleva reign, reinar, en medio: así no se te olvida la g, que no suena. Se dice SÓV-rin-ti. El soberano es the sovereign."}},
+{id:"sanctions",en:"sanctions",es:"sanciones",sense:"medidas punitivas entre Estados",ipa:"/ˈsæŋkʃənz/",fen:"The council imposed economic sanctions on the regime.",fes:"El consejo impuso sanciones económicas al régimen.",assoc:{bridge:"sanciones: castigar sin tocar",scene:"En el patio, el consejo de clase castiga al abusón: nadie le cambia cromos, nadie le compra, nadie le pasa el balón. No le tocan un pelo: le CIERRAN EL GRIFO entre todos.",funny:"A los tres días intenta venderle cromos al conserje, y resulta que el conserje también ha firmado.",recall:"Cerrarle el grifo entre todos: sanctions = sanciones.",why:"Casi igual que en español. Se imponen ON alguien y se levantan con lift. La trampa es el verbo: to sanction muchas veces significa lo contrario, autorizar."}},
+{id:"accountability",en:"accountability",es:"rendición de cuentas",sense:"responsabilidad de dar explicaciones",ipa:"/əˌkaʊntəˈbɪləti/",fen:"Leadership requires accountability at every level.",fes:"El liderazgo exige rendición de cuentas a todos los niveles.",assoc:{bridge:"account = la cuenta: la que hay que dar",scene:"Fin de la cena. El camarero deja LA CUENTA en el centro y todos miran al techo. El jefe la coge, se pone de pie y explica, línea por línea, qué se ha gastado y por qué.",funny:"Confiesa hasta los dos postres, y la mesa de al lado aplaude.",recall:"El que coge la cuenta y la explica: accountability = rendición de cuentas.",why:"Accountable es quien responde del resultado. No es igual que responsible: la tarea se puede repartir entre varios; la cuenta la da uno. No tiene plural."}},
 {id:"muster",en:"muster",es:"pasar lista, reunir",sense:"formar a la tropa o reunir fuerzas",ipa:"/ˈmʌstə/",fen:"The crew was mustered on deck at dawn.",fes:"Se pasó lista a la dotación en cubierta al amanecer.",assoc:{bridge:"mostrar / muestra (mismo origen: latín monstrare)",scene:"El almirante pasa REVISTA a la tropa formada en cubierta: la va MOSTRANDO fila por fila, enseñándola como en un escaparate para inspeccionarla. La palabra nació justo de ahí, de «mostrar».",funny:"Cada marinero, al ser mostrado, gira sobre sí mismo como modelo de pasarela mientras suena música de desfile.",recall:"Reunir y formar a la tropa para mostrarla y pasarle revista es muster: pasar lista, reunir.",why:"muster y «mostrar/muestra» vienen ambos del latín monstrare; pasar revista es literalmente mostrar la tropa, y eso fija el significado."}},
-{id:"reinforcement",en:"reinforcement",es:"refuerzo, refuerzos",sense:"tropas o medios de apoyo",ipa:"/ˌriːɪnˈfɔːsmənt/",fen:"Reinforcements arrived just in time to hold the line.",fes:"Los refuerzos llegaron justo a tiempo para mantener la línea."},
+{id:"reinforcement",en:"reinforcement",es:"refuerzo, refuerzos",sense:"tropas o medios de apoyo",ipa:"/ˌriːɪnˈfɔːsmənt/",fen:"Reinforcements arrived just in time to hold the line.",fes:"Los refuerzos llegaron justo a tiempo para mantener la línea.",assoc:{bridge:"re- = otra vez; force = fuerza",scene:"La defensa se dobla. Quedan tres en la muralla, espalda contra espalda. Entonces suena un cuerno y por la colina baja FUERZA OTRA VEZ, toda la que hacía falta, y la línea se endereza.",funny:"El primero en llegar es el panadero, con la pala en alto y harina hasta en las cejas.",recall:"Fuerza que llega otra vez: reinforcement = refuerzo.",why:"Cuando son tropas va en plural, reinforcements. En singular es el refuerzo de una pieza o, en psicología, el premio que afianza una conducta."}},
 {id:"resilience",en:"resilience",es:"resiliencia, capacidad de recuperación",sense:"fortaleza para reponerse de la adversidad",ipa:"/rɪˈzɪliəns/",fen:"Resilience is what keeps you going after a setback.",fes:"La resiliencia es lo que te hace seguir tras un revés.",assoc:{bridge:"resorte (muelle)",scene:"Un muñeco con un RESORTE gigante por cuerpo recibe un puñetazo que lo aplasta contra el suelo... y ¡BOING! rebota de vuelta más alto y más firme que antes.",funny:"Cuanto más fuerte lo golpean, más arriba rebota, hasta salir disparado por encima de los tejados.",recall:"Ese rebote que lo devuelve entero tras el golpe es resilience: capacidad de recuperarse.",why:"«resilience» empieza como «resi-» y el resorte que rebota fija «recuperarse»."}},
-{id:"momentum",en:"momentum",es:"impulso, inercia",sense:"fuerza que mantiene algo en marcha",ipa:"/məˈmentəm/",fen:"The team lost momentum in the second half.",fes:"El equipo perdió impulso en la segunda parte."},
+{id:"momentum",en:"momentum",es:"impulso, inercia",sense:"fuerza que mantiene algo en marcha",ipa:"/məˈmentəm/",fen:"The team lost momentum in the second half.",fes:"El equipo perdió impulso en la segunda parte.",assoc:{bridge:"mo(vi)mentum: movimiento, no momento",scene:"El equipo sale como un vagón cuesta abajo: cuanto más se MUEVE, menos cuesta moverlo. Llega el descanso, el vagón se para y en la segunda parte hay que empujarlo entre todos.",funny:"Empuja el entrenador, empuja el utillero, y el portero, que va subido, pide que no hagan ruido.",recall:"El vagón que ya va lanzado: momentum = impulso, inercia.",why:"En latín era «movimiento». La trampa es creer que es «momento», que se dice moment. Se gana con gain, se pierde con lose y se mantiene con keep up."}},
 {id:"stamina",en:"stamina",es:"aguante, fondo físico",sense:"resistencia sostenida",ipa:"/ˈstæmɪnə/",fen:"Long matches demand real stamina.",fes:"Los partidos largos exigen mucho fondo físico.",assoc:{bridge:"está mina",scene:"Un minero corre una maratón por un túnel interminable gritando «¡ESTÁ MINA no se acaba nunca!», y sigue y sigue, horas, sin quedarse sin aire.",funny:"Va repartiendo picos a otros corredores que caen agotados mientras él ni suda.",recall:"Ese aguante para seguir sin fin es stamina: fondo físico, resistencia.",why:"«stamina» suena a «está mina»; correr sin parar fija «aguante»."}},
 {id:"streamline",en:"streamline",es:"agilizar, optimizar",sense:"simplificar un proceso",ipa:"/ˈstriːmlaɪn/",fen:"We streamlined the whole procedure.",fes:"Agilizamos todo el procedimiento.",assoc:{bridge:"stream + line (línea de corriente)",scene:"Un procedimiento lleno de recovecos, sellos y escalones cae al río. La CORRIENTE lo va puliendo hasta dejarlo con forma de torpedo: liso, sin un saliente, sin un trámite de más.",funny:"Sale tan liso que se escapa de las manos, cruza la bahía solo y llega a destino antes que el correo.",recall:"Darle forma de corriente: streamline = agilizar, optimizar.",why:"stream + line es la forma hidrodinámica: lo que no ofrece resistencia al agua."}},
 {id:"there-is-no-denying",en:"there is no denying that",es:"no se puede negar que",sense:"introducir un hecho innegable",ipa:"/ðeər ɪz nəʊ dɪˈnaɪɪŋ ðæt/",fen:"There is no denying that discipline pays off.",fes:"No se puede negar que la disciplina da fruto.",assoc:{bridge:"deny = negar; aquí no hay forma de negarlo",scene:"Intentas negar el dato y la palabra se te queda atascada en la boca. Lo miras otra vez, lo vuelves a intentar y nada: no hay por dónde.",funny:"Lo intentas una tercera vez por deporte y el dato te mira con lástima.",recall:"No hay por dónde negarlo: there is no denying that = no se puede negar que.",why:"Fórmula para conceder un punto fuerte del contrario antes de rebatirlo. En examen escrito es oro: demuestra que sabes argumentar, no solo opinar. Detrás va -ing o that."}},
@@ -633,6 +695,248 @@ const SEED = [
 {id:"nau-distress-alert",en:"distress alert",es:"alerta de socorro",sense:"aviso de peligro grave e inminente",ipa:"/dɪˈstres əˌlɜːt/",fen:"The distress alert was sent by DSC on channel 70 and acknowledged by the coast station.",fes:"La alerta de socorro se envió por llamada selectiva digital en el canal 70 y la estación costera acusó recibo.",pk:"nau",assoc:{bridge:"distress es estrés con «di» delante; alert = alerta",scene:"Peligro grave e inminente. Levantas la tapa, pulsas el botón rojo y lo mantienes: el ESTRÉS máximo del buque sale convertido en ALERTA, con su identidad y su posición.",funny:"Es el único botón de a bordo que todos saben dónde está y nadie quiere estrenar.",recall:"El estrés máximo hecho aviso: distress alert = alerta de socorro.",why:"Estrés viene de stress, que es distress recortado: la misma angustia."}},
 {id:"nau-say-again",en:"say again",es:"repita",sense:"pedir que se repita un mensaje por radio",ipa:"/ˌseɪ əˈɡen/",fen:"Say again your position: your last transmission was broken.",fes:"Repita su situación: su última transmisión llegó entrecortada.",pk:"nau",assoc:{bridge:"to say = decir; again = otra vez",scene:"La radio cruje y pierdes media frase. No dices «repeat»: dices SAY AGAIN, y el otro vuelve a DECIRLO OTRA VEZ.",funny:"Al que suelta «repeat» el capitán le dedica una mirada que no necesita traducción.",recall:"Dilo otra vez: say again = repita.",why:"En las frases normalizadas, «repeat» se guarda para recalcar una parte del propio mensaje."}},
 ];
+/* Los dibujos y las anclas de cada asociación. En cada línea, separados por barras:
+     los dibujos · y después las anclas, «en·es»
+     en=es    casi la misma palabra en los dos idiomas
+     en·es~x  la pista dice x, porque el ancla daría la respuesta
+     *x       se resalta x (en las escenas que no llevan nada en mayúsculas) */
+const ESCENAS={
+"underway-nav":"🌅🚢💨|under·debajo|way·camino",
+"underway-gen":"🏫🛤️🏃|under·debajo|way·camino",
+"watch-guard":"🕰️👨‍✈️☕|watch·reloj",
+"drill-sim":"🚨🔥🔁|drill·taladro",
+"drill-tool":"🛌🔊🔩|drill·el ruido que hace",
+"vessel":"🏺🌊⚓|vessel·vasija",
+"readiness":"👟🏁⏱️|ready·listo|-ness·el estado de",
+"deploy":"🚛⛱️🏕️|deploy·de playa",
+"deterrence":"🐉🔥😱|deterr·de terror",
+"chain-command":"🔗📄🎖️|chain·eslabones|command·quien manda",
+"roe":"💍📜⚔️|rules·normas|engagement·compromiso",
+"briefing":"⏳🗣️📋|brief·breve",
+"liaison":"👸📨🤝|liai·Leia",
+"overhaul":"💪🚢🔧|over·por encima|haul·halar, tirar",
+"seamanship":"🌊👨‍✈️🚢|sea·mar|man·hombre|ship·barco",
+"convey":"🧠📦🧠|conveyor·cinta transportadora",
+"grasp-und":"✊💡😀|grasp·grapa",
+"grasp-hold":"💪📎🏙️|grasp·grapa",
+"foster":"🔥🌱🌳|foster·fósforo",
+"hone":"✨⚾🌕|hone·jonrón",
+"strive":"🐴🧗😓|strive·estribo",
+"address-issue":"📦✉️📮|address·dirección postal",
+"address-speak":"🎙️✉️👥|address·dirección, la del sobre",
+"issue-problem":"🚪👹❗|issue·salida",
+"issue-give":"🚪👕📦|issue·salida",
+"account-explain":"🧮⏰🗣️|account·cuentas",
+"account-share":"🧮⛽📊|account·cuenta",
+"carry-out":"📦🚪✅|carry·llevar|out·hasta fuera",
+"comply":"👮📖✅|comply=cumplo",
+"assess":"👷🔍📝|assess·asesor",
+"nevertheless":"🎤💦📣|never·nunca|less·menos",
+"furthermore":"🗣️🏹🎯|further·más lejos|more·más",
+"albeit":"🏰🤝😒|all be it·sea como sea",
+"notwithstanding":"⛈️🛡️🚶|not·nada|withstand·resistir",
+"hence":"👨‍⚖️🚪🐔|hens·gallinas",
+"even-though":"🌧️🥶💪|even·por mucho que|though·aunque",
+"some-extent":"📏🤏✋|extent·extensión|*extiendes|*Hasta ahí",
+"arguably":"🗣️📸🏆|argu·argumentar|-ably·se puede",
+"could-argued":"✉️🤷👀|argued·¿por quién?|*sin remite",
+"as-far":"⭕🚶☝️|as far as·hasta donde llego|*dentro de esto",
+"by-large":"💃🕺🎶|by and large·bailan largo",
+"inclined":"⚖️🤔↘️|inclined=inclinado",
+"actually":"🎭⏰👨‍⚖️|act·acto",
+"eventually":"📅⏳🧔|event·evento",
+"currently":"👨‍⚖️🌊📄|current·corriente",
+"bear-mind":"🧠🎒🚶|bear·llevar encima|mind·cabeza",
+"take-account":"🧮➕🌊|into account·en la cuenta~dentro de la suma",
+"long-run":"🏃🛣️🏁|long·larga|run·carrera|*A los cuarenta kilómetros",
+"at-stake":"👑⛓️🐉|stake·estaca",
+"on-whole":"⚙️🧩👍|whole·entero",
+"come-up":"💡⬆️🌊|come up·subir|with·contigo",
+"deal-with":"🃏👹💪|deal·repartir cartas",
+"cope-with":"🏆💦💪|cope·copa",
+"figure-out":"✏️🦆💡|figure·figura|out·fuera",
+"look-forward":"🔭⚓😊|look·mirar|forward·hacia delante",
+"be-used-to":"🥾😌👍|used·usado",
+"get-used-to":"🥾😖😌|get·llegar a|used·usado|*ablandarse poco a poco",
+"carry-on":"🔧👍▶️|carry·llevar|on·en marcha",
+"take-over":"🔭🤝👨‍✈️|take·coger|over·por encima",
+"break-down-mech":"⚙️💥🏳️|break·romper|down·abajo",
+"break-down-pers":"😢⬇️☕|break·romper|down·abajo",
+"run-out":"⛽🏃💧|run·correr|out·fuera",
+"make-up-for":"🧵➕⚓|make up·completar|for·el hueco",
+"put-off":"📁👉📅|put·poner|off·apartado",
+"turn-out":"✉️🔄🎖️|turn·girar|out·sale",
+"keep-up":"🚢🚢💨|keep·mantenerse|up·a la altura",
+"stand-out":"💂👣✨|stand·de pie|out·fuera",
+"point-out":"🗺️👉❗|point·apuntar|out·sacar",
+"rule-out":"🧭📏❌|rule·regla|out·fuera",
+"draw-up":"✏️📜✅|draw·trazar|up·hasta arriba",
+"set-up":"📦🔨🏕️|set·colocar|up·de pie",
+"set-out-goal":"⛵🧭🎯|set out·largar amarras",
+"undergo":"🚢🏗️😂|under·por debajo|go·pasar",
+"undertake":"🚢💼💪|under·por debajo|take·coger",
+"enhance":"🏋️‍♂️↔️💪|enhance·ensanche",
+"hinder":"🐘🚗🚗|hinder·hindú",
+"tackle":"🏉🏃💥|tackle·placaje",
+"overcome":"😱🤸🎤|over·por encima|come·llegar",
+"accomplish":"🌙🕵️✅|accomplish·cómplice",
+"drawback":"🏃↩️🧾|draw·tirar|back·hacia atrás",
+"asset":"🃏👔😎|asset·el as",
+"outcome":"🏛️💨❓|out·fuera|come·venir",
+"milestone":"🏃🗿🎉|mile·milla|stone·piedra",
+"insight":"🦉🔦🧠|in·dentro|sight·vista",
+"foresee":"🦉⛈️📣|fore·delante|see·ver|*por delante|*antes de que llegue",
+"log-book":"🌳🌊📖|log·tronco",
+"log-record":"🔪🌳✍️|log·tronco",
+"moor":"🐄⚓🚢|moor·muuu",
+"berth":"🤨🚢🅿️|berth·Bert (Blas)",
+"gale":"🐑🌪️🏰|gale·Gales",
+"treaty":"🎃🤝📜|treat·trato~truco o…",
+"alliance":"💍🤝🌍|alliance=alianza",
+"warfare":"🚕🎖️💻|war·guerra|fare·tarifa",
+"threat":"🏰3️⃣⛵|thr-·three, tres",
+"ceasefire":"🔥✋🤫|cease·cesar|fire·fuego",
+"casualty":"🍀🎭🚑|casualty·no es casualidad",
+"withdrawal":"🏰🔙🐉|draw back·echar atrás",
+"breach":"🏰💥🕳️|breach=brecha",
+"surveillance":"🕯️🏰👀|sur·sobre|veill·velar",
+"intelligence-mil":"🔍🧩🧠|intelligence=inteligencia",
+"deployment":"🗺️📌🧳|ploy·doblez",
+"task-force":"📝🚢🚁|task·tarea|force·fuerza",
+"headquarters":"🧠🏢📢|head·cabeza|quarters·alojamiento",
+"enlist":"✍️📜🎖️|en-list·en la lista",
+"escalate":"🗣️📈🔥|escalator·escalera mecánica~la que sube sola",
+"rely-on":"🔌💡😎|rely·relé",
+"human-rights":"👶✋🕊️|human·humano|right·derecha~la que no es izquierda",
+"refugee":"🌧️👩‍👦☂️|refugee=refugiado",
+"asylum":"🏃⛪🛑|asylum=asilo",
+"freedom-speech":"🎤🐦👏|free·libre|speech·hablar",
+"rule-of-law":"👑📖⚖️|rule·mandar|law·ley",
+"moreover":"🗣️📚⬆️|more·más|over·encima",
+"whereas":"👈🏛️👉|where·aquí y allí",
+"consequently":"💰➡️🛑|sequ·seguir|consequently=en consecuencia",
+"provided-that":"📝🕕💥|provided·provisto|*mientras ese papel se cumpla",
+"one-hand":"🖐️✊👀|one·una|hand·mano",
+"other-hand":"✊🖐️⚖️|other·la otra|hand·mano",
+"in-terms-of":"🚢📏⛵|terms·términos~la unidad en que mides",
+"when-comes-to":"💬💰😬|comes to·llega a",
+"take-granted":"👑🍞🤷|take·tomar|granted·concedido",
+"play-role":"🎭📜🏆|play·actuar|role·papel~el del actor",
+"bridge-gap":"🌉🐈🕳️|bridge·puente|gap·hueco",
+"double-edged":"🗡️↔️🤕|edged·con filo~que corta|sword·espada|*el otro filo",
+"in-light-of":"🌑💡📄|light·luz~lo que se enciende",
+"matter-fact":"📖🕐☝️|fact·hecho~un dato, no una opinión|*un hecho",
+"state-art":"🏛️📡🚀|state·estado|art·oficio",
+"cutting-edge":"🗡️💻🚀|cutting·que corta|edge·filo",
+"breakthrough":"🧱💥🏇|break·romper|through·atravesar",
+"reliable":"🔌🧭👍|rely·confiar|-able·se puede",
+"accurate":"🗺️📌🌧️|accu·acupuntura",
+"endurance":"🏃‍♀️🔋🔁|dur·durar",
+"strength":"🏋️💪🔤|str-e-ngth·una vocal, siete consonantes",
+"pace":"🏀👟⏱️|pace·paso",
+"commitment":"🌧️🧠👟|commitment·con mi mente",
+"perseverance":"💧⛰️🕳️|perseverance=perseverancia",
+"setback":"🏆✋🤕|set·poner|back·hacia atrás",
+"in-charge":"🔋🎖️😎|charge·carga",
+"charge-money":"🔋🧾💶|charge·carga",
+"charge-battery":"🔋⚡✨|charge=cargar",
+"muster":"💂👀👨‍✈️|muster·mostrar",
+"resilience":"👊🌀🚀|resilience·resorte",
+"stamina":"⛏️🏃🕳️|stamina·está mina",
+"streamline":"📑🌊🚀|stream·corriente|line·línea",
+"there-is-no-denying":"🤐📊🤷|deny·negar~decir que no|*no hay por dónde",
+"all-things-considered":"⚖️➕✅|all things·todas las cosas|considered·sopesadas|*sin dejarte nada",
+"for-the-sake-of":"🤐🤝❤️|sake·el bien~lo que le conviene",
+"needless-to-say":"🗣️🚢🙄|needless·sin necesidad|say·decir|*Nadie necesitaba oírlo",
+"to-my-mind":"👉🧠💬|mind·mi cabeza",
+"push-through":"🚪💪😤|push·empujar|through·a través",
+"uphold":"🏰🚩💪|up·en alto|hold·sostener",
+"surrender":"🏰🏳️🗡️|surrender=rendirse",
+"besiege":"🏰⛺🌭|siege·asedio~cerco",
+"morale":"🥁✊🔥|morale·moral + E~con E de energía",
+"hindsight":"🦉⏪🌳|hind·detrás|sight·vista",
+"shortcoming":"👟📏😩|short·corto|coming·llegar",
+"thorough":"🦊🔍🔩|thorough·zorro",
+"in-the-wake-of":"🚢🌊🐬|wake·estela",
+"come-to-terms-with":"📝🤝😌|come to·llegar a|terms·los términos",
+"in-the-face-of":"🌬️🌊😐|face·cara",
+"on-the-grounds-that":"👨‍⚖️👇🕳️|grounds·terreno",
+"sovereignty":"🏰👑🐓|reign·reinar",
+"sanctions":"🏫🚫⚽|sanctions=sanciones",
+"accountability":"🍽️🧾🙋|account·la cuenta~la del restaurante",
+"reinforcement":"🏰📯🛡️|re-·otra vez|force·fuerza",
+"momentum":"🚃💨⚽|mo(vi)mentum·movimiento",
+"advocate":"👨‍💼🗣️⚖️|advocate·abogado~el de la toga",
+"curtail":"🐕✂️😳|curt·corta|tail·cola",
+"mitigate":"⛈️🚢🛡️|mitigate=mitigar|*amortiguado",
+"exacerbate":"🔥⛽😡|exacerbate·exacerbar|*mucho peor",
+"undermine":"🏰⛏️🕳️|under·debajo|mine·mina~con pico y pala",
+"entail":"✉️📁🦆|tail·cola",
+"warrant":"👨‍⚖️📜✒️|warrant·orden judicial",
+"scrutinise":"🗳️🔎📄|scrutin·escrutinio|*una a una",
+"alleviate":"🎒🧱😌|lev·leve",
+"concede":"✋😣🤝|concede·conceder",
+"refute":"📄📄🎈|refute=refutar|*se deshincha sola",
+"preclude":"🔐🚪🙅|pre·antes|clude·cerrar",
+"circumvent":"🚧↪️🚗|circum·alrededor",
+"underpin":"🏛️🔩👇|under·debajo|pin·puntal~lo que sujeta",
+"leverage":"🗿⬆️☝️|lever·palanca",
+"constraint":"🧱😖🧱|constrain·constreñir, apretar",
+"discrepancy":"📘❗📙|discrepancy=discrepancia|*no lo dicen",
+"contingency":"✉️⛈️🅱️|contingency=contingencia",
+"premise":"📦📦😬|pre·antes|premise=premisa",
+"caveat":"🎁☝️⚠️|caveat·«cuidado», en latín|*una cosa",
+"consensus":"👥🙂👍|con·juntos|sensus·sentir",
+"precedent":"❄️👣👥|pre·antes|cedent·el que fue|*huellas",
+"scope":"🔭⭕🌊|scope·periscopio",
+"backlash":"🤠↩️🤕|back·de vuelta|lash·latigazo",
+"turmoil":"🌊🌀☕|turm·tormenta|moil·remolino|*Todo da vueltas",
+"plight":"🥅🦶😣|plight·pliegue",
+"stalemate":"♟️🤷⏸️|stalemate·rey ahogado|*ni una jugada legal",
+"loophole":"🏰🕳️🤸|loop·tronera|hole·agujero|*tronera estrecha",
+"compelling":"🗣️🤚😳|compel·obligar|*te empuja",
+"feasible":"📋🔨✅|feas·hacer|-ible·se puede",
+"inherent":"🔪🚫🥄|in·dentro|inherent=inherente|*era él",
+"detrimental":"⚖️⬇️😟|detriment·detrimento|*algo se cae del otro",
+"unprecedented":"❄️👀👣|un·sin|precedent·precedente~huellas de otros|*Ni una huella",
+"ambiguous":"🔀🚗🤷|ambi·los dos lados|ambiguous=ambiguo",
+"prone":"🗄️↘️😬|prone·inclinado",
+"stringent":"📜🗜️😰|string·apretar",
+"negligible":"🏗️🦟⚖️|neglig·no hacer caso|-ible·se puede|*una mosca",
+"pervasive":"🐟👃🛏️|per·a través|vas·invadir|*No hay sitio donde no haya llegado",
+"prevailing":"🧭💨💪|prevail·prevalecer",
+"far-reaching":"🌊➡️🚢|far·lejos|reach·alcanzar~llegar|*cruzan el agua entera",
+"nau-bulkhead":"🏃‍♂️💥🧱|bulk·bulto|head·cabeza",
+"nau-bilge":"🚢⬇️💧|bulge·barriga",
+"nau-windlass":"⚓⏪📼|wind·enrollar|rewind·rebobinar",
+"nau-dead-reckoning":"⚰️📡✏️|dead·muerto|reckon·echar cuentas",
+"nau-leeway":"🌬️🚢↘️|lee·sotavento|way·camino",
+"nau-under-keel-clearance":"🚢💧🐙|under·bajo|keel·quilla|clear·claro, libre",
+"nau-shoring":"💦🔨🧱|shoring·chorro",
+"nau-list":"📜🚢↘️|list·lista",
+"nau-cpp":"🎛️🌀🔁|pitch·inclinación|propeller·hélice|*las giras",
+"nau-azimuth-thruster":"🧭🌀🦀|azimuth·cualquier dirección|thrust·empujón",
+"nau-crankshaft":"⚙️🚴🔄|crank·codo|shaft·eje",
+"nau-stern-tube":"⚙️➡️🌊|stern·popa|tube·tubo",
+"nau-reduction-gear":"🏎️⚙️🐢|reduction·reducir|gear·engranaje",
+"nau-switchboard":"🔌🎚️💡|switch·interruptor|board·tablero",
+"nau-blackout":"💡⬛🔦|black·negro|out·fuera",
+"nau-load-shedding":"⚡🍂🍳|load·carga|shed·soltar",
+"nau-station-keeping":"🥅🧤🚢|station·puesto|keep·goalkeeper, el portero",
+"nau-drift-off":"🌬️🚢👋|drift·deriva|off·fuera",
+"nau-troubleshooting":"🚨🎯🔌|trouble·problema|shoot·disparar",
+"nau-give-way-vessel":"🚢↪️🚢|give way·dar paso~«pase usted»",
+"nau-stand-on-vessel":"🚢➡️👀|stand·plantado|on·seguir",
+"nau-close-quarters":"🚢🚢🧂|close·cerca|quarters·camarotes",
+"nau-lashing":"📦🔗🌊|lash·lazo",
+"nau-dunnage":"🌲📦🛡️|dunnage·que no se dañe",
+"nau-cargo-shift":"📦↘️🚢|cargo·carga|shift·cambiar de sitio",
+"nau-bollard-pull":"🚤🔗💪|bollard·bolardo|pull·tirar",
+"nau-towline":"🚤🔗🚢|tow·remolcar~lo que hace la grúa|line·cabo",
+"nau-anchor-handling":"⚓🤲🚢|anchor·ancla|hand·mano",
+"nau-distress-alert":"😰🔴🆘|stress·estrés|alert·alerta",
+"nau-say-again":"📻👂🔁|say·decir|again·otra vez"
+};
 
 /* ================= NIVELES ================= */
 /* st: pending → learning → d1 → w1 → w2 → m1 → m2 → done
@@ -694,7 +998,7 @@ const KEY="bitacora-slp-v1";
    service worker sube en la misma entrega.
    Nota: hasta la 3.9 la app llevó solo dos números, saltándose esta norma. El
    tercero arranca aquí; los números ya publicados no se reescriben. */
-const VERSION="3.12.1";
+const VERSION="3.13.0";
 /* Marcador del grupo. Los dos datos salen del proyecto de Firebase de quien
    publica la app (no son secretos: van en cualquier web que use Firebase).
    VACÍOS = el marcador no existe: ni botón ni una sola petición a internet. */
@@ -707,7 +1011,7 @@ let S;
    valían el doble; se quitó porque casi todas se forman con palabras simples
    («on the one hand», «in the long run») y no cuestan más que una palabra sola.
    isMulti ya no puntúa: solo separa palabras de expresiones en la estadística. */
-const isMulti=c=>c.en.trim().split(/\s+/).filter(Boolean).length>=2;
+const isMulti=c=>c.en.replace(/^(le|la|les|se) |^[ls]['’]/,"").trim().split(/\s+/).filter(Boolean).length>=2;   // el artículo no cuenta
 function migrate(){
   S.cards.forEach(c=>{
     if(c.seen==null)c.seen=0;
@@ -738,6 +1042,7 @@ function migrate(){
     if(d)S.avisoDoble=d;
   }
   if(!S.v312)estrena();
+  if(!Array.isArray(S.pks))eligePacks();
   S.streak=streakCount();
 }
 function logDay(p,d){
@@ -756,25 +1061,53 @@ function syncSeed(){
   save();
   return added;
 }
+/* Lo guardado, cuando no se ha podido abrir. Mientras esté aquí no se escribe nada encima: se elige en rescate(). */
+let ROTO=null;
 function load(){
-  try{
-    const raw=localStorage.getItem(KEY);
-    if(raw){S=JSON.parse(raw);syncSeed();return;}
-  }catch(e){}
-  S={cards:SEED.map(c=>({...c,st:"pending",due:null,seen:0,earned:0,locked:0})),pts:0,streak:0,last:null,hist:{},v312:today()};
+  let raw=null;
+  try{raw=localStorage.getItem(KEY);}catch(e){}
+  if(raw){
+    try{S=JSON.parse(raw);syncSeed();millas();return;}
+    catch(e){ROTO=raw;try{localStorage.setItem(KEY,raw);}catch(e2){}}
+  }
+  S={cards:SEED.map(c=>({...c,st:"pending",due:null,seen:0,earned:0,locked:0})),pts:0,streak:0,last:null,hist:{},v312:today(),pks:[],ver:VERSION};
   save();
 }
+/* Cambia todo el progreso por otro. Si el nuevo viene dañado, se queda el que había. */
+function sustituye(otro){
+  const antes=S,roto=ROTO;
+  try{ROTO=null;S=otro;syncSeed();millas();weekData();activity();return true;}
+  catch(e){
+    S=antes;ROTO=roto;
+    if(roto){try{localStorage.setItem(KEY,roto);}catch(e2){}}else save();
+    return false;
+  }
+}
+function rescate(){
+  app.innerHTML=`<h2>No he podido abrir tu progreso</h2>
+  <p class="sub">Sigue guardado en este móvil: no lo he tocado. Suele arreglarse al cerrar la app y volver a abrirla con conexión.</p>
+  <div class="menu" style="margin-top:16px">
+    <button class="primary" onclick="location.reload()">Volver a intentarlo</button>
+    <button class="ghost" onclick="dataView()">Descargarlo o recuperar una copia</button>
+    <button class="ghost" onclick="rescateCero(this)">Empezar de cero</button>
+  </div>`;
+}
+function rescateCero(b){
+  if(!b.dataset.c){b.dataset.c="1";b.textContent="¿Seguro? Se borra lo guardado";b.style.color="var(--bad)";return;}
+  ROTO=null;save();home();
+}
 function save(){
+  if(ROTO)return false;
   S.ts=Date.now();
-  try{localStorage.setItem(KEY,JSON.stringify(S));}
-  catch(e){toast("No se pudo guardar (¿modo privado?)");}
+  try{localStorage.setItem(KEY,JSON.stringify(S));return true;}
+  catch(e){toast("No se pudo guardar (¿modo privado?)");return false;}
 }
 /* Si la app está abierta a la vez en Safari y como app instalada, al volver a
    primer plano se sincroniza con lo último guardado en vez de machacarlo. */
 function refreshFromStorage(){
   try{
     const raw=localStorage.getItem(KEY);
-    if(!raw)return;
+    if(!raw||ROTO)return;
     const d=JSON.parse(raw);
     if(d&&d.ts&&(!S.ts||d.ts>S.ts)){S=d;migrate();home();}
   }catch(e){}
@@ -992,21 +1325,29 @@ function estrena(){
 }
 
 /* ================= AUDIO ================= */
-let VOICE=null;
+/* Los idiomas de los paquetes. voz: la que se busca primero en el móvil. */
+const LENGUAS={en:{n:"Inglés",b:"🇬🇧",cod:"EN",voz:"en-GB",par:"Inglés ⇄ español"},fr:{n:"Francés",b:"🇫🇷",cod:"FR",voz:"fr-FR",par:"Francés ⇄ español"}};
+let VOICES={};
 function pickVoice(){
   const vs=speechSynthesis.getVoices();
-  VOICE=vs.find(v=>v.lang==="en-GB")||vs.find(v=>v.lang.startsWith("en-"))||vs.find(v=>v.lang.startsWith("en"))||null;
+  Object.keys(LENGUAS).forEach(l=>{
+    const v=vs.filter(x=>x.lang.replace("_","-").toLowerCase().startsWith(l));
+    VOICES[l]=v.find(x=>x.lang.replace("_","-")===LENGUAS[l].voz)||v[0]||null;
+  });
 }
 if("speechSynthesis" in window){
   pickVoice();
   speechSynthesis.onvoiceschanged=pickVoice;
 }
-function speak(txt){
+/* Lee la palabra y su frase, en el idioma de su paquete. */
+function dice(id){
   if(!("speechSynthesis" in window)){toast("Audio no disponible");return;}
+  const c=byId(id),l=lenguaDe(c);
+  if(!VOICES[l])pickVoice();                       // hay móviles que tardan en dar la lista de voces
+  const v=VOICES[l],u=new SpeechSynthesisUtterance(c.en+". "+c.fen);
   speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(txt);
-  u.lang=VOICE?VOICE.lang:"en-GB";
-  if(VOICE)u.voice=VOICE;
+  u.lang=v?v.lang:LENGUAS[l].voz;
+  if(v)u.voice=v;
   u.rate=0.92;
   speechSynthesis.speak(u);
 }
@@ -1014,26 +1355,211 @@ function speak(txt){
 /* ================= UI ================= */
 const app=document.getElementById("app");
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+/* ---------- LAS ASOCIACIONES ----------
+   Van detrás de su botón, para que la ficha quede limpia y uno intente recordar primero.
+   Tienen dos niveles: al abrirla salen los dibujos y el resumen (de qué trozo de la palabra
+   se agarra cada cosa); «Más ayuda» la cuenta entera: la escena, el toque absurdo, qué
+   recordar y por qué funciona. Ahí dentro se puede escribir otra propia o mandarla como
+   postal. Los textos van en cada ficha (assoc) y los dibujos y el resumen, en ESCENAS o,
+   en las fichas de los paquetes que se descargan, en su campo esc. */
+const llano=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’‘]/g,"'").replace(/œ/g,"oe").replace(/æ/g,"ae");
+const largas=t=>llano(t).split(/[^a-z]+/).filter(w=>w.length>3);
+/* ¿Se parecen tanto que con una ya se sabe la otra? */
+const delata=(a,b)=>largas(a).some(x=>largas(b).some(y=>x.slice(0,5)===y.slice(0,5)||(x.length>4&&y.includes(x))||(y.length>4&&x.includes(y))));
+function escena(c){
+  const r={dib:"",anc:[],real:[]};
+  (c.esc||ESCENAS[c.id]||"").split("|").forEach((x,i)=>{
+    if(!i){r.dib=x;return;}
+    if(x[0]==="*"){r.real.push(x.slice(1));return;}
+    const k=x.search(/[·=]/),q=x.slice(k+1).split("~");
+    r.anc.push({en:x.slice(0,k),es:q[0],pi:q[1],igual:x[k]==="="});
+  });
+  return r;
+}
+/* En los textos, lo que va en MAYÚSCULAS es de lo que se tira para recordar. Aquí se pasa a
+   minúsculas y se marca. Devuelve trozos: los pares van normales y los impares, resaltados. */
+const SIGLAS=/^(OTAN|SLP|GPS|HQ|ROE)$/, NOMBRES={leia:"Leia",gales:"Gales",bert:"Bert",ford:"Ford",hugo:"Hugo",prado:"Prado",sherlock:"Sherlock",sancho:"Sancho","poseidón":"Poseidón",argentina:"Argentina",rastro:"Rastro","españa":"España",lourdes:"Lourdes",pamplona:"Pamplona",paramount:"Paramount","dire straits":"Dire Straits",ruth:"Ruth","cándido":"Cándido"};
+function marca(t,real){
+  let x=t;
+  (real||[]).forEach(r=>{x=x.replace(r,()=>"\u0001"+r+"\u0002");});
+  x=x.replace(/(^|[^\p{L}])(\p{Lu}+(?: \p{Lu}+)*)(?!\p{L})/gu,(m,a,w,i,todo)=>{
+    if(!/\p{Lu}{2}/u.test(w)||SIGLAS.test(w))return m;
+    if(/^[YO] \p{Lu}{2}/u.test(w)){a+=w.slice(0,2);w=w.slice(2);}      // «Y FUERA…»: la «y» no se resalta
+    const s=w.toLowerCase(),ini=/(^|[.!?…]["»”)]?)[\s«“"¿¡(]*$|:\s*[«“"][¿¡(]*$/.test(todo.slice(0,i)+a);
+    const n=NOMBRES[s]||s.split(" ").map(z=>NOMBRES[z]||z).join(" ");
+    return a+"\u0001"+(ini?n.charAt(0).toUpperCase()+n.slice(1):n)+"\u0002";
+  });
+  return x.split(/[\u0001\u0002]/);
+}
+const realza=(t,real)=>marca(t,real).map((s,i)=>i%2?"<b>"+esc(s)+"</b>":esc(s)).join("");
+/* La que escribe cada uno (c.mia): sus emojis hacen de dibujos y se resaltan las palabras de la ficha. */
+const EMOJI=/\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*/gu;
+const miaDib=t=>(t.match(EMOJI)||[]).slice(0,4).join("");
+const d4=t=>(t.match(EMOJI)||[]).length>3?" d4":"";
+const miaTexto=t=>t.replace(EMOJI,"").replace(/[\u200D\uFE0F]/g,"").replace(/\s+/g," ").trim();
+const deLaFicha=(w,t)=>w.length>2&&(llano(t).split(/[^a-z]+/).includes(llano(w))||delata(w,t));
+const miaTrozos=c=>miaTexto(c.mia).split(/(\p{L}+)/u).map((w,i)=>[w,i%2===1&&(deLaFicha(w,c.en)||deLaFicha(w,c.es))]);
+const ancla=h=>'<span>'+h+'</span>', anclas=L=>L.length?'<div class="anclas">'+L.map(ancla).join("")+'</div>':"";
+const ASOC=["🧠 Asociación","🧠 Ocultar asociación"], ASMAS=["Más ayuda ▾","Menos ▴"];
 function assocBlock(c){
-  if(!c.assoc)return "";
-  const a=c.assoc;
-  let inner="";
-  if(a.bridge)inner+='<p class="amn"><span>🎭 Palabra puente</span>'+esc(a.bridge)+'</p>';
-  if(a.scene)inner+='<p class="amn"><span>🎬 La escena</span>'+esc(a.scene)+'</p>';
-  if(a.funny)inner+='<p class="amn"><span>😂 El toque absurdo</span>'+esc(a.funny)+'</p>';
-  if(a.recall)inner+='<p class="amn"><span>🧠 Qué recordar</span>'+esc(a.recall)+'</p>';
-  if(a.why)inner+='<p class="amn"><span>💡 Por qué funciona</span>'+esc(a.why)+'</p>';
-  const id="as-"+c.id;
-  return '<button class="assocbtn" onclick="toggleAssoc(\''+id+'\',this)">🧠 Asociación</button>'+
-         '<div id="'+id+'" class="assoc hidden">'+inner+'</div>';
+  if(!c.assoc&&!c.mia)return "";
+  return '<button class="assocbtn" onclick="asocAbre(\''+c.id+'\',this)">'+ASOC[0]+'</button>'+
+    '<div id="as-'+c.id+'" class="assoc hidden">'+asocHtml(c)+'</div>';
 }
-function toggleAssoc(id,btn){
-  const e=document.getElementById(id);
-  e.classList.toggle("hidden");
-  const cerrada=e.classList.contains("hidden");
-  btn.textContent=cerrada?"🧠 Asociación":"🧠 Ocultar asociación";
-  if(!cerrada)aviso("asocia");
+function asocHtml(c,entera){
+  const a=c.assoc||{},e=escena(c),mia=!!c.mia;
+  const dibujos=d=>d?'<div class="dib'+d4(d)+'">'+esc(d)+'</div>':"";      // esc: una ficha restaurada o importada no es de fiar
+  const L=e.anc.map(x=>"<b>"+esc(x.en)+"</b> "+(x.igual?"≈":"·")+" "+esc(x.es));
+  const an=anclas(L.length?L:a.bridge?[esc(a.bridge)]:[]);
+  const parte=(t,h)=>h?'<p class="amn"><span>'+t+'</span>'+h+'</p>':"";
+  return (mia?dibujos(miaDib(c.mia))+'<p class="cuento">'+miaTrozos(c).map(x=>x[1]?"<b>"+esc(x[0])+"</b>":esc(x[0])).join("")+'</p>'
+             :dibujos(e.dib)+an)+
+    '<button class="asmas" onclick="asocMas(this)">'+ASMAS[entera?1:0]+'</button>'+
+    '<div class="entera'+(entera?"":" hidden")+'">'+
+      (mia&&c.assoc?'<p class="lvltxt">La de TAVI</p>'+dibujos(e.dib)+an:"")+
+      parte("🎬 La escena",realza(a.scene||"",e.real))+parte("😂 El toque absurdo",esc(a.funny||""))+
+      parte("🧠 Qué recordar",realza(a.recall||""))+parte("💡 Por qué funciona",esc(a.why||""))+
+      '<div class="row"><button class="ghost" onclick="miaAbre(\''+c.id+'\')">'+ICO.lapiz+(mia?"Cambiar la mía":"Escribir la mía")+'</button>'+
+      '<button class="ghost" onclick="postal(\''+c.id+'\')">'+ICO.postal+'Enviar</button></div></div>';
 }
+function asocAbre(id,b){
+  const e=document.getElementById("as-"+id),abre=e.classList.contains("hidden");
+  e.classList.toggle("hidden");b.textContent=ASOC[abre?1:0];
+  if(!abre)return;
+  const p=document.getElementById("pista");if(p)p.innerHTML="";      // los dibujos de la pista son estos mismos
+  aviso("asocia");e.scrollIntoView({block:"nearest"});
+}
+function asocMas(b){const e=b.nextElementSibling;e.classList.toggle("hidden");b.textContent=ASMAS[e.classList.contains("hidden")?0:1];}
+function asocPinta(c){const e=document.getElementById("as-"+c.id);if(e)e.innerHTML=asocHtml(c);}
+
+/* --- La pista: los dibujos y el resumen, sin la respuesta. No cuesta nada pedirla. --- */
+const hayPista=c=>!!(c.mia||(c.assoc&&(c.esc||ESCENAS[c.id])));
+function pistaHtml(c,dir){
+  const en=dir==="en",resp=en?c.es:c.en;
+  if(c.mia){
+    const d=miaDib(c.mia);
+    return (d?'<div class="dib'+d4(d)+'">'+esc(d)+'</div>':"")+'<p class="cuento">'+miaTexto(c.mia).split(/(\p{L}+)/u).map((w,i)=>i%2&&deLaFicha(w,resp)?"<i>·····</i>":esc(w)).join("")+'</p>';
+  }
+  const e=escena(c),L=[];
+  e.anc.forEach(x=>{
+    const t=x.igual?"casi igual en "+(en?"español":LENGUAS[lenguaDe(c)].n.toLowerCase()):x.pi||(en&&delata(x.es,c.es)?"":x.es);
+    if(t)L.push(en&&!x.igual?"<b>"+esc(x.en)+"</b> · "+esc(t):esc(t));
+  });
+  return '<div class="dib">'+esc(e.dib)+'</div>'+anclas(L);
+}
+const btnPista=(c,dir)=>hayPista(c)?'<button class="ghost" id="bpista" onclick="pista(\''+c.id+'\',\''+dir+'\')">🧠 Pista</button>':"";
+function pista(id,dir){
+  document.getElementById("pista").innerHTML=pistaHtml(byId(id),dir);
+  const b=document.getElementById("bpista");if(b)b.remove();
+}
+
+/* Con la pista puesta la ficha es más alta: al mirar, los botones de contestar quedan a la vista. */
+function conPista(id){if(document.getElementById("pista").innerHTML)document.getElementById(id).scrollIntoView({block:"nearest"});}
+
+/* --- Tu propia asociación. Se escribe cuando se quiera, en «Más ayuda».
+   En Aprendiendo puede haber varias abiertas a la vez: cada una lee el texto de su propia caja. --- */
+const MIA_LARGO=240, RESISTE=3;
+function miaAbre(id){
+  const e=document.getElementById("as-"+id),c=byId(id);if(!e)return;
+  e.innerHTML='<div class="mia"><p class="q">Tu asociación para <b>'+esc(c.en)+'</b></p>'+
+    '<textarea maxlength="'+MIA_LARGO+'" aria-label="Tu asociación" placeholder="Escribe lo que te imaginas…">'+esc(c.mia||"")+'</textarea>'+
+    '<p class="hint">Que se pueda ver, que sea rara y que suene a la palabra. Si pones emojis, salen arriba como dibujos.</p>'+
+    '<div class="row"><button class="ghost" onclick="miaNo(\''+id+'\')">'+(c.mia?"Volver a la de TAVI":"Dejar la de TAVI")+'</button>'+
+    '<button class="primary" onclick="miaSi(\''+id+'\')">Usar la mía</button></div></div>';
+  e.querySelector("textarea").focus();
+}
+function miaSi(id){
+  const c=byId(id),t=document.getElementById("as-"+id).querySelector("textarea").value.replace(/\s+/g," ").trim();
+  if(!miaTexto(t)){toast("Escribe primero tu asociación");return;}
+  c.mia=t;save();toast("Guardada: esta es la tuya");asocPinta(c);
+}
+function miaNo(id){const c=byId(id);if(c.mia){delete c.mia;save();}asocPinta(c);}
+/* A los tres fallos de una palabra en los repasos, TAVI saca su asociación entera: es cuando
+   más ayuda. Y desde ahí se puede cambiar por una propia. Se dice una vez cada tres. */
+function resiste(c){
+  if((c.ko||0)-(c.koNo||0)<RESISTE||(!c.assoc&&!c.mia))return false;
+  c.koNo=c.ko;save();
+  app.innerHTML='<button class="back" onclick="home()">‹ Salir del repaso</button><div class="card">'+
+    '<div class="word">'+esc(c.en)+'</div><div class="ipa">'+esc(c.ipa)+'</div><p class="sig">'+esc(c.es)+'</p>'+
+    '<p class="q">Esta se te resiste: <b>'+c.ko+' fallos</b>. Párate un momento con su asociación, o escribe la tuya.</p>'+
+    '<div id="as-'+c.id+'" class="assoc">'+asocHtml(c,true)+'</div></div>'+
+    '<div class="menu"><button class="primary" onclick="question()">Seguir</button></div>';
+  window.scrollTo(0,0);
+  return true;
+}
+
+/* --- La postal: una imagen para WhatsApp con la escena y la dirección de TAVI. --- */
+const WEB="https://javiergonzaleznegro.github.io/SLP/";
+let postalF=null;
+function postalPinta(c){
+  const W=1080,cv=document.createElement("canvas"),g=cv.getContext("2d"),st=getComputedStyle(document.documentElement);
+  const v=n=>st.getPropertyValue(n).trim(),IV=v("--ivory"),FA=v("--faded"),BR=v("--brass"),DI=v("--disp"),BO=v("--body");
+  cv.width=cv.height=W;
+  let f=g.createRadialGradient(W/2,0,0,W/2,0,W*1.05);f.addColorStop(0,"#29506f");f.addColorStop(.5,"#14293e");f.addColorStop(1,v("--ink"));
+  g.fillStyle=f;g.fillRect(0,0,W,W);
+  g.strokeStyle="#33536f";g.lineWidth=3;const r=52,a=30,z=W-30;
+  g.beginPath();g.moveTo(a+r,a);g.arcTo(z,a,z,z,r);g.arcTo(z,z,a,z,r);g.arcTo(a,z,a,a,r);g.arcTo(a,a,z,a,r);g.closePath();g.stroke();
+  g.textAlign="left";g.textBaseline="alphabetic";
+  const mia=!!c.mia,e=escena(c),A=c.assoc||{},dib=mia?miaDib(c.mia):e.dib,ancho=880;
+  /* texto con resaltados, repartido en renglones que quepan */
+  const parte=(T,tam,peso)=>{
+    const P=[];T.forEach(([s,b])=>s.split(/( )/).forEach(w=>{if(w)P.push([w,b]);}));
+    const mide=(w,b)=>{g.font=(b?700:peso)+" "+tam+"px "+BO;return g.measureText(w).width;};
+    const R=[[]];let x=0,pega=[];
+    const suelta=()=>{const n=pega.reduce((s,p)=>s+p[2],0);if(x+n>ancho&&R[R.length-1].length){R.push([]);x=0;}pega.forEach(p=>R[R.length-1].push(p));x+=n;pega=[];};
+    P.forEach(([w,b])=>{if(w===" "){suelta();if(R[R.length-1].length){const n=mide(" ",false);R[R.length-1].push([" ",false,n]);x+=n;}}else pega.push([w,b,mide(w,b)]);});
+    suelta();return R;
+  };
+  const unaLinea=(t,fam,peso,tam,min)=>{let s=tam;for(;;s-=2){g.font=peso+" "+s+"px "+fam;if(s<=min||g.measureText(t).width<=ancho)break;}return s;};
+  const escT=mia?miaTrozos(c):marca(A.scene||"",e.real).map((s,i)=>[s,i%2===1]);
+  const sig=c.es.split(";")[0].replace(/\s*\([^)]*\)/g,"");
+  const sP=unaLinea(c.en,DI,600,112,54),sS=unaLinea(sig,BO,400,46,30);
+  let tam=43,E,F,alto;
+  for(;;tam--){
+    E=parte(escT,tam,400);F=!mia&&A.funny?parte([[A.funny,false]],Math.round(tam*.92),400):[];
+    alto=(dib?190:0)+sP*1.06+sS*1.5+34+E.length*tam*1.42+(F.length?20+F.length*tam*.92*1.42:0);
+    if(alto<=808||tam<=26)break;
+  }
+  let y=74+Math.max(0,(808-alto)/2);
+  const centra=(t,font,col,yy)=>{g.font=font;g.fillStyle=col;g.fillText(t,(W-g.measureText(t).width)/2,yy);};
+  if(dib){
+    const L=dib.match(EMOJI)||[dib];g.font="138px 'Apple Color Emoji','Noto Color Emoji','Segoe UI Emoji',sans-serif";g.fillStyle="#fff";
+    const m=L.map(q=>g.measureText(q).width),hu=30,tot=m.reduce((s,n)=>s+n,0)+hu*(L.length-1);let x=(W-tot)/2;
+    L.forEach((q,i)=>{g.fillText(q,x,y+126);x+=m[i]+hu;});y+=190;
+  }
+  y+=sP*.86;centra(c.en,"600 "+sP+"px "+DI,IV,y);
+  y+=sP*.2+sS*1.15;centra(sig,"400 "+sS+"px "+BO,BR,y);
+  y+=sS*.35+34;
+  const pinta=(R,s,col)=>R.forEach(q=>{
+    while(q.length&&q[q.length-1][0]===" ")q.pop();
+    y+=s*1.42;let x=(W-q.reduce((n,p)=>n+p[2],0))/2;
+    q.forEach(([w,b,n])=>{g.font=(b?700:400)+" "+s+"px "+BO;g.fillStyle=b?BR:col;g.fillText(w,x,y-s*.36);x+=n;});
+  });
+  pinta(E,tam,IV);if(F.length){y+=20;pinta(F,Math.round(tam*.92),FA);}
+  /* la marca y la dirección, siempre en el mismo sitio */
+  g.font="600 54px Copperplate,'Copperplate Gothic Bold',"+DI;g.fillStyle=BR;
+  const M="TAVI".split(""),mm=M.map(q=>g.measureText(q).width),h2=20;let x=(W-mm.reduce((s,n)=>s+n,0)-h2*3)/2;
+  M.forEach((q,i)=>{g.fillText(q,x,960);x+=mm[i]+h2;});
+  centra(WEB.replace(/^https:\/\/|\/$/g,""),"400 28px "+BO,FA,1006);
+  cv.dataset.tam=tam;cv.dataset.alto=Math.round(alto);
+  return cv;
+}
+function postal(id){
+  const c=byId(id),cv=postalPinta(c);postalF=null;
+  hoja('<img class="postal" alt="Postal de '+esc(c.en)+'" src="'+cv.toDataURL("image/jpeg",.92)+'">'+
+    '<div class="row"><button class="ghost" onclick="cierraHoja()">Cerrar</button><button class="primary" onclick="postalEnvia(\''+c.id+'\')">Enviar</button></div>');
+  cv.toBlob(function(b){postalF=new File([b],"TAVI - "+c.en.replace(/[^\p{L}\p{N} -]/gu,"")+".jpg",{type:"image/jpeg"});},"image/jpeg",.92);
+}
+/* En iPhone, si la imagen va con texto, WhatsApp se queda con el texto y pierde la imagen
+   (fallo 251500 de WebKit): allí va la postal sola, que ya lleva la dirección escrita. */
+function postalEnvia(id){
+  if(!postalF||Date.now()-hojaT<500)return;
+  const c=byId(id),d={files:[postalF]};
+  if(!/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent))d.text=c.en+" = "+c.es+"\n"+WEB;
+  if(navigator.canShare&&navigator.canShare(d)){navigator.share(d).then(cierraHoja,function(e){if(e&&e.name!=="AbortError")postalBaja();});return;}
+  postalBaja();
+}
+function postalBaja(){const a=document.createElement("a");a.href=URL.createObjectURL(postalF);a.download=postalF.name;a.click();toast("Postal descargada");}
 function toast(msg){
   const t=document.getElementById("toast");
   t.textContent=msg;t.classList.add("show");
@@ -1066,6 +1592,8 @@ const ICO={
   buscar:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke-width="1.6" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>',
   progreso:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M4 17V11M10 17V4M16 17V8"/></svg>',
   datos:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v9M6.5 8.5L10 12l3.5-3.5M4 16.5h12"/></svg>',
+  lapiz:'<svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 16.5l.8-3.6L13.4 3.8a1.4 1.4 0 0 1 2 0l.8.8a1.4 1.4 0 0 1 0 2L7.1 15.7zM11.8 5.4l2.8 2.8"/></svg>',
+  postal:'<svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12V2.8M6.6 6L10 2.6 13.4 6M6 9H4.2v8h11.6V9H14"/></svg>',
   enviar:'<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V1.5M3.5 4L6 1.5 8.5 4M2 7.5v3h8v-3"/></svg>'
 };
 /* ---------- NAVIDAD ----------
@@ -1104,7 +1632,7 @@ const AVISOS={
     pq:'<p>En seis experimentos, quienes probaban a contestar y fallaban recordaban más después que quienes leían la respuesta directamente.</p>',f:"Kornell, Hays y Bjork, 2009"},
   semana:{c:"Una palabra pasa a «1 semana»",ic:"⏳",t:"Cuanto más cuesta, más se fija",x:"Esta ya no vuelve hasta dentro de una semana. Te costará más, y eso es lo bueno.",
     pq:'<p>Aprendiendo parejas de palabras, cuanto más costaba acertar en la práctica, más se recordaba al final. Por eso TAVI va separando los repasos.</p>',f:"Pyc y Rawson, 2009"},
-  asocia:{c:"Las asociaciones",ic:"🎬",t:"Imagínatela",x:"No la leas de corrido: para un momento y mira la escena. Así se recordó el doble.",
+  asocia:{c:"Las asociaciones",ic:"🧠",t:"Imagínatela",x:"No la mires de pasada: para un momento e imagina la escena. Así se recordó el doble.",
     pq:'<p>De 20 palabras de inglés recordaban <b>9</b> con una asociación, y <b>5</b> sin ella. Quienes se la inventaban, <b>11</b>.</p>',f:"Qu y otros, 2024"},
   rompe:{c:"Perder la racha",ic:"🔥",t:"Un día suelto no estropea el hábito",x:"La racha vuelve a empezar, pero tus millas y lo aprendido siguen donde estaban.",
     pq:'<p>Siguieron a 96 personas con un hábito nuevo. Fallar un día apenas se notó; fallar a menudo, sí.</p>',f:"Lally y otros, 2010"},
@@ -1145,6 +1673,29 @@ function rachaRota(){
   for(let i=2;hay(addDays(-i));i++)if(h[addDays(-i)])n++;
   return n;
 }
+/* ---------- NOVEDADES ----------
+   Lo que trae cada versión, para quien ya tenía la app: sale una sola vez, al abrirla
+   después de actualizarse, con todo lo que se haya saltado. Quien la instala por primera
+   vez no ve ninguna: S.ver nace ya con la versión puesta (ver load).
+   Al publicar algo que se note, una entrada arriba del todo, con pocas líneas. */
+const NOVEDADES=[
+  {v:"3.13.0",l:[
+    ["🧠","Todas las palabras tienen ya <b>asociación</b>: dibujos y un resumen. Con «Más ayuda» sale entera, y puedes escribir la tuya."],
+    ["💡","¿No te sale una en el repaso? Pide una <b>pista</b>. No dice la respuesta ni resta nada."],
+    ["📦","Los <b>paquetes</b> se eligen ahora en un catálogo, por idioma, nivel o tema. Los tuyos siguen donde estaban."],
+    ["🇫🇷","Seis paquetes nuevos de 60 palabras: <b>Inglés B1</b> y <b>C1</b>, <b>SLP 2</b> y <b>SLP 4</b>, <b>Francés A1</b> y <b>A2</b>."]]}
+];
+const nVer=v=>String(v||"0").split(".").reduce((a,x)=>a*1000+(+x||0),0);
+const sinVer=()=>NOVEDADES.filter(n=>nVer(n.v)>nVer(S.ver));
+function novedades(){
+  if(S.ver===VERSION)return false;
+  const L=sinVer();
+  if(!L.length){S.ver=VERSION;save();return false;}
+  hoja('<p class="lvltxt">TAVI se ha actualizado</p><div class="nov">'+L.map(n=>n.l.map(x=>'<div><i>'+x[0]+'</i><span>'+x[1]+'</span></div>').join("")).join("")+
+    '</div><button class="primary" onclick="novedadesVistas()">Entendido</button>');
+  return true;
+}
+function novedadesVistas(){if(cierraHoja()){S.ver=VERSION;save();}}
 /* ---------- EL RETO ----------
    Tarjetas al día, las que cada uno elija. Se abre tocando el aro. */
 const RETOS=[[10,"Un rato","1 palabra nueva al día"],[20,"Buen ritmo","2 o 3 nuevas"],[30,"A fondo","4 nuevas"],[50,"A toda vela","8 nuevas"]];
@@ -1262,7 +1813,7 @@ const nomFicha=c=>c.en+(S.cards.some(x=>x!==c&&x.en===c.en)?" ("+c.es.split(/[,;
 const sesEmpieza=()=>{ses={w:Math.round(vientoAhora()),p:S.pts,av:[]};};
 function cierre(){
   const n=hechasHoy(),r=retoHoy(),ok=n>=r,w=Math.round(vientoAhora()),p=S.pts-ses.p,m=Math.round(empuje(vientoAhora()));
-  const apr=S.cards.some(c=>c.st==="learning"),pend=S.cards.some(c=>c.st==="pending"),man=S.cards.filter(c=>(LV[c.st]||c.st==="done")&&c.due&&c.due<=addDays(1)).length;
+  const apr=S.cards.some(c=>c.st==="learning"),pend=porAnadir()>0||quedanPacks(),man=S.cards.filter(c=>(LV[c.st]||c.st==="done")&&c.due&&c.due<=addDays(1)).length;
   const A=ses.av.slice().reverse().sort((a,b)=>b.p-a.p),ver=A.length>3?A.slice(0,2):A,resto=A.slice(ver.length);
   const fila=(t,x)=>'<div class="kv"><span>'+t+'</span><b>+'+x+'</b></div>';
   const irse='<button class="'+(ok||!(apr||pend)?"primary":"ghost")+'" onclick="home()">Por hoy está bien</button>',
@@ -1280,17 +1831,18 @@ function cierre(){
 }
 function home(){
   if(window.speechSynthesis)speechSynthesis.cancel();
+  if(ROTO){rescate();return;}
   if(S.nuevo){bienvenida();return;}
   const salvada=comodinMira();
   S.streak=streakCount();diaPortada=today();
   const due=dueCards().length;
   const learning=S.cards.filter(c=>c.st==="learning").length;
-  const pending=S.cards.filter(c=>c.st==="pending").length;
+  const pending=porAnadir(), mas=quedanPacks();
   const n=st=>S.cards.filter(c=>st.includes(c.st)).length;
   const a=activity(), w=weekData();
   /* El peldaño encendido es lo que toca ahora: repasar si hay repasos; si no,
      estudiar lo que está en curso; si no hay nada en curso, añadir palabras. */
-  const now=due?3:learning?2:pending?1:0;
+  const now=due?3:learning?2:pending||mas?1:0;
   const nav=navidad(), algo=hayAlgo(), mi=millas(), kn=vientoAhora(), hechas=hechasHoy(), reto=retoHoy();
   const pregunta=COPIA_EN_NUBE&&mActivo()&&algo&&!C.on&&!C.no&&(empezadas(S)>=5||Object.keys(S.hist||{}).length>1);
   app.innerHTML=`${pregunta?`
@@ -1322,18 +1874,19 @@ function home(){
   <div class="stairs">
     <div class="stair s3"><button class="big${now===3?" now":""}" onclick="review()"><span>Repasar hoy</span><span class="n">${due}</span></button><i class="rise"></i></div>
     <div class="stair s2"><button class="big${now===2?" now":""}" onclick="learningList()"><span>Tarjetero · Aprendiendo</span><span class="n">${learning}</span></button><i class="rise"></i></div>
-    <div class="stair s1"><button class="big${now===1?" now":""}" onclick="packsView()"><span>Añadir palabras nuevas</span><span class="n">${pending}</span></button></div>
+    <div class="stair s1"><button class="big${now===1?" now":""}" onclick="packsView()"><span>Añadir palabras nuevas</span><span class="n">${pending||(mas?"＋":0)}</span></button></div>
   </div>
   <div class="tools">
     <button onclick="searchView()">${ICO.buscar}<span>Buscar</span></button>
     <button onclick="progressView('d')">${ICO.progreso}<span>Progreso</span></button>
-    <button onclick="dataView()"${C.on&&(!C.visto||C.choque||C.menos!=null)?' class="ojo"':""}>${ICO.datos}<span>Datos y copia</span></button>
+    <button onclick="dataView()"${C.on&&(!C.visto||C.choque||C.menos!=null||C.grande)?' class="ojo"':""}>${ICO.datos}<span>Datos y copia</span></button>
   </div>
   ${COPIA_EN_NUBE&&mActivo()&&!algo&&!C.on?'<button class="helplink" onclick="dataView()">Ya usaba TAVI: recuperar mi progreso</button>':""}
   <button class="helplink" onclick="helpView()">Cómo funciona</button>
   <p class="version" style="margin-top:2px">Tarjetas para aprender vocabulario de idiomas<br>TAVI · <span>v${VERSION}</span></p>`;
   mSync();cSync();
-  portadaMira(salvada);
+  if(novedades()){if(salvada)toast("El comodín ha salvado tu racha");}
+  else portadaMira(salvada);
 }
 
 /* ---------- LA VUELTA AL MUNDO ----------
@@ -1681,19 +2234,19 @@ function helpView(){
   <h2 style="margin-top:6px">Cómo funciona</h2>
   <p class="sub" style="margin-bottom:16px">TAVI te enseña vocabulario con fichas y te lo vuelve a preguntar justo cuando empiezas a olvidarlo. Cada ficha es un significado: una palabra con tres significados son tres fichas.</p>
   <div class="card"><p class="lvltxt">Paso 1</p><h3>Añadir palabras nuevas</h3>
-    <p>Primero eliges el <b>paquete</b> (el mazo de un idioma o un tema); después TAVI te va presentando sus fichas.</p>
+    <p>En <b>Añadir paquetes</b> eliges los mazos que quieres estudiar, por idioma, nivel o tema. Después TAVI te va presentando sus fichas.</p>
     <p>Te presenta una ficha: la palabra, su pronunciación (<b>▶ Escuchar</b> la dice en voz alta), una frase de ejemplo y la traducción.</p>
     <p>Con <b>Empezar a estudiarla</b> pasa a tu tarjetero. Con <b>Más tarde</b> la dejas para otro día.</p></div>
   <div class="card"><p class="lvltxt">Paso 2</p><h3>Tarjetero · Aprendiendo</h3>
     <p>Aquí están las fichas que estás estudiando ahora.</p>
     <ul><li><b>Entrenar</b> te las pregunta en orden aleatorio, las veces que quieras. No da millas, pero sí viento.</li>
-    <li><b>🧠 Asociación</b> te cuenta una escena para que la palabra se te quede.</li>
+    <li><b>🧠 Asociación</b> te da unos dibujos y un resumen para que se te quede. Si no te basta, <b>Más ayuda</b> la cuenta entera. Ahí también puedes escribir la tuya o mandarla.</li>
     <li><b>★</b> marca tus palabras del día: se quedan arriba y resaltadas.</li>
     <li>Cuando te la sepas, pulsa <b>Ya me la sé</b>. La ficha sale del tarjetero y empieza su travesía.</li></ul></div>
   <div class="card"><p class="lvltxt">Paso 3</p><h3>Repasar hoy</h3>
     <p>Cada ficha pasa seis comprobaciones, cada vez más separadas: a los ${pl[0]} días, ${pl[1]} días después, y luego a los ${pl[2]}, ${pl[3]}, ${pl[4]} y ${pl[5]} días. En total, unos ${String(meses).replace(".",",")} meses hasta dominarla.</p>
-    <p>En cada nivel se pregunta primero de inglés a español, que es más fácil, y después de español a inglés.</p>
-    <p>Piensa la respuesta, pulsa <b>Mostrar respuesta</b> y contesta con sinceridad:</p>
+    <p>En cada nivel se pregunta primero qué significa, que es más fácil, y después cómo se dice.</p>
+    <p>Piensa la respuesta. Si no te sale, <b>🧠 Pista</b> te enseña los dibujos sin decirla, y no resta nada. Después pulsa <b>Mostrar respuesta</b> y contesta con sinceridad:</p>
     <ul><li><b>La sabía</b>: la ficha sube de nivel.</li>
     <li><b>No la sabía</b>: eliges entre repetirla en el mismo nivel o retroceder para volver a estudiarla.</li>
     <li><b>Deshacer</b> corrige un toque equivocado.</li></ul>
@@ -1707,7 +2260,7 @@ function helpView(){
     <p>El <b>viento</b> también empuja: 2 millas al día por cada 5 nudos.</p>
     <p>Si retrocedes una ficha antes de dominarla, pierdes sus millas hasta que vuelvas a superarla.</p></div>
   <div class="card"><p class="lvltxt">Esfuerzo</p><h3>Viento</h3>
-    <p>Es lo que has trabajado en los últimos 7 días, en nudos. Con ${RETOS.map(x=>x[0]).join(", ").replace(/, (\d+)$/," y $1")} tarjetas al día tienes ${RETOS.map(x=>nudosReto(x[0])).join(", ").replace(/, (\d+)$/," y $1")} nudos.</p>
+    <p>Es lo que has trabajado en los últimos 7 días, en nudos. Con ${RETOS.map(x=>x[0]).join(", ").replace(/, (\d+)$/," y $1")} tarjetas al día tienes unos ${RETOS.map(x=>nudosReto(x[0])).join(", ").replace(/, (\d+)$/," y $1")} nudos.</p>
     <ul><li>Una tarjeta cuenta si la tienes <b>dos segundos</b> delante antes de mirar. Da igual contestar que la sabías o que no.</li>
     <li>La primera vez que ves una palabra en el día es la que más suma. Desde la cuarta, nada: mejor dejarla para otro día.</li>
     <li>Cumplir tu <b>reto</b> suma un poco. Lo eliges tocando el aro: subirlo vale al momento; bajarlo, desde mañana.</li>
@@ -1772,7 +2325,7 @@ function weekView(){
     <div class="actrow" style="margin:18px 0 0"><b>${w.act}<span style="font-size:18px;color:var(--faded)"> de 7</span></b><span class="lvltxt">días con estudio</span></div>
   </div>
   <label class="namefield"><span class="lvltxt">Tu nombre (opcional)</span>
-    <input type="text" id="nom" maxlength="24" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Para que se sepa de quién es" value="${esc(S.nombre||"")}" oninput="setName(this.value)" onchange="save()"></label>
+    <input type="text" id="nom" maxlength="24" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Para que se sepa de quién es" value="${esc(S.nombre||"")}" oninput="setName(this.value)" onchange="save();if(!this.value.trim())this.value=S.nombre||''"></label>
   <textarea id="wk" class="sharebox" readonly rows="${weekText().split("\n").length}">${esc(weekText())}</textarea>
   <div class="row"><button class="primary" onclick="shareWeek()">Compartir</button><button class="ghost" onclick="copyWeek()">Copiar</button></div>
   <p class="hint">${mDentro()?"Estás en el marcador del grupo: tus cifras de estudio se envían solas. El recuadro, solo cuando pulsas Compartir.":"Solo sale lo que ves en el recuadro, y solo cuando pulsas Compartir."}</p>
@@ -1783,7 +2336,7 @@ function weekView(){
    se actualiza el texto de abajo sin repintar la pantalla, para no perder el foco. */
 function setName(v){
   const n=String(v||"").replace(/\s+/g," ").trim().slice(0,24);
-  if(n)S.nombre=n; else delete S.nombre;
+  if(n)S.nombre=n; else if(!mDentro())delete S.nombre;        // en un grupo hace falta: sin él, la fila dejaría de enviarse
   const ta=document.getElementById("wk"); if(ta)ta.value=weekText();
 }
 function shareWeek(){
@@ -1859,11 +2412,13 @@ const filaValida=x=>!!x&&typeof x.n==="string"&&x.n.length>0&&x.n.length<=24&&/^
   &&typeof x.f==="string"&&/^\d{4}-\d\d-\d\d$/.test(x.f)&&!isNaN(mDia(x.f))
   &&[x.r,x.t,x.m,x.v].every(z=>Number.isFinite(z)&&z>=0);
 const X_CLAVES=["ap","t1","t7","t30","tr","dm","pe","ps","vh","du","ac","at","ad","rm","ok","ko","vt","vd","wd","wm"].concat(Array.from({length:V_DIAS},(_,i)=>"h"+i));
-/* De la ficha ajena solo se aceptan las cifras conocidas; lo demás se tira. */
+/* De la ficha ajena solo se aceptan las cifras conocidas, enteras y posibles; lo demás se tira.
+   El viento va en décimas de nudo y ningún día puede pasar del tope. */
+const mEntero=(z,max)=>Number.isFinite(z)&&z>0?Math.min(Math.floor(z),max):0;
 function xLimpio(x){
   if(!x||typeof x!=="object")return null;
   const o={};
-  X_CLAVES.forEach(function(k){o[k]=(Number.isFinite(x[k])&&x[k]>=0)?Math.floor(x[k]):0;});
+  X_CLAVES.forEach(function(k){o[k]=mEntero(x[k],/^h\d|^wm$/.test(k)?AJUSTE.tope*10:k==="ad"?99999999:999999);});
   return o;
 }
 /* Cada fila cuenta SUS últimos 7 días, hasta el día en que se envió. Para comparar
@@ -1871,6 +2426,7 @@ function xLimpio(x){
    último envío no se saben ("?"), y una racha con más de un día sin noticias no
    se da por viva. Las millas del mes solo valen si el envío es de este mes. */
 function alinear(f,hoy){
+  f=Object.assign({},f,{r:mEntero(f.r,9999),t:mEntero(f.t,999999),m:mEntero(f.m,999999),v:mEntero(f.v,9999)});
   let k=Math.round((mDia(hoy)-mDia(f.f))/864e5);
   if(!(k>0))k=0;
   const d=k>=7?"???????":f.d.slice(k)+"?".repeat(k);
@@ -1886,7 +2442,7 @@ function alinear(f,hoy){
 let bTab="v",bL=[],bEstado="ok",bFirma="";
 const B_ORD={v:x=>x.w,m:x=>x.md?x.md.w:-1,t:x=>x.mi};
 function boardRows(filas,hoy,tab){
-  const L=filas.filter(filaValida).map(f=>alinear(f,hoy)),V=B_ORD[tab]||B_ORD.v;
+  const L=filas.filter(f=>filaValida(f)&&mDia(f.f)-mDia(hoy)<=864e5).map(f=>alinear(f,hoy)),V=B_ORD[tab]||B_ORD.v;
   return {viejas:L.filter(x=>x.k>=30).length,L:L.filter(x=>x.k<30).sort((a,b)=>V(b)-V(a)||b.mi-a.mi||a.n.localeCompare(b.n,"es"))};
 }
 /* El viento de una fila. Desde la v3.12 cada móvil manda el de sus últimos 14 días y su
@@ -1907,6 +2463,7 @@ function conAire(o,f){
   }
   o.v=Array(k).fill(0).concat(v);                          // los días de los que no hay noticias cuentan como calma
   o.w=airea(o.v,0); o.wf=airea(v,0);
+  if(o.yo&&x&&x.wd)o.w=o.wf=vientoAhora();                 // el mío, sin redondear: el mismo número que en la portada
   o.md=o.dias>=7&&x?{w:o.media,c:x.vd?Math.round(x.vt/x.vd):0,p:x.at?Math.round(x.ac/x.at*100):0,m:Math.round(o.mi/o.dias)}:null;
   return o;
 }
@@ -1989,7 +2546,7 @@ function boardView(){
     <ul><li>tu apodo,</li><li>qué días has estudiado, tu racha y tu porcentaje de días,</li><li>cuántas tarjetas ves y tu acierto en los repasos,</li><li>tu viento de los últimos 14 días: lo que has trabajado cada día, en nudos,</li><li>tus millas,</li><li>tu travesía: cuántas fichas tienes en cada fase, no cuáles,</li><li>la fecha del envío.</li></ul>
     <p>Nada más: ni qué palabras estudias ni qué contestas. Lo ve quien tenga el código del grupo. Puedes dejarlo cuando quieras y tu fila se borra.</p></div></div>
   <label class="namefield"><span class="lvltxt">Tu apodo</span>
-    <input type="text" id="nom" maxlength="24" autocomplete="off" autocapitalize="words" enterkeyhint="next" placeholder="Como te verán los demás" value="${esc(S.nombre||"")}" oninput="setName(this.value)" onchange="save()"></label>
+    <input type="text" id="nom" maxlength="24" autocomplete="off" autocapitalize="words" enterkeyhint="next" placeholder="Como te verán los demás" value="${esc(S.nombre||"")}" oninput="setName(this.value)" onchange="save();if(!this.value.trim())this.value=S.nombre||''"></label>
   <label class="namefield"><span class="lvltxt">Código del grupo</span>
     <input type="text" id="mgr" maxlength="24" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Mínimo 6 letras o números" value="${esc(M.grupo||GRUPO_GENERAL.codigo)}"></label>
   <button class="primary" id="mjoin" onclick="boardJoin()">Unirme y compartir</button>
@@ -2243,26 +2800,30 @@ function codNuevo(){
   return Array.from(b,x=>COD_LETRAS[x%COD_LETRAS.length]).join("");
 }
 /* Lo que viaja: de cada ficha del mazo, solo lo que cambia al estudiar; las que
-   se añadieron a mano van enteras, porque su texto no está en la app. El orden de
+   se añadieron a mano van enteras, porque su texto no está en la app. De los paquetes
+   que se descargan viaja lo mismo que de las del mazo; sus textos se vuelven a bajar al recuperar. El orden de
    la lista se respeta (es el orden en que se presentan las nuevas). */
-const FICHA_FIJO=["id","en","es","sense","ipa","fen","fes","assoc","pk"];
+const FICHA_FIJO=["id","en","es","sense","ipa","fen","fes","assoc","esc","pk"];
 const FICHA_CERO={st:"pending",due:null,seen:0,earned:0,locked:0};
 const mazoBase=()=>{const o={};SEED.forEach(c=>{o[c.id]=c;});return o;};
 function progreso(){
   const base=mazoBase(),r={v:1};
   Object.keys(S).forEach(k=>{if(k!=="cards"&&k!=="ts")r[k]=S[k];});
+  const baja={};PACKS.forEach(k=>{if(k.v&&S.pkv&&S.pkv[k.id])baja[k.id]=true;});      // solo lo que al recuperar se va a poder bajar
   r.cards=S.cards.map(c=>{
-    if(!base[c.id])return c;
+    if(!base[c.id]&&!baja[c.pk])return c;
     const o={id:c.id};let n=0;
     Object.keys(c).forEach(k=>{if(!FICHA_FIJO.includes(k)&&c[k]!==FICHA_CERO[k]){o[k]=c[k];n++;}});
     return n?o:c.id;
   });
   return JSON.stringify(r);
 }
-function rehacer(txt){
+/* mas: los paquetes descargados que llevaba, cada uno con sus fichas recién bajadas. */
+function rehacer(txt,mas){
   const d=JSON.parse(txt);
   if(!d||typeof d!=="object"||!Array.isArray(d.cards))throw new Error("copia dañada");
   const base=mazoBase(),vistas={},cards=[];
+  (mas||[]).forEach(p=>p.L.forEach(f=>{base[f.id]=Object.assign({},f,{pk:p.k.id});}));
   d.cards.forEach(x=>{
     const id=typeof x==="string"?x:(x&&x.id);
     if(typeof id!=="string"||vistas[id])return;
@@ -2272,7 +2833,9 @@ function rehacer(txt){
     else return;
     vistas[id]=true;
   });
-  const o=Object.assign({},d,{cards:cards});delete o.v;
+  (mas||[]).forEach(p=>p.L.forEach(f=>{if(!vistas[f.id])cards.push(Object.assign({},base[f.id],FICHA_CERO));}));
+  const o=Object.assign({},d,{cards:cards});delete o.v;delete o.pkv;
+  (mas||[]).forEach(p=>{(o.pkv||(o.pkv={}))[p.k.id]=p.k.v;});
   if(!Number.isFinite(o.pts))o.pts=0;
   ["hist","vis","rep","esf","hoy","com","reto","av"].forEach(k=>{if(o[k]!=null&&typeof o[k]!=="object")delete o[k];});
   if(o.nombre!=null)o.nombre=String(o.nombre).slice(0,24);
@@ -2281,14 +2844,16 @@ function rehacer(txt){
 const empezadas=s=>s.cards.filter(c=>c.st&&c.st!=="pending").length;
 function huella(t){let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36)+"."+t.length;}
 const cUrl=(cod,campo,tok)=>MARCADOR.db.replace(/\/+$/,"")+"/c/"+cod+campo+".json?auth="+encodeURIComponent(tok);
+const C_TOPE=200000;                                          // caracteres que admiten las reglas de Firebase
 let cOcupado=false;
 /* Devuelve true si la copia está al día. No escribe si no hay nada nuevo. */
 async function cEnviar(aunque){
-  if(!mActivo()||!C.on||!C.cod||cOcupado||navigator.onLine===false)return false;
+  if(ROTO||!mActivo()||!C.on||!C.cod||cOcupado||navigator.onLine===false)return false;
   try{const g=JSON.parse(localStorage.getItem(CK)||"null");if(g&&g.cod===C.cod)C=g;}catch(e){}   // en Android, el icono y el navegador comparten este dato
   if((C.choque||C.menos!=null)&&!aunque)return false;
   const txt=progreso(),h=huella(txt),n=empezadas(S);
   if(C.h===h&&!aunque)return true;
+  if(txt.length>C_TOPE){if(!C.grande){C.grande=today();cSave();}return false;}
   if(!aunque&&C.n>=5&&n<C.n*.3){C.menos=n;cSave();return false;}
   cOcupado=true;
   try{
@@ -2300,7 +2865,7 @@ async function cEnviar(aunque){
     const w=await mPide(cUrl(C.cod,"",tok)+"&print=silent",{method:"PUT",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({d:txt,t:C.p,s:{".sv":"timestamp"}})});
     if(!w.ok)throw new Error("copia");
-    C.t=C.p;C.h=h;C.n=n;C.cuando=Date.now();delete C.p;delete C.choque;delete C.menos;cSave();
+    C.t=C.p;C.h=h;C.n=n;C.cuando=Date.now();delete C.p;delete C.choque;delete C.menos;delete C.grande;cSave();
     return true;
   }catch(e){return false;}
   finally{cOcupado=false;}
@@ -2310,7 +2875,11 @@ async function cTraer(cod){
   const r=await mPide(cUrl(cod,"",tok));
   if(!r.ok)throw new Error("copia");
   if(!r.data||typeof r.data.d!=="string")return null;        // con ese código no hay nada guardado
-  return {s:rehacer(r.data.d),t:r.data.t,cuando:r.data.s||r.data.t};
+  const lleva=(JSON.parse(r.data.d)||{}).pkv||{},mas=[];
+  /* Una copia con paquetes que esta app aún no conoce es de una versión más nueva: recuperarla aquí los perdería. */
+  if(Object.keys(lleva).some(i=>!PACKS.some(k=>k.id===i&&k.v)))throw new Error("nueva");
+  for(const k of PACKS)if(k.v&&lleva[k.id])mas.push({k:k,L:await packTrae(k)});
+  return {s:rehacer(r.data.d,mas),t:r.data.t,cuando:r.data.s||r.data.t};
 }
 /* Callado, al volver al panel y al dejar la app: si no hay nada nuevo, no toca la red. */
 function cSync(){if(C.on)cEnviar().then(function(){if(document.getElementById("copia"))cPinta();});}
@@ -2334,12 +2903,15 @@ function cCuadro(){
     <label class="namefield" style="margin:18px 0 0"><span class="lvltxt">¿Ya tenías una? Escribe tu código</span>
       <input type="text" id="ccod" maxlength="20" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="XXXX-XXXX-XXXX"></label>
     <button class="ghost" id="crec" style="margin-top:10px" onclick="cRecuperar()">Recuperar mi progreso</button>`;
+  if(ROTO)return `<p class="lvltxt">Tienes una copia</p>
+    <p style="margin:10px 0 0">${C.cuando?"Se guardó "+mHace(C.cuando)+".":"Puede que se guardara antes de este fallo."}</p>
+    <button class="primary" id="crec" style="margin-top:14px" onclick="cRecuperar(C.cod)">Recuperar la copia</button>`;
   if(C.choque||C.menos!=null)return `<p class="lvltxt" style="color:var(--bad)">En pausa</p>
     <p style="margin:10px 0 0">${C.choque?"Otro móvil ha guardado con tu mismo código, "+mHace(C.choque)+". No he tocado su copia.":"En este móvil hay mucho menos que en tu copia: "+C.menos+" fichas empezadas, frente a "+C.n+". No la he tocado."} ¿Con cuál te quedas?</p>
     <button class="primary" id="crec" style="margin-top:14px" onclick="cRecuperar(C.cod)">${C.choque?"Traer lo del otro móvil":"Recuperar la copia"}</button>
     <button class="ghost" id="cmio" style="margin-top:10px" onclick="cMio()">Guardar lo de este móvil</button>`;
-  return `<p class="lvltxt">${C.cuando?(C.h===huella(progreso())?"Al día":"Pendiente de guardar"):"Sin guardar todavía"}</p>
-    <p style="margin:10px 0 0">${C.cuando?"Última copia: "+mHace(C.cuando)+".":"Aún no he podido guardarla. Lo intento yo solo cada vez que abras la app con conexión."}</p>
+  return `<p class="lvltxt"${C.grande?' style="color:var(--bad)"':""}>${C.grande?"No cabe":C.cuando?(C.h===huella(progreso())?"Al día":"Pendiente de guardar"):"Sin guardar todavía"}</p>
+    <p style="margin:10px 0 0">${C.grande?"Tu progreso ocupa ya más de lo que admite la copia automática. "+(C.cuando?"La última que hay es de "+mHace(C.cuando)+".":"Aún no hay ninguna.")+" Descarga abajo una copia a mano.":C.cuando?"Última copia: "+mHace(C.cuando)+".":"Aún no he podido guardarla. Lo intento yo solo cada vez que abras la app con conexión."}</p>
     <p class="lvltxt" style="margin:16px 0 4px">Tu código</p>
     <p class="codigo">${codVer(C.cod)}</p>
     <p class="hint" style="margin:6px 0 0">${C.visto?"Con él lo recuperas todo":"<b style=\"color:var(--ivory)\">Guárdalo fuera de la app.</b> Con él lo recuperas todo"} en otro móvil, o en este si borras el icono. Nadie más puede abrir tu copia sin el código.</p>
@@ -2370,12 +2942,12 @@ async function cRecuperar(cod){
     const v=await cTraer(c);
     if(!v){toast("Con ese código no hay ninguna copia");cPinta();return;}
     v.cod=c;cVuelta=v;cPinta();window.scrollTo(0,0);
-  }catch(e){toast("No he podido conectar. Prueba otra vez.");cPinta();}
+  }catch(e){toast(e&&e.message==="nueva"?"Esa copia es de una TAVI más nueva. Cierra la app, ábrela y repite.":"No he podido conectar. Prueba otra vez.");cPinta();}
 }
 function cAplicar(){
   const v=cVuelta;if(!v)return;
   cVuelta=null;
-  S=v.s;save();syncSeed();
+  if(!sustituye(v.s)){toast("Esa copia está dañada: no he cambiado nada");cPinta();return;}
   C={on:true,cod:v.cod,t:v.t,cuando:v.cuando,visto:true,n:empezadas(S),h:huella(progreso())};cSave();
   toast("Progreso recuperado");home();
 }
@@ -2404,9 +2976,9 @@ let queue=[],qTotal=0,sesOk=0,sesKo=0;
 let lastAct=null;
 function snapshot(c){
   const h=S.hist&&S.hist[today()];
-  lastAct={id:c.id,st:c.st,due:c.due,earned:c.earned,locked:c.locked,rdir:c.rdir,seen:c.seen,
+  lastAct={dia:today(),id:c.id,st:c.st,due:c.due,earned:c.earned,locked:c.locked,rdir:c.rdir,seen:c.seen,
            pts:S.pts,hist:h?{p:h.p,d:h.d}:null,ok:sesOk,ko:sesKo,
-           av:ses?ses.av.length:0,
+           av:ses?ses.av.length:0,fa:c.ko,fn:c.koNo,
            rep:(S.rep&&S.rep[today()])?{o:S.rep[today()].o,k:S.rep[today()].k}:null};
 }
 function undoLast(){
@@ -2415,14 +2987,18 @@ function undoLast(){
   if(!c){lastAct=null;return;}
   c.st=lastAct.st;c.due=lastAct.due;c.earned=lastAct.earned;
   c.locked=lastAct.locked;c.rdir=lastAct.rdir;c.seen=lastAct.seen;
+  if(lastAct.fa)c.ko=lastAct.fa;else delete c.ko;
+  if(lastAct.fn)c.koNo=lastAct.fn;else delete c.koNo;
   S.pts=lastAct.pts;
   if(!S.hist)S.hist={};
-  if(lastAct.hist)S.hist[today()]=lastAct.hist; else delete S.hist[today()];
+  const dia=lastAct.dia;
+  if(lastAct.hist)S.hist[dia]=lastAct.hist;
+  else if(dia===today())delete S.hist[dia]; else S.hist[dia]={p:0,d:0};      // si ya es otro día, ayer sí se estudió
   S.streak=streakCount();
   sesOk=lastAct.ok;sesKo=lastAct.ko;
   if(ses)ses.av.length=Math.min(ses.av.length,lastAct.av);
   yaContada=lastAct.id;
-  if(S.rep){if(lastAct.rep)S.rep[today()]=lastAct.rep;else delete S.rep[today()];}
+  if(S.rep){if(lastAct.rep)S.rep[dia]=lastAct.rep;else delete S.rep[dia];}
   if(queue[0]!==lastAct.id)queue.unshift(lastAct.id);
   lastAct=null;
   save();toast("Respuesta deshecha");
@@ -2445,12 +3021,12 @@ function question(){
   const c=byId(queue[0]);
   const rev=c.st==="done";
   const dir=rev?(c.rdir||"en"):LV[c.st].dir;
-  const pill=(rev?"★ ":"")+(dir==="en"?"EN → ES":"ES → EN");
+  const pill=(rev?"★ ":"")+sentido(c,dir);
   let front;
   if(dir==="en"){
     front=`<div class="word">${esc(c.en)}</div><div class="ipa">${esc(c.ipa)}</div>
       <div class="phrase">${esc(c.fen)}</div>
-      <button class="speak" onclick="speak('${esc(c.en).replace(/'/g,"\\'")}. ${esc(c.fen).replace(/'/g,"\\'")}')">▶ Escuchar</button>`;
+      <button class="speak" onclick="dice('${c.id}')">▶ Escuchar</button>`;
   }else{
     front=`<div class="word">${esc(c.es)}</div><div><span class="sense">${esc(c.sense)}</span></div>
       <div class="phrase es">${esc(c.fes)}</div>`;
@@ -2462,11 +3038,12 @@ function question(){
   <div class="card">
     ${levelRow(c,pill)}
     ${pastilla(vecesHoy(c.id)>=AJUSTE.vez.length&&yaContada!==c.id?"hoy ya no suma":"")}${front}
+    <div id="pista"></div>
     <div id="answer" class="hidden"></div>
   </div>
-  <div id="controls">
-    <button class="primary" onclick="reveal()">Mostrar respuesta</button>
-  </div>
+  <div id="controls"><div class="row">
+    ${btnPista(c,dir)}<button class="primary" onclick="reveal()">Mostrar respuesta</button>
+  </div></div>
   ${lastAct?'<button class="back" onclick="undoLast()">↩ Deshacer la respuesta anterior</button>':''}`;
   tFrente=Date.now();
 }
@@ -2482,7 +3059,7 @@ function reveal(){
     ans.innerHTML=`<div class="divider"></div>
       <div class="word">${esc(c.en)}</div><div class="ipa">${esc(c.ipa)}</div>
       <div class="phrase">${esc(c.fen)}</div>
-      <button class="speak" onclick="speak('${esc(c.en).replace(/'/g,"\\'")}. ${esc(c.fen).replace(/'/g,"\\'")}')">▶ Escuchar</button>${assocBlock(c)}`;
+      <button class="speak" onclick="dice('${c.id}')">▶ Escuchar</button>${assocBlock(c)}`;
   }
   ans.classList.remove("hidden");
   const no=vecesHoy(c.id)<AJUSTE.vez.length?cuenta(c):(cuenta(c),"");    // la cuarta ya lo dice antes de mirar
@@ -2493,6 +3070,7 @@ function reveal(){
       <button class="badbtn" onclick="fail()">✗ No la sabía</button>
       <button class="okbtn" onclick="pass()">✓ La sabía</button>
     </div>`;
+  conPista("controls");
 }
 function pass(){
   snapshot(byId(queue[0]));
@@ -2552,25 +3130,27 @@ function fail(){
    Se cuenta aquí y en demote(), que es donde el fallo queda registrado, y
    DESPUÉS de snapshot(): deshacer la respuesta devuelve también el contador.
    Los aciertos no suman a propósito: todas las fichas pasan por seis
-   comprobaciones, y contarlas llenaría la lista de palabras que ya sabes. */
+   comprobaciones, y contarlas llenaría la lista de palabras que ya sabes.
+   Aparte, c.ko cuenta solo estos fallos: al tercero TAVI saca la asociación entera. */
 function keepLevel(){
   snapshot(byId(queue[0]));
   const c=byId(queue.shift());
-  c.seen=(c.seen||0)+1;
+  c.seen=(c.seen||0)+1;c.ko=(c.ko||0)+1;
   c.due=addDays(c.st==="done"?30:LV[c.st].keep);
-  touchStreak();sesKo++;logRep(false);save();question();
+  touchStreak();sesKo++;logRep(false);save();
+  if(!resiste(c))question();
 }
 function demote(st){
   snapshot(byId(queue[0]));
   const c=byId(queue.shift());
-  c.seen=(c.seen||0)+1;          // fallo en el repaso: ver nota en keepLevel()
+  c.seen=(c.seen||0)+1;c.ko=(c.ko||0)+1;          // fallo en el repaso: ver nota en keepLevel()
   c.st=st;
   c.due=st==="learning"?null:addDays(ENTRY_GAP[st]||7);
   const delta=setCredit(c,st);
   if(delta)logDay(delta,0);
   touchStreak();sesKo++;logRep(false);save();
   if(delta<0)toast("−"+nMillas(-delta)+" · recuperables");
-  question();
+  if(!resiste(c))question();
 }
 
 /* ---------- BUSCADOR ---------- */
@@ -2595,20 +3175,20 @@ function searchView(){
 function searchRun(){
   const box=document.getElementById("hits"); if(!box)return;
   const el=document.getElementById("q");
-  const q=(el?el.value:"").trim().toLowerCase();
+  const q=llano((el?el.value:"").trim());
   const pasaFiltro=c=>sFiltro==="all"||(sFiltro==="travesia"?enTravesia(c):c.st===sFiltro);
   if(q.length<2&&sFiltro==="all"){
     box.innerHTML='<p class="hint" style="text-align:center;margin-top:18px">'+S.cards.length+' fichas en el tarjetero</p>';
     return;
   }
-  const hits=S.cards.filter(c=>pasaFiltro(c)&&(q.length<2||(c.en+" "+c.es+" "+c.sense+" "+c.fen+" "+c.fes).toLowerCase().includes(q)));
+  const hits=S.cards.filter(c=>pasaFiltro(c)&&(q.length<2||llano(c.en+" "+c.es+" "+c.sense+" "+c.fen+" "+c.fes).includes(q)));
   if(!hits.length){
     box.innerHTML='<div class="empty">Sin resultados.<br>Esa palabra todavía no está en el tarjetero.</div>';
     return;
   }
   let h='<p class="hint" style="margin:14px 0 4px">'+hits.length+(hits.length===1?' ficha':' fichas')+'</p>';
   hits.slice(0,40).forEach(c=>{
-    h+='<div class="hitrow" onclick="showCard(\''+c.id+'\')"><b>'+esc(c.en)+'</b><span>'+esc(c.es)+'</span><i>'+(ST_LABEL[c.st]||"")+(c.assoc?" · 🧠":"")+'</i></div>';
+    h+='<div class="hitrow" onclick="showCard(\''+c.id+'\')"><b>'+esc(c.en)+'</b><span>'+esc(c.es)+'</span><i>'+(ST_LABEL[c.st]||"")+'</i></div>';
   });
   if(hits.length>40)h+='<p class="hint" style="text-align:center">y '+(hits.length-40)+' más. Afina la búsqueda.</p>';
   box.innerHTML=h;
@@ -2625,7 +3205,7 @@ function showCard(id){
     '<div class="word" style="font-size:20px">'+esc(c.es)+'</div>'+
     '<div class="phrase es">'+esc(c.fes)+'</div>'+
     assocBlock(c)+
-    '<button class="speak" style="margin-top:14px" onclick="speak(\''+esc(c.en).replace(/'/g,"\\'")+'. '+esc(c.fen).replace(/'/g,"\\'")+'\')">▶ Escuchar</button>'+
+    '<button class="speak" style="margin-top:14px" onclick="dice(\''+c.id+'\')">▶ Escuchar</button>'+
     '</div>'+backBtn();
 }
 
@@ -2821,7 +3401,7 @@ function favStaleLabel(){
 function learningList(){
   /* Las del día primero. sort() es estable, así que el resto no se descoloca. */
   const list=S.cards.filter(c=>c.st==="learning").sort((a,b)=>(b.fav?1:0)-(a.fav?1:0));
-  let h=topBack()+'<h2 style="margin-top:6px">Aprendiendo</h2><p class="sub">Estudia estas fichas. Cuando tengas una memorizada, márcala y dentro de dos días te la preguntaré de inglés a español.<br>Marca con ★ las '+FAV_OBJETIVO+' palabras del día: se quedan arriba y resaltadas.</p>';
+  let h=topBack()+'<h2 style="margin-top:6px">Aprendiendo</h2><p class="sub">Estudia estas fichas. Cuando tengas una memorizada, márcala y dentro de dos días te preguntaré qué significa.<br>Marca con ★ las '+FAV_OBJETIVO+' palabras del día: se quedan arriba y resaltadas.</p>';
   const nf=favCount();
   if(nf){
     const st=favStaleLabel();
@@ -2842,7 +3422,7 @@ function learningList(){
       <div class="phrase es">${esc(c.fes)}</div>
       ${assocBlock(c)}
       <div class="row" style="margin-top:14px">
-        <button class="speak" onclick="speak('${esc(c.en).replace(/'/g,"\\'")}. ${esc(c.fen).replace(/'/g,"\\'")}')">▶ Escuchar</button>
+        <button class="speak" onclick="dice('${c.id}')">▶ Escuchar</button>
         <button class="ghost" style="flex:1" id="k-${c.id}" onclick="known('${c.id}')">Ya me la sé</button>
       </div>
     </div>`;
@@ -2892,11 +3472,12 @@ function trainCard(){
   app.innerHTML=`
   <div class="progress">Entrenamiento · ${tPool.length} en cola</div>
   <div class="card${c.fav?" fav":""}">
-    <div class="levelrow"><span class="lvltxt">${c.fav?"★ ":""}${tDir==="en"?"EN → ES":"ES → EN"}</span>${c.seen?'<span class="seen">'+c.seen+' 🏋️</span>':''}</div>
+    <div class="levelrow"><span class="lvltxt">${c.fav?"★ ":""}${sentido(c,tDir)}</span>${c.seen?'<span class="seen">'+c.seen+' 🏋️</span>':''}</div>
     ${pastilla(vecesHoy(c.id)>=AJUSTE.vez.length?"hoy ya no suma":"")}${front}
+    <div id="pista"></div>
     <div id="tans" class="hidden"></div>
   </div>
-  <div id="tctrl"><button class="primary" onclick="trainReveal()">Mostrar traducción</button></div>
+  <div id="tctrl"><div class="row">${btnPista(c,tDir)}<button class="primary" onclick="trainReveal()">Mostrar traducción</button></div></div>
   <button class="back" onclick="learningList()">✕ Terminar entrenamiento</button>`;
   tFrente=Date.now();
 }
@@ -2908,13 +3489,14 @@ function trainReveal(){
   save();
   const back=tDir==="en"
     ?`<div class="divider"></div><div class="word">${esc(c.es)}</div><div><span class="sense">${esc(c.sense)}</span></div><div class="phrase es">${esc(c.fes)}</div>${assocBlock(c)}`
-    :`<div class="divider"></div><div class="word">${esc(c.en)}</div><div class="ipa">${esc(c.ipa)}</div><div class="phrase">${esc(c.fen)}</div><button class="speak" onclick="speak('${esc(c.en).replace(/'/g,"\\'")}. ${esc(c.fen).replace(/'/g,"\\'")}')">▶ Escuchar</button>${assocBlock(c)}`;
+    :`<div class="divider"></div><div class="word">${esc(c.en)}</div><div class="ipa">${esc(c.ipa)}</div><div class="phrase">${esc(c.fen)}</div><button class="speak" onclick="dice('${c.id}')">▶ Escuchar</button>${assocBlock(c)}`;
   const t=document.getElementById("tans");t.innerHTML=pastilla(no)+back;t.classList.remove("hidden");
   document.getElementById("tctrl").innerHTML=`
     <div class="row">
       <button class="ghost" style="flex:1" onclick="trainNext()">↻ Repasar más</button>
       <button class="okbtn" onclick="trainGot()">✓ Aprendida</button>
     </div>`;
+  conPista("tctrl");
 }
 function trainNext(){
   const c=byId(tPool.shift());
@@ -2924,6 +3506,7 @@ function trainNext(){
 function trainGot(){
   const c=byId(tPool.shift());
   c.st="d1";c.due=addDays(2);
+  if(c.fav){c.fav=false;delete c.favDay;}
   touchStreak();save();
   toast("Aprendida · te la pregunto en dos días");
   trainCard();
@@ -2931,58 +3514,166 @@ function trainGot(){
 
 /* ---------- NUEVAS ---------- */
 /* ---------- PAQUETES ----------
-   Un paquete es un mazo con nombre e idioma. Cada ficha pertenece a uno (campo
-   pk; las que no lo llevan son del primero, que es el mazo de inglés con el
-   que nació la app). El progreso se ve por paquete; las millas, la racha y la
-   actividad son de la persona y suman de todos.
-   Para añadir un paquete: una línea aquí y sus fichas en SEED con su pk. */
+   Un paquete es un mazo con nombre, idioma y nivel o tema. Cada ficha pertenece a uno
+   (campo pk; las que no lo llevan son del primero, que es el mazo con el que nació la
+   app). El catálogo los enseña por idioma y, dentro, por nivel, por SLP y por tema. Los
+   que uno elige salen fuera, en «Tus paquetes» (S.pks, en el orden en que se eligieron), y
+   de ahí se van añadiendo palabras. Quitar uno solo lo devuelve al catálogo: lo que ya se
+   había empezado sigue su curso. Las millas, el viento y la racha son de la persona y
+   suman de todos.
+   Los dos primeros van dentro de la app. Los demás, cada uno en su archivo (packs/<id>.json),
+   y se descargan al elegirlos: así la app no pesa más por los que no se usan. Sus fichas se
+   guardan con todas (S.cards) y S.pkv recuerda qué versión se bajó.
+   Para añadir un paquete: su archivo y una línea aquí, con su idioma y su nivel (A1 a C2), su
+   slp (1 a 4) o su tema, cuántas fichas trae (n) y su versión (v). Si después se corrige algo,
+   se sube la v y cada móvil se vuelve a bajar los textos, sin tocar el progreso. */
 const PACKS=[
-  {nombre:"Inglés · SLP 3",id:"en",ico:"📘",b1:"🇬🇧",b2:"🇪🇸",par:"Inglés ⇄ español",nota:"Palabras y expresiones para el nivel 3 del SLP."},
-  {nombre:"Vocabulario técnico náutico",id:"nau",ico:"⚓",b1:"🇬🇧",b2:"🇪🇸",par:"Inglés ⇄ español",nota:"Inglés marítimo de nivel SLP 3 / C1: el barco, navegación, máquinas, averías, carga, remolque y comunicaciones."}
+  {nombre:"Inglés · SLP 3",corto:"Nivel profesional",id:"en",lang:"en",slp:3,ico:"📘",sub:"conectores, phrasal verbs, actualidad y lo militar",nota:"Palabras y expresiones para el nivel 3 del SLP."},
+  {nombre:"Vocabulario técnico náutico",id:"nau",lang:"en",tema:"mar",ico:"⚓",sub:"el barco y la navegación",nota:"Inglés marítimo de nivel SLP 3 / C1: el barco, navegación, máquinas, averías, carga, remolque y comunicaciones."},
+  {nombre:"Inglés B1 · Hablar con soltura",corto:"Hablar con soltura",id:"en-b1",lang:"en",nivel:"B1",n:60,v:1,ico:"💬",sub:"opinar, trabajo y sentimientos",nota:"Para opinar, hablar del trabajo y decir cómo te sientes."},
+  {nombre:"Francés A1 · Primeros pasos",corto:"Primeros pasos",id:"fr-a1",lang:"fr",nivel:"A1",n:60,v:1,ico:"🌱",sub:"casa, familia, comida y rutina",nota:"Las primeras palabras: la casa, la familia, la comida y el día a día."},
+  {nombre:"Inglés · SLP 2",corto:"Funcional",id:"en-slp2",lang:"en",slp:2,n:60,v:1,ico:"📗",sub:"rutina de trabajo, averías y noticias",nota:"Para el nivel 2 del SLP: el trabajo de cada día, las averías y las noticias."},
+  {nombre:"Francés A2 · Salir de apuros",corto:"Salir de apuros",id:"fr-a2",lang:"fr",nivel:"A2",n:60,v:1,ico:"🧳",sub:"viajes, compras, médico y casa",nota:"Para arreglárselas: viajes, compras, el médico, la casa y las citas."},
+  {nombre:"Inglés · SLP 4",corto:"Experto",id:"en-slp4",lang:"en",slp:4,n:60,v:1,ico:"📙",sub:"negociar, doctrina y doble sentido",nota:"Para el nivel 4 del SLP: negociar, hablar de doctrina y no perderse los dobles sentidos."},
+  {nombre:"Inglés C1 · Sonar natural",corto:"Sonar natural",id:"en-c1",lang:"en",nivel:"C1",n:60,v:1,ico:"🎻",sub:"registro formal e ideas abstractas",nota:"Para sonar natural: registro formal, matices e ideas abstractas."}
 ];
 const packOf=c=>c.pk||PACKS[0].id;
+const lenguaDe=c=>(PACKS.find(k=>k.id===packOf(c))||PACKS[0]).lang;
+/* La etiqueta de la pregunta: EN → ES, ES → FR… Quien estudia más de un idioma ve además la bandera. */
+function sentido(c,dir){
+  const l=lenguaDe(c),x=LENGUAS[l].cod,varios=S.cards.some(y=>y.st!=="pending"&&lenguaDe(y)!==l);
+  return (varios?LENGUAS[l].b+" ":"")+(dir==="en"?x+" → ES":"ES → "+x);
+}
 let curPk=PACKS[0].id;
+/* --- Descargar --- */
+const TEXTOS=["en","es","sense","ipa","fen","fes","assoc","esc"];
+const bajado=k=>!k.v||!!(S.pkv&&S.pkv[k.id]);
+const packBaja={};                                   // los que se están descargando ahora mismo
+async function packTrae(k){
+  const a=new AbortController(),t=setTimeout(function(){a.abort();},20000);
+  try{
+    const r=await fetch("packs/"+k.id+".json?v="+k.v,{signal:a.signal});
+    if(!r.ok)throw new Error("paquete");
+    const L=await r.json();
+    if(!Array.isArray(L)||L.length!==k.n||!L.every(c=>c&&typeof c.id==="string"&&c.en&&c.es&&c.fen&&c.fes))throw new Error("paquete");
+    return L;
+  }finally{clearTimeout(t);}
+}
+/* Mete sus fichas entre las del móvil. Las que ya estaban solo cambian de textos. */
+function packMete(k,L){
+  const hay={},trae={};S.cards.forEach(c=>{hay[c.id]=c;});
+  L.forEach(f=>{
+    trae[f.id]=true;
+    if(hay[f.id])TEXTOS.forEach(x=>{hay[f.id][x]=f[x];});
+    else S.cards.push(Object.assign({},f,{pk:k.id},FICHA_CERO));
+  });
+  S.cards=S.cards.filter(c=>c.pk!==k.id||trae[c.id]||c.st!=="pending");
+  (S.pkv||(S.pkv={}))[k.id]=k.v;
+  return save();
+}
+async function packConsigue(k){
+  if(bajado(k))return true;
+  let L;const antes={};S.cards.forEach(c=>{antes[c.id]=true;});
+  try{L=await packTrae(k);}
+  catch(e){toast(navigator.onLine===false?"Sin conexión: descárgalo cuando tengas":"No he podido descargarlo. Prueba otra vez.");return false;}
+  if(packMete(k,L))return true;
+  /* No se ha podido guardar: se deshace, para que no parezca añadido y desaparezca al cerrar la app. */
+  S.cards=S.cards.filter(c=>antes[c.id]);delete S.pkv[k.id];
+  toast("No cabe en el móvil: no he podido guardarlo");
+  return false;
+}
+/* Al abrir la app, callado: los paquetes con textos corregidos se vuelven a bajar. */
+async function packsAlDia(){
+  /* Un paquete apuntado como descargado pero sin fichas: pasa si la copia ha estado en una versión que no lo conocía. */
+  PACKS.forEach(k=>{if(k.v&&S.pkv&&S.pkv[k.id]&&!S.cards.some(c=>c.pk===k.id))delete S.pkv[k.id];});
+  for(const k of PACKS){
+    const v=(S.pkv||{})[k.id];
+    if(!k.v||v===k.v||(!v&&!elegido(k.id)))continue;
+    try{packMete(k,await packTrae(k));}catch(e){}
+  }
+}
 function packStats(id){
+  const k=PACKS.find(x=>x.id===id);
+  if(k&&!bajado(k))return {total:k.n,pend:k.n,apr:0,trav:0,dom:0};
   const L=S.cards.filter(c=>packOf(c)===id),n=f=>L.filter(f).length;
   return {total:L.length,pend:n(c=>c.st==="pending"),apr:n(c=>c.st==="learning"),
           trav:n(c=>!!LV[c.st]),dom:n(c=>c.st==="done")};
 }
-/* Paquetes favoritos: como las palabras del día, pero para mazos. Se guardan con el
-   progreso (S.pkFav) y salen siempre arriba; el número de cada paquete es fijo,
-   el de su orden de publicación, para poder nombrarlo sin dudas. */
-const packFav=id=>(S.pkFav||[]).includes(id);
-function togglePackFav(id,ev){
-  if(ev)ev.stopPropagation();
-  const L=S.pkFav||(S.pkFav=[]),i=L.indexOf(id);
-  if(i>=0)L.splice(i,1);else L.push(id);
-  if(!L.length)delete S.pkFav;
-  save();packsView();
+const misPacks=()=>(S.pks||[]).map(id=>PACKS.find(k=>k.id===id)).filter(Boolean);
+const elegido=id=>(S.pks||[]).includes(id);
+const porAnadir=()=>S.cards.filter(c=>c.st==="pending"&&elegido(packOf(c))).length;      // palabras sin empezar de tus paquetes
+const quedanPacks=()=>PACKS.some(k=>!elegido(k.id)&&packStats(k.id).pend>0);               // ¿hay algo más que elegir en el catálogo?
+/* La primera vez que existe la elección: fuera se queda lo que ya se estaba estudiando. */
+function eligePacks(){
+  S.pks=PACKS.filter(k=>(S.pkFav||[]).includes(k.id)||S.cards.some(c=>packOf(c)===k.id&&c.st!=="pending")).map(k=>k.id);
+  if(!S.pks.length)S.pks=[PACKS[0].id];
+  delete S.pkFav;
 }
-const packOrder=()=>PACKS.map((k,i)=>({k:k,n:i+1})).sort((a,b)=>(packFav(b.k.id)-packFav(a.k.id))||a.n-b.n);
 function packsView(){
-  app.innerHTML=topBack()+`<h2 style="margin-top:6px">Paquetes de palabras</h2>
-  <p class="sub">Elige de dónde quieres añadir palabras nuevas. Con la ★ pones arriba los que estás estudiando.</p>
-  <div class="man" style="margin-top:14px">${packOrder().map(function(o){
-    const k=o.k,e=packStats(k.id),emp=e.total-e.pend,pct=e.total?Math.round(emp/e.total*100):0,f=packFav(k.id);
-    return `<div class="card pack${f?" fav":""}">
-      <div class="packtop"><span class="packn">${o.n}</span><span class="packico">${k.ico||"📦"}</span>
-        <span class="packlang"><span class="flags">${k.b1||""} ⇄ ${k.b2||""}</span><span class="lvltxt">${esc(k.par)}</span></span>
-        <button class="favbtn${f?" on":""}" onclick="togglePackFav('${k.id}',event)" aria-pressed="${f?"true":"false"}" aria-label="${f?"Quitar de favoritos":"Marcar como favorito"}">${f?"★":"☆"}</button></div>
+  const L=misPacks();
+  if(!L.length){catalogo();return;}
+  app.innerHTML=topBack()+`<h2 style="margin-top:6px">Tus paquetes</h2>
+  <button class="big mas" onclick="catalogo()"><span>Añadir paquetes</span><span class="n">＋</span></button>
+  <div class="man">${L.map(function(k,i){
+    const e=packStats(k.id),emp=e.total-e.pend,pct=e.total?Math.round(emp/e.total*100):0,l=LENGUAS[k.lang];
+    return `<div class="card pack">
+      <div class="packtop"><span class="packn">${i+1}</span><span class="packico">${k.ico||"📦"}</span>
+        <span class="packlang"><span class="flags">${l.b} ⇄ 🇪🇸</span><span class="lvltxt">${esc(l.par)}</span></span></div>
       <h3>${esc(k.nombre)}</h3>
       <p style="color:var(--faded)">${esc(k.nota)}</p>
       <div class="barwrap" style="margin:12px 0 8px"><i style="width:${pct}%"></i></div>
       <p class="hint" style="margin:0 0 14px">${emp} de ${e.total} empezadas · ${e.apr} aprendiendo · ${e.trav} en travesía · ${e.dom} dominadas</p>
-      <button class="primary" onclick="newCards('${k.id}')"${e.pend?"":" disabled"}>${e.pend?"Añadir palabras · quedan "+e.pend:"Paquete completo"}</button></div>`;}).join("")}</div>
-  <p class="hint">Cuando haya más paquetes, de otros idiomas o temas, aparecerán aquí. Tus millas, tu viento y tu racha cuentan lo de todos.</p>`+backBtn();
+      <button class="primary" onclick="packAbre('${k.id}')"${e.pend?"":" disabled"}>${e.pend?"Añadir palabras · quedan "+e.pend:"Paquete completo"}</button></div>`;}).join("")}</div>`+backBtn();
   window.scrollTo(0,0);
 }
+/* --- El catálogo: se toca para sacar un paquete y se vuelve a tocar para devolverlo --- */
+const NIVELES=["A1","A2","B1","B2","C1","C2"];
+let catLang="";
+function catalogo(lang){
+  const idiomas=Object.keys(LENGUAS).filter(l=>PACKS.some(k=>k.lang===l));
+  if(lang)catLang=lang;else if(!idiomas.includes(catLang)){const m=misPacks();catLang=m.length?m[m.length-1].lang:idiomas[0];}
+  const P=PACKS.filter(k=>k.lang===catLang),n=misPacks().length;
+  const fila=(k,sello)=>{                                   // el sello: el nivel, o el dibujo si va por tema
+    const e=packStats(k.id),on=elegido(k.id),emp=e.total-e.pend;
+    return `<button class="prow${on?" on":""}" onclick="packToca('${k.id}')" aria-pressed="${on}">
+      <span class="sello${k.tema?" dib2":""}">${sello}</span>
+      <span class="d"><b>${esc(k.corto||k.nombre)}</b><span>${e.total} palabras${emp?" · "+emp+" empezadas":k.sub?" · "+esc(k.sub):""}</span></span>
+      <span class="m${packBaja[k.id]?" baja":""}">${packBaja[k.id]?"↓":on?"✓":"＋"}</span></button>`;};
+  const grupo=(t,L)=>L.length?`<h2>${t}</h2>`+L.join(""):"";
+  app.innerHTML=`<button class="back" style="padding:10px 0 4px" onclick="${n?"packsView()":"home()"}">‹ ${n?"Tus paquetes":"Volver al panel"}</button>
+  <h2 style="margin-top:6px">Añadir paquetes</h2>
+  <p class="sub">Toca los que quieras estudiar y saldrán en «Tus paquetes». Si tocas uno que ya tienes, vuelve aquí: lo que hayas empezado sigue su curso.</p>
+  <div class="gsel idi">${idiomas.map(l=>'<button class="'+(l===catLang?"on":"")+'" onclick="catalogo(\''+l+'\')">'+LENGUAS[l].b+" "+LENGUAS[l].n+'</button>').join("")}</div>
+  ${grupo("Por nivel",P.filter(k=>k.nivel).sort((a,b)=>NIVELES.indexOf(a.nivel)-NIVELES.indexOf(b.nivel)).map(k=>fila(k,k.nivel)))}
+  ${grupo("Para el SLP",P.filter(k=>k.slp).sort((a,b)=>a.slp-b.slp).map(k=>fila(k,"<small>SLP</small>"+k.slp)))}
+  ${grupo("Vocabulario específico",P.filter(k=>k.tema).map(k=>fila(k,k.ico)))}
+  ${n?'<div id="cctrl"><button class="primary" onclick="packsView()">Ver tus paquetes · '+n+'</button></div>':""}`;
+  if(!lang)window.scrollTo(0,0);
+}
+async function packToca(id){
+  const k=PACKS.find(x=>x.id===id);
+  if(packBaja[id])return;
+  if(elegido(id)){S.pks=S.pks.filter(x=>x!==id);save();catalogo(catLang);toast("Devuelto al catálogo");return;}
+  if(!bajado(k)){
+    packBaja[id]=true;catalogo(catLang);
+    const ok=await packConsigue(k);
+    delete packBaja[id];
+    if(!ok){if(document.querySelector(".prow"))catalogo(catLang);return;}
+  }
+  if(!elegido(id))(S.pks||(S.pks=[])).push(id);
+  save();
+  if(document.querySelector(".prow"))catalogo(catLang);
+  toast("Añadido a tus paquetes");
+}
+async function packAbre(id){if(await packConsigue(PACKS.find(k=>k.id===id)))newCards(id);}
 function newCards(pk){
   if(pk)curPk=pk;
   const K=PACKS.find(k=>k.id===curPk)||PACKS[0];
   const p=S.cards.filter(c=>c.st==="pending"&&packOf(c)===K.id);
-  const volver='<button class="back" style="padding:10px 0 4px" onclick="packsView()">‹ Paquetes</button>';
+  const volver='<button class="back" style="padding:10px 0 4px" onclick="packsView()">‹ Tus paquetes</button>';
   if(!p.length){
-    app.innerHTML=volver+'<div class="empty">No quedan palabras pendientes en este paquete.<br>Cuando se publique vocabulario nuevo, aparecerá aquí.</div>'+backBtn();
+    app.innerHTML=volver+'<div class="empty">Paquete completo: ya has empezado todas sus palabras.</div>'+
+      (quedanPacks()?'<button class="primary" onclick="catalogo()">Añadir otro paquete</button>':"")+backBtn();
     return;
   }
   const c=p[0];
@@ -2995,12 +3686,13 @@ function newCards(pk){
     <div class="divider"></div>
     <div class="word" style="font-size:20px">${esc(c.es)}</div>
     <div class="phrase es">${esc(c.fes)}</div>
-    <button class="speak" onclick="speak('${esc(c.en).replace(/'/g,"\\'")}. ${esc(c.fen).replace(/'/g,"\\'")}')">▶ Escuchar</button>${assocBlock(c)}
+    <button class="speak" onclick="dice('${c.id}')">▶ Escuchar</button>${assocBlock(c)}
   </div>
   <div class="menu">
     <button class="primary" onclick="startLearn('${c.id}')">Empezar a estudiarla</button>
     <button class="ghost" onclick="skipCard('${c.id}')">Más tarde</button>
   </div>`+backBtn();
+  window.scrollTo(0,0);
 }
 function startLearn(id){
   const c=byId(id);c.st="learning";
@@ -3054,32 +3746,38 @@ function masteredList(){
       <div class="divider"></div>
       <div class="word" style="font-size:20px">${esc(c.es)}</div>
       <div class="phrase es">${esc(c.fes)}</div>
-      <button class="speak" onclick="speak('${esc(c.en).replace(/'/g,"\\'")}. ${esc(c.fen).replace(/'/g,"\\'")}')">▶ Escuchar</button>${assocBlock(c)}
+      <button class="speak" onclick="dice('${c.id}')">▶ Escuchar</button>${assocBlock(c)}
     </div>`;
   });
   app.innerHTML=h+backBtn();
 }
 function exportData(){
-  const blob=new Blob([JSON.stringify(S,null,1)],{type:"application/json"});
+  const blob=new Blob([ROTO||JSON.stringify(S,null,1)],{type:"application/json"});
   const a=document.createElement("a");
   a.href=URL.createObjectURL(blob);
   a.download="tavi-"+today()+".json";
   a.click();
 }
 function copyData(){
-  navigator.clipboard.writeText(JSON.stringify(S)).then(()=>toast("Copiado")).catch(()=>toast("No se pudo copiar"));
+  navigator.clipboard.writeText(ROTO||JSON.stringify(S)).then(()=>toast("Copiado")).catch(()=>toast("No se pudo copiar"));
 }
+const idLimpio=id=>String(id).replace(/[^\p{L}\p{N}_.: -]/gu,"-").slice(0,80);
 function importBatch(){
+  if(ROTO){toast("Primero recupera una copia o empieza de cero");return;}
   try{
     let data=JSON.parse(document.getElementById("imp").value.trim());
     if(!Array.isArray(data))data=data.cards;
     if(!Array.isArray(data))throw 0;
     let added=0,upd=0;
     data.forEach(c=>{
-      if(!c.id)return;
-      const ex=byId(c.id);
+      if(!c||!c.id)return;
+      let id=idLimpio(c.id),ex=byId(c.id)||byId(id);
+      if(ex&&ex.id!==c.id&&c.en&&ex.en!==c.en){               // otra ficha que, sin los signos, se llamaría igual
+        let n=2;while(byId(id+"-"+n)&&byId(id+"-"+n).en!==c.en)n++;
+        id+="-"+n;ex=byId(id);
+      }
       if(!ex&&c.en&&c.es){
-        S.cards.push({id:c.id,en:c.en,es:c.es,sense:c.sense||"",ipa:c.ipa||"",fen:c.fen||"",fes:c.fes||"",assoc:c.assoc||null,st:"pending",due:null,seen:0,earned:0,locked:0});
+        S.cards.push({id:id,en:c.en,es:c.es,sense:c.sense||"",ipa:c.ipa||"",fen:c.fen||"",fes:c.fes||"",assoc:c.assoc||null,st:"pending",due:null,seen:0,earned:0,locked:0});
         added++;
       }else if(ex&&c.assoc){
         ex.assoc=c.assoc;upd++;
@@ -3090,12 +3788,19 @@ function importBatch(){
   }catch(e){toast("Formato no válido");}
 }
 function restoreBackup(){
-  try{
-    const data=JSON.parse(document.getElementById("imp").value.trim());
-    if(!data.cards||!Array.isArray(data.cards))throw 0;
-    if(!confirm("Esto sustituye TODO el progreso actual por el de la copia. ¿Continuar?"))return;
-    S=data;save();syncSeed();toast("Copia restaurada");home();
-  }catch(e){toast("Formato no válido");}
+  let data=null;
+  try{data=JSON.parse(document.getElementById("imp").value.trim());}catch(e){}
+  if(!data||!Array.isArray(data.cards)){toast("Formato no válido");return;}
+  if(!confirm("Esto sustituye TODO el progreso actual por el de la copia. ¿Continuar?"))return;
+  const hay={};data.cards.forEach(c=>{if(c&&c.id)hay[c.id]=true;});
+  data.cards.forEach(c=>{
+    if(!c||!c.id)return;
+    const v=String(c.id);let id=idLimpio(v),n=2;
+    if(id!==v){const l=id;while(hay[id])id=l+"-"+n++;hay[id]=true;}
+    c.id=id;
+  });
+  if(sustituye(data)){toast("Copia restaurada");home();}
+  else toast("Esa copia está dañada: no he cambiado nada");
 }
 
 const backBtn=()=>'<button class="back" onclick="home()">‹ Volver al panel</button>';
@@ -3104,6 +3809,7 @@ const topBack=(fn)=>'<button class="back" style="padding:10px 0 4px" onclick="'+
 /* ================= ARRANQUE ================= */
 load();
 home();
+packsAlDia();
 /* Si la migración ha movido el marcador, se dice con su cifra y no se repite. */
 if(S.avisoDoble){
   const n=S.avisoDoble; delete S.avisoDoble; save();
@@ -3121,8 +3827,9 @@ if("serviceWorker" in navigator){
       setInterval(function(){reg.update();},60*60*1000);
     }).catch(function(){});
   });
-  var swReloaded=false;
+  var swReloaded=false,swHabia=!!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener("controllerchange",function(){
+    if(!swHabia){swHabia=true;return;}                    // primera visita: no hay versión vieja que cambiar
     if(swReloaded)return;
     swReloaded=true;
     location.reload();
