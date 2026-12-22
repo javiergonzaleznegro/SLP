@@ -39,7 +39,7 @@ header{padding:18px 0 10px;text-align:center;border-bottom:1px solid var(--line)
 h2{font-family:var(--disp);font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:15px;color:var(--brass);margin:22px 0 12px}
 .sub{color:var(--faded);font-size:14px;line-height:1.5}
 
-/* ---------- instrumento de puntos ---------- */
+/* ---------- el aro ---------- */
 .gauge{display:flex;justify-content:center;margin:18px 0 8px}
 .dial{position:relative;width:190px;height:190px}
 .dial svg{position:absolute;inset:0}
@@ -84,6 +84,17 @@ h2{font-family:var(--disp);font-weight:500;letter-spacing:.14em;text-transform:u
 .voyage legend{padding:0 8px;margin-left:-2px;font-family:var(--disp);font-size:10px;letter-spacing:.18em;
   text-transform:uppercase;color:var(--brass)}
 .voyage b{color:var(--ivory);font-family:var(--disp);font-size:16px;margin-left:3px}
+.voyage{cursor:pointer}
+#globo{display:block;width:100%;max-width:380px;aspect-ratio:1;margin:12px auto 0;touch-action:pan-y;cursor:grab}
+.esc{display:grid;grid-template-columns:16px 1fr;gap:12px;padding:9px 0;cursor:pointer;border-bottom:1px solid var(--line)}
+.esc:last-child{border-bottom:0}
+.esc i{width:11px;height:11px;border-radius:50%;border:2px solid var(--faded);margin-top:6px;box-sizing:border-box}
+.esc.ya i{background:var(--brass);border-color:var(--brass)}
+.esc b{display:block;font-size:16px;font-weight:600;color:var(--faded)}
+.esc.ya b{color:var(--ivory)}
+.esc small{font-size:13px;color:var(--faded)}
+.esc.ya small{color:var(--brass)}
+.esc p{font-size:14.5px;line-height:1.45;color:var(--ivory);margin:3px 0 0}
 /* ---------- portada: la escalera ----------
    Las tres acciones son los tres peldaños por los que sube una palabra: se
    añade (abajo), se aprende (en medio) y se repasa (arriba). Todas arrancan en
@@ -109,6 +120,13 @@ h2{font-family:var(--disp);font-weight:500;letter-spacing:.14em;text-transform:u
   background:transparent;border:1px solid var(--line);color:var(--faded);font-size:12px;padding:8px 4px}
 .tools button:active{background:#1a3350}
 .tools svg{flex:none;stroke:var(--brass)}
+.tools button.ojo{position:relative}
+.tools button.ojo::after{content:"";position:absolute;top:8px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--brass)}
+#copia .lvltxt{font-size:11px;color:var(--faded)}
+#copia .hint{font-size:13.5px;color:var(--faded)}
+#cpreg+.gauge.navidad{margin-top:40px}
+/* El código de la copia: grande y de ancho fijo, para leerlo y apuntarlo sin error. */
+.man p.codigo{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(20px,6.6vw,26px);font-weight:600;letter-spacing:.06em;color:var(--brass);margin:0;white-space:nowrap;-webkit-user-select:all;user-select:all}
 /* ---------- manual ---------- */
 .man .card{padding:18px 18px 12px}
 .man h3{font-family:var(--body);font-size:18px;font-weight:600;color:var(--ivory);margin:6px 0 10px}
@@ -119,38 +137,7 @@ h2{font-family:var(--disp);font-weight:500;letter-spacing:.14em;text-transform:u
 .man b{color:var(--brass);font-weight:600}
 .helplink{display:block;width:100%;margin:14px 0 0;min-height:48px;background:transparent;color:var(--faded);
   font-family:var(--disp);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
-/* ---------- marcador del grupo ---------- */
-.board{padding:4px 16px}
-.brow,.bhead{display:grid;grid-template-columns:22px minmax(0,1fr) 58px 58px;column-gap:10px;row-gap:8px;align-items:center}
-.t4 .brow,.t4 .bhead{grid-template-columns:22px minmax(0,1fr) 72px 78px}
-.bhead{padding:4px 0 2px;border-bottom:1px solid var(--line);font-family:var(--disp);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faded)}
-.bhead span{text-align:right;white-space:nowrap;padding:12px 0 10px;cursor:pointer}
-.bhead span.on{color:var(--brass)}
-.brow{padding:13px 0;border-bottom:1px solid var(--line)}
-.brow:last-child{border-bottom:0}
-.brow .pos{text-align:center;font-family:var(--disp);font-size:18px;font-weight:600;color:var(--faded)}
-.brow .nom{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brow .cifra,.brow .det{text-align:right;font-family:var(--disp);font-weight:600;white-space:nowrap}
-.brow .cifra{font-size:19px;color:var(--brass)}
-.brow .det{font-size:16px;color:var(--ivory)}
-.brow .pie{grid-column:2 / span 3;display:flex;align-items:center;gap:10px;min-width:0}
-.brow .pie:empty{display:none}
-.brow .week{gap:3px;flex:none}
-.brow .week i{flex:none;width:13px;height:13px;aspect-ratio:auto}  /* tamaño fijo: Safari no cuenta flex-basis al medir la tira */
-.brow .act,.brow .ago{font-size:12.5px;color:var(--faded);white-space:nowrap}
-.brow .ago{margin-left:auto}
-.bars{flex:1;min-width:0}
-.bar{display:block;height:9px;background:var(--ink);border:1px solid var(--line);border-radius:5px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--brass);border-radius:5px}
-.bar.b2{height:5px;margin-top:4px}
-.bar.b2 i{background:var(--faded)}
-.pipe{flex:1;min-width:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;font-size:12px;color:var(--faded)}
-.pipe span{white-space:nowrap}
-.pipe b{color:var(--ivory);font-family:var(--disp);font-size:14px;margin-left:2px}
-.brow.me .nom{color:var(--brass)}
-.brow.old .nom,.brow.old .cifra,.brow.old .det,.brow.old .pie{opacity:.6}
-.t4 .pie{flex-wrap:wrap;row-gap:5px}
-.t4 .pipe{flex:1 0 100%}
+/* ---------- marcador del grupo: ficha de cada uno ---------- */
 .packtop{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .packn{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--ink);border:1px solid var(--brass);color:var(--brass);font-family:var(--disp);font-size:14px;font-weight:600}
 .packico{flex:none;font-size:26px;line-height:1}
@@ -160,19 +147,16 @@ h2{font-family:var(--disp);font-weight:500;letter-spacing:.14em;text-transform:u
 .gsel{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .gsel button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--faded);font-family:var(--disp);font-size:13px;letter-spacing:.04em;cursor:pointer}
 .gsel button.on{border-color:var(--brass);color:var(--brass)}
-.tabs4{gap:6px}
-.tabs4 button{flex:1;min-width:0;font-size:14px;padding:13px 2px}
 .fbar{display:grid;grid-template-columns:58px minmax(0,1fr) 44px;align-items:center;gap:10px;margin-bottom:9px;font-size:14px;color:var(--faded)}
 .fbar b{text-align:right;font-family:var(--disp);font-size:17px;color:var(--ivory)}
-.fbar .bar{height:12px;border-radius:6px} .fbar .bar.b2{height:12px;margin-top:0}
+.bar{display:block;height:12px;background:var(--ink);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brass);border-radius:6px}
+.bar.b2 i{background:var(--faded)}
 .acierto{height:12px;border-radius:6px;overflow:hidden;background:var(--bad)}
 .acierto i{display:block;height:100%;background:var(--ok)}
-.brow{cursor:pointer}
 .kv{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
 .kv:last-of-type{border-bottom:0}
 .kv span{color:var(--faded)} .kv b{font-weight:600;white-space:nowrap}
-.week i.nd{border-style:dashed;background:none}
-.board .empty{padding:26px 6px}
 /* ---------- mi semana ---------- */
 .weekbig{display:flex;justify-content:space-between}
 .weekbig div{display:flex;flex-direction:column;align-items:center;gap:7px;font-family:var(--disp);font-size:10px;letter-spacing:.1em;color:var(--faded)}
@@ -271,7 +255,131 @@ input[type=search]{-webkit-appearance:none;appearance:none}
   color:var(--faded);border-radius:20px;padding:7px 14px;font-size:12px;min-height:36px;
   touch-action:manipulation}
 .empty{text-align:center;color:var(--faded);padding:40px 10px;font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.6}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---------- portada: el aro del reto y la línea del viento ---------- */
+.dial{cursor:pointer}
+.dial svg.aro{overflow:visible}
+.dial .num b.lrg{font-size:42px}
+.gauge{margin-bottom:0;padding-bottom:4px}
+.vel{position:relative;display:flex;align-items:center;justify-content:center;width:100%;margin:3px 0 0;padding:0;background:transparent;
+  font-size:clamp(14px,4.1vw,16px);color:var(--faded);white-space:nowrap}
+.vel::before{content:"";position:absolute;inset:-7px 0 -9px}   /* zona de toque, sin mover nada */
+.vel svg{flex:none;width:26px;height:22px;margin-right:9px}
+.vel b{font-family:var(--disp);font-weight:600;font-size:24px;line-height:30px;color:var(--brass);margin-right:6px}
+.vel b.clm{font-size:19px;color:var(--ivory);margin-right:0}
+.vel i{font-style:normal;opacity:.6;margin:0 8px}
+.vel strong{color:var(--ivory);font-weight:600;margin-left:4px}
+.tile{position:relative}
+.cmd{position:absolute;right:11px;top:11px;width:23px;height:23px}
+.cmd.baja{top:auto;bottom:8px;width:20px;height:20px}   /* con tres cifras de racha no cabe arriba */
+@media (max-width:374px){.cmd{top:auto;bottom:8px;width:20px;height:20px}}
+@media (max-width:340px){.stats{gap:7px}.stat{min-width:0;padding:12px 4px}.stat span{letter-spacing:.05em}}
+.voyage .ruta{flex:1 0 100%;display:block;height:auto;margin:5px 0 0;overflow:visible}
+/* ---------- tu reto ---------- */
+.retop{font-size:17px;color:var(--ivory);margin:0 0 12px}
+.ret{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:66px;margin:0 0 10px;padding:10px 16px;
+  background:var(--panel);border:1px solid var(--line);border-radius:15px;color:var(--ivory);text-align:left}
+.ret .q{font-family:var(--disp);font-size:30px;font-weight:600;line-height:1}
+.ret .d b{display:block;font-size:17px;font-weight:600;line-height:1.25}
+.ret .d span{display:block;font-size:14px;color:var(--faded);margin-top:2px}
+.ret .p{font-family:var(--disp);font-size:16px;font-weight:600;color:var(--faded);white-space:nowrap}
+.ret.on{border-color:var(--brass);background:#1b3149}
+.ret.on .q,.ret.on .p{color:var(--brass)}
+.otra{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:4px 6px 4px 16px;border:1px dashed var(--line);border-radius:15px;color:var(--faded);font-size:16px}
+.otra.on{border:1px solid var(--brass);color:var(--ivory)}
+.otra b{font-family:var(--disp);font-size:22px;font-weight:600;color:var(--brass)}
+.otra .b{display:flex;gap:8px}
+.otra button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--ink);color:var(--brass);font-size:24px;line-height:1}
+.hint.retoh{font-size:15px;color:var(--ivory);margin:14px 2px}
+.retoh b{color:var(--brass);white-space:nowrap}
+/* ---------- tu viento ---------- */
+.vgr{display:flex;align-items:baseline;gap:8px}
+.vgr b{font-family:var(--disp);font-weight:600;font-size:44px;line-height:1;color:var(--brass)}
+.vgr span{font-size:17px;color:var(--faded)}
+.vgr em{margin-left:auto;font-style:normal;font-size:15px;color:var(--ivory)}
+.mes{display:block;width:calc(100% + 8px);margin:12px -4px 0}
+.mes text{fill:var(--faded);font-family:var(--body);font-size:13.5px}
+.qm{padding:4px 18px}
+.qm div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:16px}
+.qm div:first-child{border-top:0}
+.qm span{color:var(--faded);font-size:14.5px;text-align:right}
+.qm span b{color:var(--ivory);font-weight:600}
+/* ---------- lo nuevo ---------- */
+.bien{margin:10px 0 14px;padding:6px 18px}
+.bien div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:13px;align-items:center;padding:14px 0;border-top:1px solid var(--line);font-size:16.5px;line-height:1.42}
+.bien div:first-child{border-top:0}
+.bien svg{width:32px;height:32px}
+.bien b{color:var(--brass);font-weight:600}
+/* ---------- fin del repaso ---------- */
+.fin{text-align:center;padding:16px 0 0}
+.fin .lvltxt{font-size:12px;color:var(--ivory)}
+.dosc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 12px}
+.dosc div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px 8px 13px;text-align:center}
+.dosc b{display:block;font-family:var(--disp);font-size:44px;font-weight:600;line-height:1}
+.dosc span{display:block;font-family:var(--disp);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin-top:7px}
+.dosc small{display:block;font-size:13.5px;color:var(--faded);margin-top:5px}
+#avz .kv span{color:var(--ivory)}
+#avz .kv i{font-style:normal;color:var(--faded)}
+#avz .hint{font-size:14px;margin:10px 0 0}
+#avz .hint:first-child{margin-top:0}
+/* ---------- hojas y avisos ---------- */
+#hoja{position:fixed;inset:0;z-index:8;display:flex;align-items:flex-end;justify-content:center;background:rgba(6,16,27,.62);overscroll-behavior:contain}
+#hoja:empty{display:none}
+#hoja:not(:empty)+.toast{bottom:auto;top:calc(22px + env(safe-area-inset-top))}   /* que no tape los botones de la hoja */
+.aviso{width:100%;max-width:520px;max-height:88vh;overflow-y:auto;background:#183049;border:1px solid #33536f;border-bottom:0;border-top:2px solid var(--brass);border-radius:22px 22px 0 0;
+  padding:20px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -20px 44px rgba(0,0,0,.5);animation:sube .22s ease-out}
+@keyframes sube{from{transform:translateY(40px);opacity:0}}
+.aviso .h{display:flex;align-items:center;gap:15px}
+.aviso .ic{position:relative;flex:none;width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:600;font-size:19px}
+.aviso .ic.emo{width:46px;font-size:32px}
+.aviso .ic svg{position:absolute;inset:0}
+.aviso .t{font-size:20px;font-weight:700;line-height:1.24}
+.aviso p{font-size:17px;line-height:1.46;margin:14px 0 0}
+.aviso p b{color:var(--brass)}
+.aviso .row{margin-top:18px}
+.aviso .row button{flex:1}
+.aviso .pq{border-top:1px solid #33536f;margin-top:18px;padding-top:2px}
+.aviso .fte{font-size:14px;color:var(--faded)}
+.bb{margin-top:13px}
+.bb div{display:flex;justify-content:space-between;align-items:baseline;font-size:15.5px}
+.bb b{font-family:var(--disp);font-size:21px;font-weight:600}
+.bb .t{display:block;height:12px;margin-top:5px;background:var(--ink);border-radius:4px;overflow:hidden}
+.bb i{display:block;height:100%;border-radius:4px;background:#5f8fb3}
+.bb.oro i{background:var(--brass)}
+.bb.oro b{color:var(--brass)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr) 26px;gap:7px 6px;margin-top:16px;align-items:center;text-align:center;font-family:var(--disp);font-size:12px;color:var(--faded)}
+.cal u{text-decoration:none;display:flex;flex-wrap:wrap;gap:3px;align-items:center;justify-content:center;height:34px;border-radius:8px;background:var(--ink)}
+.cal u i{width:9px;height:9px;border-radius:50%;background:#5f8fb3}
+.cal u.g i{background:var(--brass)}
+.cal b{font-size:18px}
+.cal .si{color:#6fcf97}
+.cal .no{color:#e08a7d}
+.nosuma{margin:0 0 12px}
+#answer .nosuma,#tans .nosuma{margin:12px 0 0}
+.nosuma span{display:inline-block;border:1px solid #33536f;border-radius:14px;padding:3px 11px;font-size:13px;color:var(--faded)}
+.consejo{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:10px 0;background:transparent;border-top:1px solid var(--line);border-radius:0;color:var(--ivory);font-size:15px;text-align:left}
+.consejo i{font-style:normal;color:var(--brass);font-size:18px}
+/* ---------- marcador del grupo: viento, de media y travesía ---------- */
+.tabs3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.tabs3 button{padding:12px 2px;font-size:15px}
+#mapa{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#0b1b2c;touch-action:pan-y}
+#mapa canvas{position:absolute;inset:0;width:100%;height:100%}
+.fila{padding:14px 2px 9px;border-top:1px solid var(--line);cursor:pointer}
+.fila:first-child{border-top:0}
+.fila .a{display:grid;grid-template-columns:26px minmax(0,1fr) auto;column-gap:4px;align-items:start}
+.fila .p{font-family:var(--disp);font-size:17px;font-weight:600;color:var(--faded);padding-top:3px}
+.fila .n b{display:block;font-size:17.5px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fila i{display:block;font-style:normal;font-size:14.5px;line-height:1.35;color:var(--faded);margin-top:2px}
+.fila .v{font-family:var(--disp);font-size:25px;font-weight:600;line-height:1;color:var(--brass);text-align:right;white-space:nowrap}
+.fila .v small{font-family:var(--body);font-size:14.5px;font-weight:400;color:var(--faded);margin-left:5px}
+.fila .v i{font-family:var(--body);font-weight:400;margin-top:4px}
+.fila.yo .n b{color:var(--brass)}
+.fila.old,.fila.nv{opacity:.6}
+.fila.nv{padding-bottom:16px}
+.fila.tr .a{grid-template-columns:minmax(0,1fr) auto}
+.via{display:block;width:100%;height:auto;margin:6px 0 2px}
+.rch{display:block;width:calc(100% - 30px);height:auto;margin:3px 0 0 30px}
+#mbd .empty{padding:26px 6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.aviso{animation:none}}
 </style>
 </head>
 <body>
@@ -281,6 +389,7 @@ input[type=search]{-webkit-appearance:none;appearance:none}
   </header>
   <main id="app"></main>
 </div>
+<div id="hoja"></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -585,11 +694,14 @@ const KEY="bitacora-slp-v1";
    service worker sube en la misma entrega.
    Nota: hasta la 3.9 la app llevó solo dos números, saltándose esta norma. El
    tercero arranca aquí; los números ya publicados no se reescriben. */
-const VERSION="3.11.10";
+const VERSION="3.12.0";
 /* Marcador del grupo. Los dos datos salen del proyecto de Firebase de quien
    publica la app (no son secretos: van en cualquier web que use Firebase).
    VACÍOS = el marcador no existe: ni botón ni una sola petición a internet. */
 const MARCADOR={db:"https://tavi-76436-default-rtdb.europe-west1.firebasedatabase.app",key:"AIzaSyBWW2pwuKRifRhVRTdTrU_sMv4mZV17UJE"};
+/* La copia automática en internet está hecha y probada, pero apagada: necesita que se
+   publiquen antes sus reglas en Firebase. Con true aparece en «Datos y copia». */
+const COPIA_EN_NUBE=false;
 let S;
 /* Todas las fichas puntúan igual. Hasta la v3.9.2 las expresiones de 4+ palabras
    valían el doble; se quitó porque casi todas se forman con palabras simples
@@ -625,6 +737,7 @@ function migrate(){
     S.sinDoble=true;
     if(d)S.avisoDoble=d;
   }
+  if(!S.v312)estrena();
   S.streak=streakCount();
 }
 function logDay(p,d){
@@ -648,7 +761,7 @@ function load(){
     const raw=localStorage.getItem(KEY);
     if(raw){S=JSON.parse(raw);syncSeed();return;}
   }catch(e){}
-  S={cards:SEED.map(c=>({...c,st:"pending",due:null,seen:0,earned:0,locked:0})),pts:0,streak:0,last:null,hist:{}};
+  S={cards:SEED.map(c=>({...c,st:"pending",due:null,seen:0,earned:0,locked:0})),pts:0,streak:0,last:null,hist:{},v312:today()};
   save();
 }
 function save(){
@@ -663,10 +776,16 @@ function refreshFromStorage(){
     const raw=localStorage.getItem(KEY);
     if(!raw)return;
     const d=JSON.parse(raw);
-    if(d&&d.ts&&(!S.ts||d.ts>S.ts)){S=d;home();}
+    if(d&&d.ts&&(!S.ts||d.ts>S.ts)){S=d;migrate();home();}
   }catch(e){}
 }
-document.addEventListener("visibilitychange",function(){if(!document.hidden)refreshFromStorage();});
+/* Si la portada se quedó abierta de un día para otro, al volver se pone al día. */
+let diaPortada="";
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden)return;
+  refreshFromStorage();
+  if(diaPortada!==today()&&document.querySelector(".dial"))home();
+});
 window.addEventListener("pageshow",function(e){if(e.persisted)refreshFromStorage();});
 function today(){
   const d=new Date();
@@ -681,13 +800,17 @@ function addDays(n){
 function dayKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function streakCount(){
   if(!S.hist)return 0;
-  const d=new Date();
+  const u=(S.com&&S.com.u)||{},d=new Date();
   if(!S.hist[dayKey(d)])d.setDate(d.getDate()-1); // si hoy aún no hay actividad, cuenta desde ayer
   let n=0;
-  while(S.hist[dayKey(d)]){n++;d.setDate(d.getDate()-1);}
+  for(;;){                                        // el día que salvó un comodín ni suma ni corta
+    const k=dayKey(d);
+    if(S.hist[k])n++; else if(!u[k])break;
+    d.setDate(d.getDate()-1);
+  }
   return n;
 }
-/* Tarjetas vistas: una por cada vez que se enseña la respuesta, en Entrenar o en
+/* Tarjetas vistas: una por cada respuesta que cuenta (ver cuenta()), en Entrenar o en
    Repasar hoy, se supiera o no. Va en su propio registro (S.vis), aparte del
    historial, para no cambiar qué cuenta como día de estudio ni la racha. */
 function logView(){
@@ -705,11 +828,6 @@ function vistasGlobal(){
   const hoy=new Date();hoy.setHours(12,0,0,0);
   return {t:ks.reduce((a,k)=>a+S.vis[k],0),d:Math.max(1,Math.round((hoy-new Date(ks[0]+"T12:00:00"))/864e5)+1)};
 }
-function puntosMes(){
-  const mes=today().slice(0,7);let p=0;
-  Object.keys(S.hist||{}).forEach(k=>{if(k.slice(0,7)===mes)p+=S.hist[k].p||0;});
-  return Math.max(0,p);
-}
 /* Acierto en repasos: «La sabía» frente a «No la sabía», por día. Es la otra cara
    del ritmo: ver muchas tarjetas no vale de mucho si luego no se recuerdan. */
 function logRep(ok){
@@ -724,12 +842,14 @@ function acierto30(){
 }
 /* La racha más larga que ha habido, deducida del historial igual que la actual. */
 function rachaRecord(){
-  let mejor=0,n=0,ant=0;
-  Object.keys(S.hist||{}).sort().forEach(function(k){
-    const t=new Date(k+"T12:00:00").getTime();
-    n=(ant&&Math.round((t-ant)/864e5)===1)?n+1:1;
+  const ks=Object.keys(S.hist||{}).sort(),u=(S.com&&S.com.u)||{};
+  let mejor=0,n=0,sig="";
+  ks.forEach(function(k){
+    const d=new Date(k+"T12:00:00");
+    while(sig&&sig<k&&u[sig]){const e=new Date(sig+"T12:00:00");e.setDate(e.getDate()+1);sig=dayKey(e);}
+    n=sig===k?n+1:1;
     if(n>mejor)mejor=n;
-    ant=t;
+    d.setDate(d.getDate()+1);sig=dayKey(d);
   });
   return mejor;
 }
@@ -739,9 +859,137 @@ function touchStreak(){
   if(!S.hist[t])S.hist[t]={p:0,d:0};
   S.last=t;
   S.streak=streakCount();
+  comodinSuma();
 }
 const dueCards=()=>S.cards.filter(c=>(LV[c.st]||c.st==="done")&&c.due&&c.due<=today());
 const byId=id=>S.cards.find(c=>c.id===id);
+
+/* ================= VIENTO Y MILLAS =================
+   Dos medidas, cada una con lo suyo:
+   · MILLAS (avance): dónde está el barco. Las dan las palabras al pasar de fase
+     (S.pts: 1, 3 y 10) y, un poco, el viento de cada día.
+   · VIENTO (esfuerzo): lo que se ha trabajado en los últimos 7 días, en nudos.
+   Por dentro el esfuerzo son puntos, que no se enseñan en ningún sitio. Todo lo que
+   se puede ir ajustando con el uso está junto, en AJUSTE. */
+const AJUSTE={
+  vez:[3,1,1],          // una palabra, la 1.ª, la 2.ª y la 3.ª vez del día; desde la 4.ª, nada
+  espera:2000,          // milisegundos que hay que tenerla delante antes de mirar la respuesta
+  reto:20,              // tarjetas al día mientras nadie elija otra cosa
+  premioReto:.25,       // cumplir el reto suma esta parte de su número: el de 20, 5
+  racha:.02,            // el primer día seguido suma 1 y cada día un 2 % más…
+  rachaTope:100,        // …hasta el día 100; desde ahí, una centésima más cada día
+  tope:20,              // nudos a los que tiende el viento de un día: el óptimo para navegar a vela
+  escala:105,           // puntos de un día con los que se llega a tres cuartas partes del tope
+  nudosPorMilla:2.5,    // el viento empuja 2 millas al día por cada 5 nudos
+  porTarjeta:2.45,      // puntos que deja una tarjeta, de media: solo para estimar
+  comodin:7,            // días seguidos para ganar un comodín
+  avisaNuevas:15        // a partir de aquí, avisa de los repasos que traen
+};
+const premioRacha=n=>n<1?0:n<=AJUSTE.rachaTope?Math.pow(1+AJUSTE.racha,n-1):Math.pow(1+AJUSTE.racha,AJUSTE.rachaTope-1)+.01*(n-AJUSTE.rachaTope);
+const vientoDia=p=>p>0?AJUSTE.tope*Math.tanh(p/AJUSTE.escala):0;
+const nMillas=n=>n+(Math.abs(n)===1?" milla":" millas"), nNudos=n=>n+(n===1?" nudo":" nudos");
+/* S.esf[día] = [puntos de estudiar, tarjetas que han contado, reto de ese día] */
+const esfDe=k=>(S.esf||{})[k]||null;
+const hechasHoy=()=>{const e=esfDe(today());return e?e[1]:0;};
+/* S.reto = {n: tarjetas al día, b y d: a cuánto baja y desde qué día, t: cuándo se eligió}.
+   Subirlo vale al momento; bajarlo, desde mañana, para que nadie lo baje a última hora. */
+function retoHoy(){
+  const r=S.reto; if(!r)return AJUSTE.reto;
+  if(r.d&&today()>=r.d){r.n=r.b;delete r.b;delete r.d;}
+  return r.n;
+}
+/* El reto que se apunta en el día: el vigente mientras no se cumpla. Uno ya cumplido
+   no se pierde por subirlo; el nuevo cuenta cuando también se llega. */
+function apuntaReto(e){const r=retoHoy();if(!e[2]||e[1]<e[2]||(r>e[2]&&e[1]>=r))e[2]=r;}
+/* El viento de cada día desde el primero, con la racha que se llevaba entonces. */
+function serieDias(){
+  const ks=Object.keys(S.hist||{}).sort(),L=[]; if(!ks.length)return L;
+  const hoy=today(),u=(S.com&&S.com.u)||{},d=new Date(ks[0]+"T12:00:00");
+  let n=0;
+  for(let i=0;i<9000;i++){
+    const k=dayKey(d); if(k>hoy)break;
+    if(S.hist[k])n++; else if(!u[k]&&k!==hoy)n=0;          // el día que salva el comodín no corta la racha
+    const e=esfDe(k);
+    L.push({k:k,v:e&&e[0]>0?vientoDia(e[0]+(e[2]&&e[1]>=e[2]?e[2]*AJUSTE.premioReto:0)+premioRacha(n)):0});
+    d.setDate(d.getDate()+1);
+  }
+  return L;
+}
+/* El viento de una persona es la media de sus últimos 7 días. El día en curso solo
+   puede sumar: hasta que no se estudia, vale el de ayer. v[0] es hoy, v[1] ayer… */
+const media7=(v,i)=>{let s=0;for(let j=i;j<i+7;j++)s+=v[j]||0;return s/7;};
+const airea=(v,i)=>Math.max(media7(v,i),media7(v,i+1));
+const diasAtras=()=>serieDias().map(x=>x.v).reverse();
+const vientoAhora=()=>airea(diasAtras(),0);
+const empuje=w=>w/AJUSTE.nudosPorMilla;
+/* Millas que ha puesto el viento desde el principio, o solo desde un día. */
+function millasViento(desde){
+  const L=serieDias(),v=L.map(x=>x.v).reverse(),n=L.length;
+  let a=0,b=0;
+  for(let i=0;i<n;i++){const e=empuje(airea(v,n-1-i));if(desde&&L[i].k<desde)b+=e;a+=e;}
+  return Math.floor(a+1e-9)-Math.floor(b+1e-9);
+}
+const millas=()=>S.pts+millasViento();
+function millasMes(){
+  const mes=today().slice(0,7);let p=0;
+  Object.keys(S.hist||{}).forEach(k=>{if(k.slice(0,7)===mes)p+=S.hist[k].p||0;});
+  return Math.max(0,p+millasViento(mes+"-01"));
+}
+/* Lo mismo día a día, para las gráficas de Progreso: sumado, da el total. */
+function millasPorDia(){
+  const L=serieDias(),v=L.map(x=>x.v).reverse(),n=L.length,o={};let a=0;
+  L.forEach(function(x,i){const b=a+empuje(airea(v,n-1-i));o[x.k]=((S.hist[x.k]||{}).p||0)+Math.floor(b+1e-9)-Math.floor(a+1e-9);a=b;});
+  return o;
+}
+/* Cada respuesta que se destapa pasa por aquí. Cuenta si la tarjeta ha estado delante
+   lo justo para intentar recordarla y si la palabra no se ha visto ya tres veces hoy.
+   Da igual que luego se diga que se sabía o que no. Devuelve por qué no cuenta. */
+let tFrente=0,seguidas=0,yaContada=null;
+const deHoy=()=>{const t=today();if(!S.hoy||S.hoy.d!==t)S.hoy={d:t,v:{},n:0};return S.hoy;};
+const vecesHoy=id=>(S.hoy&&S.hoy.d===today()&&S.hoy.v[id])||0;
+function cuenta(c){
+  if(yaContada===c.id){yaContada=null;return "";}          // se deshizo la respuesta: la misma tarjeta no cuenta dos veces
+  yaContada=null;
+  if(Date.now()-tFrente<AJUSTE.espera){seguidas++;if(seguidas%3===0)aviso("rapida");return "muy rápida: no suma";}
+  seguidas=0;
+  const h=deHoy(),n=h.v[c.id]||0,t=today();
+  if(n>=AJUSTE.vez.length){aviso("cuarta");return "hoy ya no suma";}
+  h.v[c.id]=n+1;
+  if(!S.esf)S.esf={};
+  const e=S.esf[t]||(S.esf[t]=[0,0,0]),r=retoHoy(),antes=e[1]>=r;
+  e[0]+=AJUSTE.vez[n];e[1]++;apuntaReto(e);
+  logView();
+  if(!antes&&e[1]>=r)toast("Reto cumplido: "+r+" tarjetas");
+  return "";
+}
+const pastilla=t=>t?'<p class="nosuma"><span>'+t+'</span></p>':"";
+/* ---------- comodín ----------
+   A los 7 días seguidos se gana uno, y solo se guarda uno. Se gasta solo, al volver
+   después de fallar un día y nada más que uno: S.com.u apunta el día salvado. */
+const comodin=()=>S.com||(S.com={n:0,p:0,u:{}});
+function comodinSuma(){
+  const c=comodin(),t=today(); if(c.d===t)return;
+  c.d=t; if(S.streak<=1)c.p=0;
+  if(c.n)return;
+  c.p++; if(c.p>=AJUSTE.comodin){c.n=1;c.p=0;setTimeout(function(){toast("Comodín ganado: te perdona un día");},1900);}
+}
+function comodinMira(){
+  const c=comodin(),h=S.hist||{},ay=addDays(-1),an=addDays(-2);
+  if(!c.n||h[ay]||c.u[ay]||!(h[an]||c.u[an]))return false;
+  c.n=0;c.p=0;c.u[ay]=1;save();
+  return true;
+}
+/* Al estrenar esto, lo ya estudiado cuenta: de cada día se sabe cuántas tarjetas se
+   vieron, y con eso se estima su viento. Nadie empieza de cero. */
+function estrena(){
+  if(!S.esf)S.esf={};
+  Object.keys(S.hist||{}).forEach(k=>{const n=(S.vis||{})[k]||0;if(n&&!S.esf[k])S.esf[k]=[Math.round(n*AJUSTE.porTarjeta),n,0];});
+  const r=streakCount();
+  if(!S.com)S.com=r>=AJUSTE.comodin?{n:1,p:0,u:{}}:{n:0,p:r,u:{}};
+  if(S.hist&&S.hist[today()])S.com.d=today();
+  if(S.pts>0||S.cards.some(c=>c.st!=="pending"))S.nuevo=1;
+  S.v312=today();
+}
 
 /* ================= AUDIO ================= */
 let VOICE=null;
@@ -782,7 +1030,9 @@ function assocBlock(c){
 function toggleAssoc(id,btn){
   const e=document.getElementById(id);
   e.classList.toggle("hidden");
-  btn.textContent=e.classList.contains("hidden")?"🧠 Asociación":"🧠 Ocultar asociación";
+  const cerrada=e.classList.contains("hidden");
+  btn.textContent=cerrada?"🧠 Asociación":"🧠 Ocultar asociación";
+  if(!cerrada)aviso("asocia");
 }
 function toast(msg){
   const t=document.getElementById("toast");
@@ -807,9 +1057,10 @@ function levelRow(c,pill,extra){
 
 /* ---------- HOME ---------- */
 /* ---------- PORTADA ----------
-   De arriba abajo: los puntos, la constancia (qué parte de los días estudias y
-   la racha, con los últimos 7 días), las fichas en travesía y la escalera de
-   las tres acciones. Las herramientas van aparte, debajo.
+   De arriba abajo: las millas, con el reto de hoy alrededor; el viento; la constancia
+   (qué parte de los días estudias y la racha, con los últimos 7 días); las fichas en
+   travesía, con la vuelta al mundo en una línea; y la escalera de las tres acciones.
+   Las herramientas van aparte, debajo. Lo demás se explica al tocar cada cosa.
    No hay texto de recomendación: lo que toca hoy lo dice el peldaño encendido. */
 const ICO={
   buscar:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke-width="1.6" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>',
@@ -834,8 +1085,204 @@ const GORRO=(function(){
 })();
 const NIEVE='<div class="nieve" aria-hidden="true">'+[[6,3,9,0,30],[15,4,12,5,70],[24,2.5,10,2,55],[33,3,13,8,20],[44,2.5,11,4,82],[55,3.5,12.5,1,40],[66,2.5,9.5,6,12],[75,4,11.5,3,64],[85,3,10.5,7.5,34],[94,2.5,12,.5,76]]
   .map(f=>'<i style="left:'+f[0]+'%;width:'+f[1]+'px;height:'+f[1]+'px;animation-duration:'+f[2]+'s;animation-delay:-'+f[3]+'s;--q:'+f[4]+'%"></i>').join("")+'</div>';
+/* ---------- HOJAS Y AVISOS ----------
+   Una hoja sube desde abajo y se queda hasta que se cierra. Los avisos enseñan a
+   estudiar en el momento en que viene a cuento: cada uno sale entero una vez, y
+   nunca dos el mismo día. Luego se pueden releer en «Cómo funciona». */
+let hojaT=0;
+function hoja(h){const e=document.getElementById("hoja");e.innerHTML='<div class="aviso" role="dialog" aria-modal="true">'+h+'</div>';hojaT=Date.now();}
+/* Medio segundo de margen: el dedo que venía a otra cosa no la cierra sin leerla. */
+function cierraHoja(){if(Date.now()-hojaT<500)return false;document.getElementById("hoja").innerHTML="";return true;}
+const AVISOS={
+  rapida:{c:"Responder demasiado rápido",ic:'<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="25" fill="none" stroke="#33536f" stroke-width="3"/><circle cx="28" cy="28" r="25" fill="none" stroke="#C9A063" stroke-width="3" stroke-linecap="round" stroke-dasharray="52 200" transform="rotate(-90 28 28)"/></svg>2 s',
+    t:"Demasiado rápido: no suma",x:"Antes de mirar, intenta recordarla. Con dos segundos ya cuenta.",
+    pq:'<p>El intento es lo que la fija. A la semana recordaban:</p><div class="bb oro"><div><span>Intentando recordar</span><b>80 %</b></div><span class="t"><i style="width:80%"></i></span></div><div class="bb"><div><span>Solo leyéndolas</span><b>36 %</b></div><span class="t"><i style="width:36%"></i></span></div>',f:"Karpicke y Roediger, revista Science, 2008"},
+  cuarta:{c:"La misma palabra, muchas veces en un día",ic:'<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="25" fill="none" stroke="#C9A063" stroke-width="3" stroke-dasharray="33.3 6" transform="rotate(-86 28 28)"/></svg>4ª',
+    t:"Cuarta vez hoy: ya no suma",x:"Con tres basta. Déjala descansar: otro día se fija mejor que machacándola hoy.",
+    pq:'<div class="cal">'+["L","M","X","J","V","S","D"].map(x=>'<span>'+x+'</span>').join("")+'<span></span><u><i></i><i></i><i></i><i></i></u>'+'<u></u>'.repeat(6)+'<b class="no">✗</b>'+[1,0,1,0,0,0,1].map(x=>'<u class="g">'+(x?"<i></i>":"")+'</u>').join("")+'<b class="si">✓</b></div><p>Con tarjetas de vocabulario, espaciar funcionó mejor para <b>9 de cada 10</b> personas. Y 7 de cada 10 creían lo contrario.</p>',f:"Nate Kornell, 2009"},
+  falla:{c:"Fallar una palabra",ic:"🙈",t:"Suma igual",x:"Fallar también enseña: lo que cuenta es haberlo intentado.",
+    pq:'<p>En seis experimentos, quienes probaban a contestar y fallaban recordaban más después que quienes leían la respuesta directamente.</p>',f:"Kornell, Hays y Bjork, 2009"},
+  semana:{c:"Una palabra pasa a «1 semana»",ic:"⏳",t:"Cuanto más cuesta, más se fija",x:"Esta ya no vuelve hasta dentro de una semana. Te costará más, y eso es lo bueno.",
+    pq:'<p>Aprendiendo parejas de palabras, cuanto más costaba acertar en la práctica, más se recordaba al final. Por eso TAVI va separando los repasos.</p>',f:"Pyc y Rawson, 2009"},
+  asocia:{c:"Las asociaciones",ic:"🎬",t:"Imagínatela",x:"No la leas de corrido: para un momento y mira la escena. Así se recordó el doble.",
+    pq:'<p>De 20 palabras de inglés recordaban <b>9</b> con una asociación, y <b>5</b> sin ella. Quienes se la inventaban, <b>11</b>.</p>',f:"Qu y otros, 2024"},
+  rompe:{c:"Perder la racha",ic:"🔥",t:"Un día suelto no estropea el hábito",x:"La racha vuelve a empezar, pero tus millas y lo aprendido siguen donde estaban.",
+    pq:'<p>Siguieron a 96 personas con un hábito nuevo. Fallar un día apenas se notó; fallar a menudo, sí.</p>',f:"Lally y otros, 2010"},
+  habito:{c:"66 días de racha",ic:"🏅",t:"66 días: lo que tarda un hábito",x:"De media, a estas alturas ya sale solo. Has llegado.",
+    pq:'<p>La media fue de 66 días, pero hubo de todo: de 18 a 254, según la persona y el hábito.</p>',f:"Lally y otros, 2010"},
+  nuevas:{c:"Muchas palabras nuevas en un día",ic:"📚",t:"Cada una trae seis repasos más",x:"Llevas más de 15 nuevas hoy: son unos 90 repasos en los próximos dos meses y medio. Mejor unas pocas cada día.",
+    pq:'<p>Cada palabra vuelve a los 2, 4, 11, 18, 48 y 78 días. Todas las que empiezas hoy vuelven los mismos días.</p>',f:"Las cuentas de TAVI"}
+};
+function aviso(id){
+  const t=today(),A=S.av||(S.av={});
+  if(A[id]||S.avd===t)return false;
+  A[id]=t;S.avd=t;save();
+  avisoHoja(id);
+  return true;
+}
+function avisoHoja(id,abierto){
+  const a=AVISOS[id],svg=a.ic.charAt(0)==="<";
+  hoja('<div class="h"><span class="ic'+(svg?"":" emo")+'">'+(svg?a.ic.replace("</svg>","</svg><span>")+"</span>":a.ic)+'</span><span class="t">'+a.t+'</span></div><p>'+a.x+'</p>'+
+    '<div class="pq'+(abierto?"":" hidden")+'" id="apq">'+a.pq+'<p class="fte">'+a.f+'</p></div>'+
+    '<div class="row">'+(abierto?"":'<button class="ghost" id="apb" onclick="avisoPq()">¿Por qué?</button>')+'<button class="primary" onclick="cierraHoja()">Entendido</button></div>');
+}
+function avisoPq(){
+  if(Date.now()-hojaT<500)return;
+  document.getElementById("apq").classList.remove("hidden");
+  document.getElementById("apb").classList.add("hidden");
+}
+/* Lo que se mira al llegar a la portada. Como mucho, una cosa cada vez. */
+function portadaMira(salvada){
+  if(salvada){toast("El comodín ha salvado tu racha");return;}
+  const b=retoFlojo(); if(b){retoOfrece(b);return;}
+  if(S.streak>=66&&aviso("habito"))return;
+  if(!S.streak&&rachaRota()>2)aviso("rompe");
+}
+/* De cuántos días era la racha que se acaba de perder por fallar ayer, y solo ayer. */
+function rachaRota(){
+  const h=S.hist||{},u=(S.com&&S.com.u)||{},hay=k=>h[k]||u[k]; let n=0;
+  if(hay(addDays(-1))||!hay(addDays(-2)))return 0;
+  for(let i=2;hay(addDays(-i));i++)if(h[addDays(-i)])n++;
+  return n;
+}
+/* ---------- EL RETO ----------
+   Tarjetas al día, las que cada uno elija. Se abre tocando el aro. */
+const RETOS=[[10,"Un rato","1 palabra nueva al día"],[20,"Buen ritmo","2 o 3 nuevas"],[30,"A fondo","4 nuevas"],[50,"A toda vela","8 nuevas"]];
+/* Días que cuesta la vuelta con cada reto. Salen de simular la app con un 85 % de
+   aciertos: a medio camino entre tener solo las palabras de hoy y que no se acaben. */
+const VUELTA_DIAS=[[5,462],[8,327],[10,275],[15,203],[20,166],[25,147],[30,135],[40,124],[50,115],[100,105]];
+function mesesVuelta(g){
+  const T=VUELTA_DIAS;let i=0;while(i<T.length-2&&g>T[i+1][0])i++;
+  const a=T[i],b=T[i+1],k=Math.max(0,Math.min(1,(g-a[0])/(b[0]-a[0]))),m=Math.round((a[1]+(b[1]-a[1])*k)/30.4*2)/2;
+  return Math.floor(m)+" meses"+(m%1?" y medio":"");
+}
+/* El viento al que lleva un reto cumplido todos los días, a las dos semanas. */
+const nudosReto=g=>Math.round(vientoDia(g*(AJUSTE.porTarjeta+AJUSTE.premioReto)+premioRacha(14)));
+let rSel=0;
+function retoView(n){
+  const hoy=retoHoy(),r=S.reto;
+  rSel=n||(r&&r.b)||hoy;
+  const otra=!RETOS.some(x=>x[0]===rSel),baja=!!r&&rSel<hoy;
+  app.innerHTML=topBack()+`<h2 style="margin-top:6px">Tu reto</h2>
+  <p class="sub retop">¿Cuántas tarjetas quieres hacer al día?</p>
+  ${RETOS.map(x=>'<button class="ret'+(x[0]===rSel?" on":"")+'" onclick="retoView('+x[0]+')" aria-pressed="'+(x[0]===rSel)+'"><span class="q">'+x[0]+'</span><span class="d"><b>'+x[1]+'</b><span>'+x[2]+'</span></span><span class="p">'+nNudos(nudosReto(x[0]))+'</span></button>').join("")}
+  <div class="otra${otra?" on":""}"><span>${otra?'<b>'+rSel+'</b> al día · '+nNudos(nudosReto(rSel)):"Otra cantidad"}</span><span class="b"><button onclick="retoView(${Math.max(5,Math.ceil(rSel/5)*5-5)})" aria-label="Menos">−</button><button onclick="retoView(${Math.min(100,Math.floor(rSel/5)*5+5)})" aria-label="Más">+</button></span></div>
+  <p class="hint retoh">Con ${rSel} al día das la vuelta al mundo en unos <b>${mesesVuelta(rSel)}</b>.</p>
+  <button class="primary" id="rok" onclick="ponReto(${rSel})">Me comprometo: ${rSel} al día</button>
+  <p class="hint">${baja?"Bajarlo vale desde mañana: hoy sigue en "+hoy+".":"Cuentan las de Repasar hoy y las de Entrenar. Al cumplirlo ganas algo de viento, y el barco completa el aro."}</p>`+backBtn();
+  if(!n)window.scrollTo(0,0);
+}
+function ponReto(n){
+  const a=S.reto?retoHoy():0,baja=a&&n<a;
+  S.reto=baja?{n:a,b:n,d:addDays(1),t:today()}:{n:n,t:today()};
+  delete S.retoNo;
+  const e=esfDe(today()); if(e)apuntaReto(e);
+  save();home();
+  toast(baja?"Desde mañana, "+n+" al día":"Tu reto: "+n+" al día");
+}
+/* Cuatro días seguidos sin llegar, estudiando en alguno: se propone el escalón de abajo.
+   Si se dice que no, no se vuelve a preguntar en dos semanas. */
+function retoFlojo(){
+  const n=retoHoy(),r=S.reto,desde=(r&&r.t)||S.v312,h=esfDe(today()); let hay=0;
+  if(h&&h[2]&&h[1]>=h[2])return 0;
+  if(n<=10||(r&&r.b)||!desde||(S.retoNo&&S.retoNo>addDays(-14)))return 0;
+  for(let i=1;i<5;i++){const k=addDays(-i),e=esfDe(k);if(k<desde)return 0;if(e){if(e[2]&&e[1]>=e[2])return 0;hay++;}}
+  return hay>1?[50,30,20,10].find(x=>x<n):0;
+}
+function retoOfrece(b){
+  const n=retoHoy();
+  hoja('<div class="h"><span class="ic emo">⛵</span><span class="t">Llevas 4 días sin llegar a '+n+'</span></div><p>Mejor uno que cumplas casi siempre. ¿Lo dejamos en '+b+'?</p><div class="row"><button class="ghost" onclick="retoSigue()">Sigo con '+n+'</button><button class="primary" onclick="retoBaja('+b+')">Bajar a '+b+'</button></div>');
+}
+function retoSigue(){if(cierraHoja()){S.retoNo=today();save();}}
+function retoBaja(b){if(cierraHoja())ponReto(b);}
+
+/* ---------- TU VIENTO ----------
+   Se abre tocando la línea del viento: qué es y de dónde sale. */
+const VIENTO_ICO='<svg viewBox="0 0 27 23" fill="none" stroke="#E3BE7F" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M2 11.5H19.6a4.1 4.1 0 1 0 -3.7 -5.8"/><path d="M2 6.6H9.4a2.9 2.9 0 1 0 -2.6 -4.1" opacity=".65"/><path d="M2 16.4H13.4a2.9 2.9 0 1 1 -2.6 4.1" opacity=".8"/></svg>';
+const FLOTADOR='<svg class="cmd" viewBox="0 0 24 24" fill="none" role="img" aria-label="Tienes un comodín"><circle cx="12" cy="12" r="8" stroke="#EFE7D6" stroke-width="5"/><g stroke="#C9A063" stroke-width="5"><path d="M12 1.4V6.6"/><path d="M12 17.4V22.6"/><path d="M1.4 12H6.6"/><path d="M17.4 12H22.6"/></g></svg>';
+/* El viento de las últimas semanas, hasta un mes. v[0] es hoy. */
+function vientoMes(v){
+  const n=Math.max(7,Math.min(30,v.length)),W=345,H=118,m=AJUSTE.tope*1.12,X=i=>30+(W-38)*i/(n-1),Y=w=>H-6-(H-16)*w/m;
+  const P=Array.from({length:n},(_,i)=>[X(i),Y(airea(v,n-1-i))]),l=P.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join("");
+  return '<svg viewBox="0 0 '+W+' '+(H+22)+'" class="mes" role="img" aria-label="Tu viento de los últimos '+n+' días">'+[10,20].map(w=>'<path d="M30 '+Y(w).toFixed(1)+'H'+(W-8)+'" stroke="#2f4a62"/><text x="22" y="'+(Y(w)+5).toFixed(1)+'" text-anchor="end">'+w+'</text>').join("")+
+    '<path d="'+l+'L'+X(n-1).toFixed(1)+' '+Y(0).toFixed(1)+'L30 '+Y(0).toFixed(1)+'Z" fill="#C9A063" opacity=".16"/><path d="'+l+'" fill="none" stroke="#C9A063" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>'+
+    '<circle cx="'+P[n-1][0].toFixed(1)+'" cy="'+P[n-1][1].toFixed(1)+'" r="5" fill="#EFE7D6" stroke="#14273b" stroke-width="2"/>'+
+    '<text x="30" y="'+(H+16)+'">'+(n===30?"hace un mes":"hace "+(n-1)+" días")+'</text><text x="'+(W-8)+'" y="'+(H+16)+'" text-anchor="end">hoy</text></svg>';
+}
+function vientoView(){
+  const v=diasAtras(),w=airea(v,0),m=Math.round(empuje(w));
+  app.innerHTML=topBack()+`<h2 style="margin-top:6px">Tu viento</h2>
+  <div class="card" id="vnt"><div class="vgr">${w<.5?'<b>Calma</b>':'<b>'+Math.round(w)+'</b><span>'+(Math.round(w)===1?"nudo":"nudos")+'</span>'}<em>${m?"+"+nMillas(m)+" al día":""}</em></div>
+    ${vientoMes(v)}
+    <p class="hint">Es lo que has estudiado en los últimos 7 días. Lo mejor para navegar, de 15 a 20 nudos.</p></div>
+  <div class="card qm"><div>Lo que estudias<span>casi todo</span></div><div>Cumplir tu reto<span>un poco</span></div><div>Los días seguidos<span>cada día, un poco más</span></div></div>`+backBtn();
+  window.scrollTo(0,0);
+}
+
+/* ---------- EL ARO ----------
+   El barco lo recorre según las tarjetas de hoy; al llegar al reto se cierra, más claro. */
+const barcoSvg=c=>BARCO.map((d,i)=>'<path d="'+d+'" fill="'+(c||(i===1?"#C9A063":"#EFE7D6"))+'"/>').join("");
+function aroSvg(n,r){
+  const R=88,per=2*Math.PI*R,fr=Math.max(0,Math.min(1,n/r)),fin=fr>=1,a=fr*2*Math.PI-Math.PI/2,oro=fin?"#E6C690":"#C9A063";
+  return `<svg class="aro" viewBox="0 0 190 190" aria-hidden="true">
+      <circle cx="95" cy="95" r="88" fill="none" stroke="#24405A" stroke-width="1.5"/>
+      <circle cx="95" cy="95" r="80" fill="none" stroke="#C9A063" stroke-width="2"
+        stroke-dasharray="2 11.09" stroke-linecap="round" opacity="0.9"/>
+      <circle cx="95" cy="95" r="70" fill="none" stroke="#24405A" stroke-width="1" stroke-dasharray="1 21"/>
+      ${fr?'<circle cx="95" cy="95" r="88" fill="none" stroke="'+oro+'" stroke-width="'+(fin?3.4:2.6)+'" stroke-linecap="round" stroke-dasharray="'+(per*fr).toFixed(1)+' '+per.toFixed(1)+'" transform="rotate(-90 95 95)"/>':""}
+      <g transform="translate(${(95+R*Math.cos(a)).toFixed(1)} ${(95+R*Math.sin(a)).toFixed(1)})"><circle r="15.5" fill="${fin?"#C9A063":"#14273b"}" stroke="${oro}" stroke-width="2"/><g transform="translate(.6 6.2) scale(.92)">${barcoSvg(fin?"#0C1B2A":"")}</g></g>
+    </svg>`;
+}
+/* La vuelta entera en una línea: el punto eres tú. */
+function rutaLinea(r){
+  const x=(6+303*r/VUELTA).toFixed(1);
+  return '<svg class="ruta" viewBox="0 0 315 20" aria-hidden="true"><path d="M6 11H309" stroke="#41627e" stroke-width="2" stroke-dasharray="1.5 7" stroke-linecap="round"/><path d="M6 11H'+x+'" stroke="#C9A063" stroke-width="2.4" stroke-linecap="round"/><circle cx="6" cy="11" r="3.4" fill="#C9A063"/><circle cx="309" cy="11" r="3.4" fill="#0f1f30" stroke="#C9A063" stroke-width="1.6"/><circle cx="'+x+'" cy="11" r="7" fill="#C9A063" opacity=".28"/><circle cx="'+x+'" cy="11" r="4" fill="#EFE7D6"/></svg>';
+}
+
+/* ---------- LO NUEVO ----------
+   Sale una vez, al estrenar las millas y el viento, a quien ya tenía algo hecho. */
+function bienvenida(){
+  const v=millasViento(),w=Math.round(vientoAhora()),z=zonaCon(S.pts+v);
+  const globo='<svg viewBox="0 0 32 32" fill="none" stroke="#C9A063" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M4 16H28M16 4C10 10 10 22 16 28C22 22 22 10 16 4"/></svg>';
+  app.innerHTML=`<h2 style="margin-top:22px">Lo nuevo en TAVI</h2>
+  <div class="card bien">
+    <div>${globo}<span>${S.pts>0?(S.pts===1?"Tu punto ya es <b>1 milla</b>":"Tus "+S.pts+" puntos ya son <b>"+S.pts+" millas</b>")+(v?", y el viento ha puesto "+(v===1?"otra":"otras "+v):""):"Ahora se avanza en <b>millas</b>"+(v?": el viento ya te ha puesto "+v:"")}. Vas por ${z}.</span></div>
+    <div>${VIENTO_ICO}<span>Lo que has estudiado en 7 días es tu viento: <b>${w?nNudos(w):"en calma"}</b>.</span></div>
+    <div><svg viewBox="-13 -22 26 27" aria-hidden="true">${barcoSvg()}</svg><span>Y cada día, un reto. Elige el tuyo.</span></div></div>
+  <button class="primary" id="bok" onclick="bienvenidaFin()">Elegir mi reto</button>`;
+  window.scrollTo(0,0);
+}
+function bienvenidaFin(){delete S.nuevo;save();retoView();}
+
+/* ---------- FIN DEL REPASO ----------
+   Lo que ha movido esta sesión: el viento, las millas y qué palabras han avanzado. */
+let ses=null;                                              // cómo estaba todo al empezar
+/* Una palabra con varios significados son varias fichas: para no verla repetida, lleva detrás el suyo. */
+const nomFicha=c=>c.en+(S.cards.some(x=>x!==c&&x.en===c.en)?" ("+c.es.split(/[,;(]/)[0].trim()+")":"");
+const sesEmpieza=()=>{ses={w:Math.round(vientoAhora()),p:S.pts,av:[]};};
+function cierre(){
+  const n=hechasHoy(),r=retoHoy(),ok=n>=r,w=Math.round(vientoAhora()),p=S.pts-ses.p,m=Math.round(empuje(vientoAhora()));
+  const apr=S.cards.some(c=>c.st==="learning"),pend=S.cards.some(c=>c.st==="pending"),man=S.cards.filter(c=>(LV[c.st]||c.st==="done")&&c.due&&c.due<=addDays(1)).length;
+  const A=ses.av.slice().reverse().sort((a,b)=>b.p-a.p),ver=A.length>3?A.slice(0,2):A,resto=A.slice(ver.length);
+  const fila=(t,x)=>'<div class="kv"><span>'+t+'</span><b>+'+x+'</b></div>';
+  const irse='<button class="'+(ok||!(apr||pend)?"primary":"ghost")+'" onclick="home()">Por hoy está bien</button>',
+    seguir=apr?'<button class="'+(ok?"ghost":"primary")+'" onclick="learningList()">Seguir con el tarjetero</button>'
+      :pend?'<button class="'+(ok?"ghost":"primary")+'" onclick="packsView()">Añadir palabras nuevas</button>':"";
+  app.innerHTML=`<div class="fin"><p class="lvltxt">${ok?"Reto cumplido":"Repaso terminado"}</p>
+    <p class="hint">${sesOk} ${sesOk===1?"acierto":"aciertos"} · ${sesKo} ${sesKo===1?"fallo":"fallos"}${ok?"":" · te "+(r-n===1?"falta 1 tarjeta":"faltan "+(r-n)+" tarjetas")+" para tu reto"}</p></div>
+  <div class="dosc"><div><b style="color:var(--brass)">${w}</b><span>${w===1?"nudo":"nudos"}</span><small>${w>ses.w?(ses.w===1?"era 1":"eran "+ses.w):w?(w===1?"lo mantienes":"los mantienes"):"aún en calma"}</small></div>
+    <div><b>${p>0?"+"+p:p<0?"−"+(-p):"0"}</b><span>${Math.abs(p)===1?"milla":"millas"}</span><small>${p<0?"por las que retroceden":"por lo aprendido"}</small></div></div>
+  <div class="card" id="avz">${A.length?'<p class="lvltxt" style="margin-bottom:8px">Han avanzado</p>'+ver.map(x=>fila(esc(x.en)+' <i>· '+x.a+'</i>',x.p)).join("")+(resto.length?fila("y "+resto.length+" más",resto.reduce((s,x)=>s+x.p,0)):""):""}
+    <p class="hint">${m?"Con este viento avanzas "+nMillas(m)+" al día. ":""}${man?"Mañana te "+(man===1?"toca 1.":"tocan "+man+"."):"Mañana no te toca repasar ninguna."}</p></div>
+  <div class="menu" style="margin-bottom:0">${ok?irse+seguir:seguir+irse}</div>
+  ${lastAct?'<button class="back" onclick="undoLast()">↩ Deshacer la última respuesta</button>':""}`;
+  window.scrollTo(0,0);
+}
 function home(){
   if(window.speechSynthesis)speechSynthesis.cancel();
+  if(S.nuevo){bienvenida();return;}
+  const salvada=comodinMira();
+  S.streak=streakCount();diaPortada=today();
   const due=dueCards().length;
   const learning=S.cards.filter(c=>c.st==="learning").length;
   const pending=S.cards.filter(c=>c.st==="pending").length;
@@ -844,17 +1291,18 @@ function home(){
   /* El peldaño encendido es lo que toca ahora: repasar si hay repasos; si no,
      estudiar lo que está en curso; si no hay nada en curso, añadir palabras. */
   const now=due?3:learning?2:pending?1:0;
-  const nav=navidad();
-  app.innerHTML=`
-  <div class="gauge${nav?" navidad":""}">${nav?NIEVE:""}<div class="dial" onclick="progressView('d')" style="cursor:pointer">
-    <svg viewBox="0 0 190 190">
-      <circle cx="95" cy="95" r="88" fill="none" stroke="#24405A" stroke-width="1.5"/>
-      <circle cx="95" cy="95" r="80" fill="none" stroke="#C9A063" stroke-width="2"
-        stroke-dasharray="2 11.09" stroke-linecap="round" opacity="0.9"/>
-      <circle cx="95" cy="95" r="70" fill="none" stroke="#24405A" stroke-width="1" stroke-dasharray="1 21"/>
-    </svg>
-    <div class="num"><b>${S.pts}</b><span>puntos</span></div>${nav?GORRO:""}
+  const nav=navidad(), algo=hayAlgo(), mi=millas(), kn=vientoAhora(), hechas=hechasHoy(), reto=retoHoy();
+  const pregunta=COPIA_EN_NUBE&&mActivo()&&algo&&!C.on&&!C.no&&(empezadas(S)>=5||Object.keys(S.hist||{}).length>1);
+  app.innerHTML=`${pregunta?`
+  <div class="card" id="cpreg" style="margin:16px 0 0"><p class="lvltxt">Que no se pierda lo que llevas</p>
+    <p style="margin:10px 0 0">Tu progreso solo está en este móvil: si borras el icono o cambias de teléfono, desaparece. ¿Guardo una copia automática en internet? Solo se abre con un código que te doy ahora.</p>
+    <button class="primary" style="margin-top:14px" onclick="cActivar()">Sí, guárdala</button>
+    <button class="ghost" style="margin-top:10px" onclick="cAhoraNo()">Ahora no</button></div>`:""}
+  <div class="gauge${nav?" navidad":""}">${nav?NIEVE:""}<div class="dial" onclick="retoView()" role="button" aria-label="Tu reto: ${hechas} de ${reto} tarjetas hoy">
+    ${aroSvg(hechas,reto)}
+    <div class="num"><b${mi>9999?' class="lrg"':""}>${mi}</b><span>${mi===1?"milla":"millas"}</span></div>${nav?GORRO:""}
   </div></div>
+  <button class="vel" onclick="vientoView()">${VIENTO_ICO}${kn<.5?'<b class="clm">En calma</b>':'<b>'+Math.round(kn)+'</b>'+(Math.round(kn)===1?"nudo":"nudos")+' de viento'}<i>·</i>hoy <strong>${hechas} de ${reto}</strong></button>
   <div class="duo">
     <button class="tile" onclick="progressView('d')">
       <span class="top"><b style="color:var(--brass)">${a?a.pct+"%":"–"}</b><span>de los días</span></span>
@@ -864,11 +1312,12 @@ function home(){
     <button class="tile" onclick="${mActivo()?"boardView()":"weekView()"}">
       <span class="top"><b>${S.streak}</b><span>${S.streak===1?"día de racha":"días de racha"}</span></span>
       <span class="week">${w.dias.map(d=>'<i class="'+(d.on?"on":"")+(d.hoy?" hoy":"")+'"></i>').join("")}</span>
-      <span class="cap go">${ICO.enviar}${mActivo()?"Grupo":"Compartir"}</span>
+      <span class="cap go">${ICO.enviar}${mActivo()?"Grupo":"Compartir"}</span>${comodin().n?(S.streak>99?FLOTADOR.replace('"cmd"','"cmd baja"'):FLOTADOR):""}
     </button>
   </div>
-  <fieldset class="voyage"><legend>En travesía</legend>
+  <fieldset class="voyage" onclick="rutaView()"><legend>En travesía</legend>
     <span>1 día <b>${n(["d1","d2"])}</b></span><span>1 semana <b>${n(["w1","w2"])}</b></span><span>1 mes <b>${n(["m1","m2"])}</b></span><span>retención <b>${S.cards.filter(c=>c.st==="done"&&c.due).length}</b></span>
+    ${rutaLinea(mi%VUELTA)}
   </fieldset>
   <div class="stairs">
     <div class="stair s3"><button class="big${now===3?" now":""}" onclick="review()"><span>Repasar hoy</span><span class="n">${due}</span></button><i class="rise"></i></div>
@@ -878,11 +1327,345 @@ function home(){
   <div class="tools">
     <button onclick="searchView()">${ICO.buscar}<span>Buscar</span></button>
     <button onclick="progressView('d')">${ICO.progreso}<span>Progreso</span></button>
-    <button onclick="dataView()">${ICO.datos}<span>Datos y copia</span></button>
+    <button onclick="dataView()"${C.on&&(!C.visto||C.choque||C.menos!=null)?' class="ojo"':""}>${ICO.datos}<span>Datos y copia</span></button>
   </div>
+  ${COPIA_EN_NUBE&&mActivo()&&!algo&&!C.on?'<button class="helplink" onclick="dataView()">Ya usaba TAVI: recuperar mi progreso</button>':""}
   <button class="helplink" onclick="helpView()">Cómo funciona</button>
   <p class="version" style="margin-top:2px">Tarjetas para aprender vocabulario de idiomas<br>TAVI · <span>v${VERSION}</span></p>`;
-  mSync();
+  mSync();cSync();
+  portadaMira(salvada);
+}
+
+/* ---------- LA VUELTA AL MUNDO ----------
+   El avance se ve como un viaje: la derrota de Magallanes y Elcano (1519-1522).
+   Las millas son 1, 3 y 10 por palabra que pasa de fase, más las que pone el viento.
+   La ruta va a escala para que una vuelta entera cueste VUELTA millas: haciendo 20
+   tarjetas al día, unos cinco meses y medio.
+   Cada punto de RUTA es [latitud, longitud, nombre, fecha, qué pasó]. Los que no
+   llevan nombre son puntos de paso, para que el trazado no cruce tierra. Las
+   longitudes siguen siempre hacia el oeste, sin saltar en el antimeridiano.
+   Fechas y hechos: Instituto Geográfico Nacional y relación de Pigafetta.
+   Para otro viaje (Ruta 66, Camino…) basta con cambiar RUTA, ZONAS, VUELTA y el dibujo. */
+const VUELTA=3500;
+const RUTA=[
+ [37.38,-5.99,"Sevilla","10 de agosto de 1519","Zarpan cinco naos y unos 250 hombres."],[36.77,-6.4,"Sanlúcar de Barrameda","20 de septiembre de 1519","Se hacen a la mar."],[32,-12],[28.05,-16.55,"Tenerife","26 de septiembre de 1519","Cinco días de escala."],
+ [20,-19.3],[14.5,-19.8,"Cabo Verde","Octubre de 1519","Pasan entre el cabo y sus islas, sin parar."],[8,-16,"Frente a Sierra Leona","Otoño de 1519","Calmas y chubascos: unos 60 días de lluvia."],[3.5,-15.5],[0,-20.5,"El ecuador","Otoño de 1519","Cambian de hemisferio."],
+ [-8.5,-33.8,"La costa de Brasil","1519","La bajan hacia el sur."],[-14,-37.6],[-22,-40.2],[-23.2,-43.3],[-22.95,-43.15,"Río de Janeiro","13 de diciembre de 1519","Dos semanas de descanso."],
+ [-25,-45.2],[-29,-47.6],[-34.9,-53],[-35.2,-56.2,"Río de la Plata","10 de enero de 1520","Casi un mes buscando el paso."],[-38.6,-56.6],[-41,-61.5],[-43.4,-62.6],[-46.5,-65.4],[-49.27,-67.6,"San Julián","31 de marzo de 1520","Pasan el invierno. Hay un motín y se pierde la Santiago."],
+ [-50.5,-68],[-52.35,-68.3,"Estrecho de Magallanes","21 de octubre de 1520","Encuentran el paso."],[-52.75,-70.2],[-53.6,-70.7],[-53.85,-71.6],[-53.2,-73],[-52.6,-74.9,"El Pacífico","27 de noviembre de 1520","Salen tres naos: la San Antonio se ha vuelto a España."],
+ [-47,-77],[-38,-75.8],[-32,-78],[-26,-92],[-20,-112],[-16,-130],[-14.8,-138.8,"Islas Infortunadas","24 de enero de 1521","Dos islas deshabitadas en mitad del océano."],[-11,-151],[0,-165],[9,-180,"La otra cara del mundo","1521","El meridiano 180: medio mundo desde Greenwich."],[12.6,-200],
+ [13.3,-215.4,"Guam","6 de marzo de 1521","La llaman isla de los Ladrones."],[12.3,-226],[10.75,-234.2,"Filipinas","16 de marzo de 1521","Las llaman islas de San Lázaro."],[10.1,-235.2],[10.3,-236.1,"Cebú y Mactán","27 de abril de 1521","Muere Magallanes."],
+ [9.1,-236.6],[8.2,-239],[8.8,-241.7],[7.4,-243.3],[5.1,-245.1,"Brunéi","Julio de 1521","Escala en Borneo."],[7.2,-243.2],[6.6,-239.5],[6.2,-237],[5.3,-234.4],[3.2,-233.7],[1.4,-233.1],[0.66,-232.6,"Tidore, en las Molucas","8 de noviembre de 1521","Las islas de las especias. De aquí vuelve Elcano con la Victoria."],
+ [-1,-233],[-2.6,-233.6],[-4,-232.4],[-7.7,-234],[-8.75,-235.2,"Timor","25 de enero de 1522","Última escala antes del Índico."],[-9.2,-237.2],[-14,-243],[-24,-258],[-33,-273],[-37.8,-282.5,"Isla de Ámsterdam","18 de marzo de 1522","La ven a lo lejos y siguen."],
+ [-40.5,-300],[-39,-318],[-35,-334],[-35.1,-340.2],[-34.6,-341.9,"Cabo de Buena Esperanza","Mayo de 1522","Lo doblan. El día 25 hacen su mejor singladura: unos 560 km."],[-28,-346],[-15,-356],[-2,-369],[8,-378.5],
+ [14.9,-383.6,"Cabo Verde, de vuelta","9 de julio de 1522","Paran a por víveres, les detienen a parte de la gente y escapan."],[20,-387],[30,-390.5],[37.6,-389.2,"Las Azores","20 de agosto de 1522","Suben hasta aquí para coger los vientos de vuelta."],[38,-378],[36.85,-369],[36.77,-366.4,"Sanlúcar de Barrameda","6 de septiembre de 1522","Regresan 18 hombres."],[37.38,-365.99,"Sevilla","8 de septiembre de 1522","La primera vuelta al mundo."]];
+/* Millas de TAVI a las que está cada punto, en proporción a la distancia real del trazado. */
+const RUTA_MI=(function(){
+  const r=Math.PI/180,L=[0];
+  for(let i=1;i<RUTA.length;i++){const a=RUTA[i-1],b=RUTA[i],h=Math.pow(Math.sin((b[0]-a[0])*r/2),2)+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.pow(Math.sin((b[1]-a[1])*r/2),2);L.push(L[i-1]+2*Math.asin(Math.sqrt(h)));}
+  const t=L[L.length-1];return L.map(x=>x/t*VUELTA);
+})();
+const ESCALAS=RUTA.map((r,i)=>r[2]?{i:i,n:r[2],f:r[3],t:r[4],mi:Math.round(RUTA_MI[i])}:null).filter(Boolean);
+/* Dónde está el barco: vuelta, millas dentro de ella, última escala y la siguiente. */
+function viaje(mi){
+  const m=Math.max(0,Math.floor(mi||0)),v=Math.floor(m/VUELTA),r=m-v*VUELTA;
+  let k=0;while(k<ESCALAS.length-1&&ESCALAS[k+1].mi<=r)k++;
+  return {total:m,vuelta:v+1,r:r,k:k,ult:ESCALAS[k],sig:ESCALAS[k+1],falta:ESCALAS[k+1].mi-r,pct:Math.floor(r/VUELTA*100)};
+}
+function enRuta(mi){
+  const L=RUTA_MI;let i=1;while(i<L.length-1&&L[i]<mi)i++;
+  const k=Math.max(0,Math.min(1,(mi-L[i-1])/((L[i]-L[i-1])||1)));
+  return [RUTA[i-1][0]+(RUTA[i][0]-RUTA[i-1][0])*k,RUTA[i-1][1]+(RUTA[i][1]-RUTA[i-1][1])*k];
+}
+/* --- el globo ---
+   Proyección ortográfica sobre un canvas: cada punto es un vector y girar el mundo
+   es cambiar el centro. Las costas (COSTAS, en décimas de grado) se leen una vez. */
+const BARCO=["M-9.5 -4.6L9.5 -4.6L6.2 1.2Q5.6 2.2 4.4 2.2L-4.6 2.2Q-5.8 2.2 -6.4 1.2Z","M-.6 -6.2L-.6 -19L8 -6.2Z","M-2.6 -6.2L-2.6 -15.5L-8.2 -6.2Z"];
+const vec=(la,lo)=>{const a=la*Math.PI/180,o=lo*Math.PI/180;return [Math.cos(a)*Math.cos(o),Math.cos(a)*Math.sin(o),Math.sin(a)];};
+let GL=null,TIERRA=null,TRAZO=null;
+function costas(){
+  if(!TIERRA)TIERRA=COSTAS.split("z").filter(Boolean).map(function(s){
+    const n=s.match(/-?\d+/g).map(Number);let x=n[0],y=n[1];const P=[vec(-y/10,x/10)];
+    for(let i=2;i<n.length;i+=2){x+=n[i];y+=n[i+1];P.push(vec(-y/10,x/10));}
+    return P;});
+  if(!TRAZO){TRAZO=[];for(let m=0;m<=VUELTA;m+=4){const q=enRuta(m);TRAZO.push([m,vec(q[0],q[1])]);}}
+  return TIERRA;
+}
+function pintaGlobo(){
+  const cv=document.getElementById("globo");
+  if(!cv||!cv.getContext||!GL)return;
+  const W=cv.clientWidth,px=Math.min(3,window.devicePixelRatio||1),R=W/2-8;
+  if(cv.width!==Math.round(W*px)){cv.width=Math.round(W*px);cv.height=Math.round(W*px);}
+  const g=cv.getContext("2d");g.setTransform(px,0,0,px,W*px/2,W*px/2);g.clearRect(-W/2,-W/2,W,W);
+  const q=enRuta(GL.c),lo=q[1]*Math.PI/180,c=vec(q[0],q[1]),e=[-Math.sin(lo),Math.cos(lo),0],n=[c[1]*e[2]-c[2]*e[1],c[2]*e[0]-c[0]*e[2],c[0]*e[1]-c[1]*e[0]];
+  const pr=p=>[(p[0]*e[0]+p[1]*e[1])*R,-(p[0]*n[0]+p[1]*n[1]+p[2]*n[2])*R,p[0]*c[0]+p[1]*c[1]+p[2]*c[2]];
+  const mar=g.createRadialGradient(-R*.35,-R*.4,R*.1,0,0,R);mar.addColorStop(0,"#1c4260");mar.addColorStop(.65,"#122c43");mar.addColorStop(1,"#0a1826");
+  g.beginPath();g.arc(0,0,R,0,7);g.fillStyle=mar;g.fill();
+  /* meridianos y paralelos, cada 30 grados */
+  g.lineWidth=.8;g.strokeStyle="rgba(127,163,192,.16)";g.beginPath();
+  const linea=f=>{let a=false;for(let t=0;t<=60;t++){const s=pr(f(t/60));if(s[2]>0){a?g.lineTo(s[0],s[1]):g.moveTo(s[0],s[1]);a=true;}else a=false;}};
+  for(let k=0;k<12;k++)linea(t=>vec(-90+180*t,k*30));
+  for(let k=-2;k<3;k++)linea(t=>vec(k*30,360*t));
+  g.stroke();
+  /* tierra: lo que queda detrás del horizonte sigue el borde del disco por el lado
+     corto, que es el que recorre de verdad la costa escondida. La línea de costa se
+     dibuja aparte para que no repase el borde. */
+  const costa=[];g.beginPath();
+  costas().forEach(function(P){
+    const S=P.map(pr);if(!S.some(s=>s[2]>0))return;
+    let a=null;
+    for(let i=0;i<=S.length;i++){
+      const s=S[i%S.length],oc=s[2]<0;
+      if(oc){const t=Math.atan2(s[1],s[0]);
+        if(i===0)g.moveTo(R*Math.cos(t),R*Math.sin(t));
+        else if(a===null)g.lineTo(R*Math.cos(t),R*Math.sin(t));
+        else{let d=t-a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;g.arc(0,0,R,a,a+d,d<0);}
+        a=t;
+      }else{i===0?g.moveTo(s[0],s[1]):g.lineTo(s[0],s[1]);a=null;}
+    }
+    g.closePath();costa.push(S);});
+  g.fillStyle="#335f82";g.fill();
+  g.beginPath();costa.forEach(function(S){let on=false;for(let i=0;i<=S.length;i++){const s=S[i%S.length];if(s[2]>0){on?g.lineTo(s[0],s[1]):g.moveTo(s[0],s[1]);on=true;}else on=false;}});
+  g.lineWidth=.9;g.strokeStyle="#6b9abd";g.stroke();
+  const luz=g.createRadialGradient(-R*.3,-R*.35,R*.2,0,0,R);luz.addColorStop(0,"rgba(255,255,255,.05)");luz.addColorStop(.75,"rgba(6,16,27,.08)");luz.addColorStop(1,"rgba(6,16,27,.55)");
+  g.beginPath();g.arc(0,0,R,0,7);g.fillStyle=luz;g.fill();g.lineWidth=1.4;g.strokeStyle="#33536f";g.stroke();
+  /* la derrota: lo navegado, en latón; lo que falta, a puntos */
+  const traza=(a,b)=>{g.beginPath();let on=false;TRAZO.forEach(function(t){if(t[0]<a||t[0]>b){on=false;return;}const s=pr(t[1]);if(s[2]>.02){on?g.lineTo(s[0],s[1]):g.moveTo(s[0],s[1]);on=true;}else on=false;});};
+  g.lineCap="round";g.lineJoin="round";
+  traza(GL.mi,VUELTA);g.setLineDash([1.5,6.5]);g.lineWidth=2.2;g.strokeStyle="#B9CFE0";g.stroke();g.setLineDash([]);
+  traza(0,GL.mi);g.lineWidth=3;g.strokeStyle="#C9A063";g.stroke();
+  /* escalas */
+  const E=ESCALAS.map(function(x){const p=RUTA[x.i],s=pr(vec(p[0],p[1]));return {x:s[0],y:s[1],z:s[2],e:x,ya:x.mi<=GL.mi};}).filter(s=>s.z>.12);
+  E.forEach(function(s){g.beginPath();g.arc(s.x,s.y,3.6,0,7);g.fillStyle=s.ya?"#C9A063":"#0C1B2A";g.fill();g.lineWidth=1.5;g.strokeStyle=s.ya?"#EFE7D6":"#B9CFE0";g.stroke();});
+  /* el barco */
+  const yo=enRuta(GL.mi),b=pr(vec(yo[0],yo[1])),cajas=[],puestos={};
+  if(b[2]>0){g.save();g.translate(b[0],b[1]);g.beginPath();g.arc(0,0,17,0,7);g.fillStyle="#14273b";g.fill();g.lineWidth=2.2;g.strokeStyle="#C9A063";g.stroke();g.translate(.6,6.8);
+    if(window.Path2D)BARCO.forEach(function(d,i){g.fillStyle=i===1?"#C9A063":"#EFE7D6";g.fill(new Path2D(d));});g.restore();cajas.push([b[0]-19,b[1]-19,b[0]+19,b[1]+19]);}
+  /* nombres: primero la siguiente escala y la última; los demás, si caben sin pisarse */
+  const v=viaje(GL.mi),orden=s=>s.e===v.sig?0:s.e===v.ult?1:2-s.z;
+  g.font="600 13px "+(getComputedStyle(document.body).fontFamily||"sans-serif");g.textBaseline="middle";g.lineWidth=3.5;
+  E.sort((a,b)=>orden(a)-orden(b)).forEach(function(s){
+    const nom=s.e.n.split(",")[0],w=g.measureText(nom).width;
+    if(puestos[nom])return;
+    for(const d of [[9,0,0],[-9-w,0,0],[-w/2,-14,0],[-w/2,15,0]]){
+      const x=s.x+d[0],y=s.y+d[1],k=[x-3,y-9,x+w+3,y+9];
+      if(Math.hypot(k[0],y)>R-2||Math.hypot(k[2],y)>R-2||cajas.some(o=>k[0]<o[2]&&k[2]>o[0]&&k[1]<o[3]&&k[3]>o[1]))continue;
+      g.strokeStyle="rgba(10,24,38,.85)";g.strokeText(nom,x,y);g.fillStyle=s.e===v.sig?"#E6C690":s.ya?"#EFE7D6":"#B9CFE0";g.fillText(nom,x,y);cajas.push(k);puestos[nom]=1;break;}
+  });
+}
+/* Deslizar el dedo recorre la ruta; el toque en una escala de la lista la centra. */
+function globoVa(m){if(!GL)return;GL.c=Math.max(0,Math.min(VUELTA,m));if(GL.q)return;GL.q=true;(window.requestAnimationFrame||setTimeout)(function(){GL.q=false;pintaGlobo();});}
+function globoEscala(k){globoVa(ESCALAS[k].mi);window.scrollTo(0,0);}
+function globoDedo(){
+  const cv=document.getElementById("globo");if(!cv||!cv.addEventListener)return;
+  let x=null,c=0;
+  cv.addEventListener("pointerdown",function(ev){x=ev.clientX;c=GL.c;if(cv.setPointerCapture)cv.setPointerCapture(ev.pointerId);});
+  cv.addEventListener("pointermove",function(ev){if(x!==null)globoVa(c+(ev.clientX-x)*1.5);});
+  ["pointerup","pointercancel"].forEach(t=>cv.addEventListener(t,function(){x=null;}));
+}
+function rutaView(){
+  const v=viaje(millas()),mv=millasViento(),pas=ESCALAS.slice(0,v.k+1).reverse();
+  const fila=(e,k)=>'<div class="esc'+(e.mi<=v.r?" ya":"")+'" onclick="globoEscala('+k+')"><i></i><div><b>'+esc(e.n)+'</b>'+(e.mi<=v.r?'<small>'+e.f+'</small><p>'+e.t+'</p>':'<small>a '+(e.mi-v.r)+' millas</small>')+'</div></div>';
+  app.innerHTML=topBack()+`<h2 style="margin-top:6px">La vuelta al mundo</h2>
+  <p class="sub">La ruta de Magallanes y Elcano, de 1519 a 1522${v.vuelta>1?' · <b style="color:var(--brass)">vuelta '+v.vuelta+'</b>':""}</p>
+  <canvas id="globo" aria-label="Globo con la ruta y tu posición"></canvas>
+  <p class="hint" style="text-align:center;margin:2px 0 14px">Desliza el dedo para recorrer la ruta</p>
+  <div class="card"><div class="actrow"><span><b>${v.total}</b> <span style="color:var(--faded);font-size:16px">${v.total===1?"milla":"millas"}</span></span><span style="color:var(--faded);font-size:15px">${v.pct} % de la vuelta</span></div>
+    <div class="barwrap"><i style="width:${v.r/VUELTA*100}%"></i></div>
+    <p style="margin:14px 0 0;font-size:16.5px">Próxima escala: <b style="color:var(--brass)">${esc(v.sig.n)}</b>, a ${v.falta} ${v.falta===1?"milla":"millas"}.</p></div>
+  <div class="card qm"><div>Una palabra pasa 1 día<span>1 milla</span></div><div>Pasa 1 semana<span>3 millas</span></div><div>Pasa 1 mes<span>10 millas</span></div><div>El viento, cada día<span>2 por cada 5 nudos</span></div>${mv?'<div>Las que ha puesto el viento<span><b>'+mv+'</b> de '+v.total+'</span></div>':""}</div>
+  <div class="card" id="bita"><p class="lvltxt" style="margin-bottom:10px">Bitácora</p>${pas.map((e,i)=>fila(e,v.k-i)).join("")}</div>
+  <div class="card" id="queda"><p class="lvltxt" style="margin-bottom:10px">Por delante</p>${ESCALAS.slice(v.k+1).map((e,i)=>fila(e,v.k+1+i)).join("")}</div>`+backBtn();
+  GL={mi:v.r,c:v.r};
+  pintaGlobo();globoDedo();window.scrollTo(0,0);
+}
+/* Costas del mundo: Natural Earth (dominio público), aligeradas. Décimas de grado, trazos relativos. */
+const COSTAS="M1273 -8l1-1 1 1-1 1zM1432 120l-1 3 3 3 4 17 2 2 5-3 8 7 1 15 5 7 2 5-1 6 3 4 2 5 9 3 5 5 7 2 1 5 5 5 3 5 1 7 4 3 1-4 7 4 0 9 11 7 10 12 3 6-1 12 5 10 0 7-3 4-3 13-1 8-4 10-7 5-5 7-1 4-2 3-3 9-5 6-2 9-1 8-4 3-12 0-9 4-5 5-7 2-8-4-5-6-5 2 3 1-12 6-9-3-9-2-3 1-8-4-8-8 1-5-4-6-5-5-8 0 3-8-4-6-4 9-8 1 1-3 4 0 1-7 4-6-1-8-6 8-8 4-8 9-4-10-4-6-5-1-1-7-6-3-8-2-6 0-11-5-22 2-16 6-14 0-18 8-5 7-4 2-4-1-6 1-8-2-15 2-4 4-6 1-8 5-5 1-11-1-8-5-7-2 0-8 5 0 2-3 0-13-6-13-1-12-5-9-3-4-2-8-7-9 6-1-5-6 3 1 4 6 1-5-8-15 1-5 3-5-1-8 4-8 0 7 8-8 6-2 5-5 7-3 7 0 8-3 6-1 3-3 5 0 13-3 6-6 3-6 6-5-2-7 8-9 6 11 2-6-3-4 10-2 1-2-2-6 7-5 1-3 4-2 3 1 3-6 4 2 3-5 8 5 5 6 11 1 3 2 2-3-4-4 4-8 5-3-1-3 4-6 7-3 1 2 12-3 1-4-9-3 5-1 4 3 15 5 5 0 5 2 6-3 5 5 2-4 4 3-4 5 0 4-6 1 0 9-5 6 1 2 22 12 5 5 8 2 2 4 8 4 8-3 4-8 4-15-1-13 1-9 3-1-2-4 3-5 2-10 3-2 3 6 1 5zM1783 174l3 3 1 4-9 2-5-2 3-6zM1642 202l10 6 5 5 12 8-1 3-19-11-7-8zM1277 -8l5-6 5-2 0 5-4 4 6 5-9-3 0 7 3 5-6-5-1-10-2-5 2-5 3 0 1 5zM692 491l3-1 2 3 6-2 0 3-5 1 3 2-9-2-4 2 0-6 3-4zM634 -807l-9-1 6-2 10 0 2-2 9 1 2 2-9 1zM-254 -709l0 2-9 2-3-1-13 1 2-4 7 0 12-1zM1173 -84l0-3 7-6 10-11 5-9 2 7-5 5-4 2-4 6zM1225 -116l7 1-4 7-8 3 1-11zM1231 -91l-5-4-1-5 4-1 1-8 6 1-4 9 1 6zM1246 -113l3-1 4 11-5 1 0-5-4-2-1-6zM1252 -125l3 3 0 6 2 4-5 1-3-7-5-4-1-4zM1207 -135l5 1 3 3 0 5-3 4-2-2-6-11zM1560 67l-3 2-4-2-1-4-4-3-1-6 4 2zM1385 83l-8 1 3-8 8-2 2 3zM1298 29l6 1 5 6-1 3-10-6-3 2-8-2-3 1-5-2 3-3 12-1zM1269 31l3 5-5 2-5-2-2-4zM1228 86l-11 3-12-1-6 1 0-5 7-2 9 4 5-1 3 1 5-3zM1200 94l8 6-4 3-8-5-5-1 1-3zM1182 83l8 0 1 4-20 4-3-1 0-5 8-1 2 3 4-1-4-5zM1166 86l-2 3-3-5 3-2zM1154 82l3 2-5 4-7-7zM1060 17l4 8 4 1-1 5-7-3-2-6-7-2 5-5zM216 -786l4 0 3 4 12 0-4 2 18 2-21 5-1-2-16 1 6-5-5-1-8-5zM622 -808l-1 2-10 2-18-1 3-3 20-1zM474 -809l10 1 3 2-11-1-3 1-12 2-12-2zM503 -809l5 0 9 2-7 2-12 0-9 1 1 2-14 1-10-2 18-3 7 1 1-3zM503 -692l-7 3-9 2-4-3 1-3 8-2zM605 -699l-1 2-8 0-6-2-5-4 5-2zM345 -356l-6 3 2 3-4 0-8 4-6-4 6-4 6 1zM126 -558l-4 3-3 7-2-4-4 0-3-5 5-2 3 2 1-3 7-1zM-1800 -715l9-1 7 1 9 2-3 2-17 2-5-1 3599 0-11 2 1-4 10-3zM-589 513l9 1 2 3-14 3-2 3-2-4 5-2zM-738 433l-6-1 2-3 2-11 5 1 0 6-3 1 4 3zM-603 515l10-1-6 6-8 2-3-1 8-3zM-745 491l-1 9-4-5-1 4-4-1 4-5-1-2 4-4zM-730 448l-4-2 2-3 4 2zM-618 -491l-4 0-14-3-8-4 3-1 12 2 11 4zM-611 -459l0 2 8-6 5 3-6 3-9 1-2-3 6-9 5-2 1 3-3 5zM-1715 -636l11-1 10 4 7 0-2 1-9 1-10-3-6 1-4-2zM-1661 -604l4 1 1 4-5 1-10-2-3-2zM-773 -185l9 3 2 3-7-1-3 3-6-2-4-5zM-661 -184l5 0-4 4-12 0 0-5zM-1529 -578l5 0 2 2-16 6-4-1-1 2-4-4 2-3 10-1 3-3zM-1336 -563l4 0 10 8 2 3-1 5-10-7 1-2-7-2zM-1357 -582l1 2 6-1 1 6-6-2-2 3-9-6 3-2zM-1327 -541l6 1 4-1-3 8-8-2-2-7zM1519 43l5 0 0 4-4 3 1 4-6 2-3 3-8 4-7 0-13-5-1-3 9 1 9-2 9 0 3-4 4-1-1-7zM1273 84l-9 6-10 3-10 8-8 2 1-7 9-4 6-6 6-1zM1450 408l3 0 10 4 12-2 5-2 3 1 0 11-4 6 1 6-4-4-3 1-4 7-9-1-5-6-3-7 3 2-6-8-3-6 1-3zM965 -811l13 3-8 3 2 3-26 1-7 1-17-2-7-2 11-1 7-3-7 0 5-2 17-1 10-2zM977 -802l3 2-3 2 9-3 7 1 8 2-4 5-7 0 8 2-4 3-18 0-8-2-20-1-6-3-11-1 19-6zM1029 -793l-5 5 6-3 7-1 9 4 5 0 2 3-5 1-11 1-25 1-11 2-8 0 7-3 3-4 6-1 3-4 11-2zM1401 -758l5 2 9-5 17 3 5-1 16 3-4 3-9 3-8-1-5-2 3-4-9 0 5 6 5 1-6 2-5-2-17 2-7-1-5 2-10-1-9-3 1-6 9-4 7-1zM1422 -739l11 3 2 4-19-1-12-2 7-4zM1468 -754l16 0 1 1 16 1 5 3-10 1-15 0-20-4 3-4zM1733 349l10 3 5 11-1 5 9 4-1-7 4 5 1 6 13 4 7-4 5 1-2 9-3 1-1 5-5-1-4 3 1 3-3 5-8 10-7 4-7-3 6-7 1-3-3-3-11-5-1-3 8-4 3-10-7-13 2-3-5 0-8-10zM1731 413l6-3 6 0-2 5 2 2-11 13-5 4 4 5-9 0-8 2-3 9-4 7-10 9-13 0-7-4-10 0-2-4 5 0-3-3 3-4 14-10 4-1 11-6 11-7 5-9 5-4 1-5 5-4 4 3zM1260 -93l3 5 3 16-4 3 0 6-4-10-4 5 3 8-4 4-3-3-8-3-2-7 2-5-7-4-1 4-3-3-6 0-4 8-1-1 1-8 8-4 5-5 5 3-1 3 4-1 3-4 2 0 2-4 6 0 0-8zM1211 -186l7 3 5-1-1 7 3 6-4 9-5 3-2 6 3 6 1 5 3 3 4-4 4 0 3 6 1-4 6 3-4 2 4 7-6-1-1-4-7-5 2 6-9-6-6 3-6-2 0-4 3-4-3-3-2 4-3-4-3-14 4 3 2-2 0-14 2-9zM1335 7l5 0 3 7-1 8 3 6 1-3 4 8 5 0 7-7 2-3 8-3-1-2 7-3 8 3 12 5 8 1 16 7 13 3 5 4 5 1 13 9-1 6 13 5 4 1 4 3 0 4-7 0-1 2 2 5 9 7 5 10 6 0 0 3 8 3-1 3 8 3-4 4-5-3-20-3-11-11-7-9-10-3-5-2-9 6-5 1 3 7-8 3-4-1-11 0-12-11-10 0 2-5-4-3 3-1-4-3 3 0-5-6-3-8-10-6-11-4-8 0-5-5-7-2-3-4-5 7-2 0-2-8-8-5 7 0 5-4 4 1 3-4-9 2-7-1-4-6-9-2 3-5 8-4 5-1zM1249 -10l-5 5-6 2-7-2-21 1-5-1-5 7 1 5 6 7 3 0 5-5 5 0 3-1 11-2 0 4-6 0-3 3-8 6-4 0 5 4 6 9-1 4 6 5 0 2-7 2-3 3-4-2 1-5-7-5 2-8-4-1-4 4 1 6 0 10-1 4 1 5-7 1-3-3 2-14-2-5-5-1-1-6 3-3 2-6 0-5 4-7 0-6 4-8 2-3 3 1 3-4 7 2 8 1 5 2 9 0 5-2 7-7 2 2zM1074 60l3 2 6 1 4 5 17 1 3-4 18 4 3 7 4 1 9-1 3 3 0 5 2 4-13-5-6 1-21-3-7-3-12-1-2 1-12-3-8-1 0-3-10-3 6-9 7 2zM965 -52l10 0 4 3 4 8 14 9 8 9 4 4 1-4 5 6 3 1 7 8 8 3 5 5-4 2 3 7 7 1 1 8 3 3-1 5 3-2 6 1 4 6-2 5 1 14-1 7-5-2-2 2-5-2 0 4-8-8-13-9-4-6-5-4-8-11 1-2-6-11-7-9-4-3-4-11-2-4-9-5-1-4-6-8-6-2-9-10-3-8 4 0zM1168 -67l3-3 5 5 0 6 4-2 6 5 6 2-1 3-8 1 3 5-11 4 3 4-6 1 9 13-3 3 12 10-5 2-6-3-4 9 1 9-13 11 1 0 1 7-1 0-1 6-3 5-13 6-2-8-4-1-3 2-8-6-4 5-3-1-5 2 0-4-4-2-5 2-6-1-3-16-2-4-5-3-2-3 2-4-4-4 0-4 2-7 5-5 4 3 4 0 7 3 1-10 5-5 13-3 9-10 1-3 8-4 6 0 0-5 4-1 10-15zM678 -762l-15 2-26 3-23 4-12 3 3 1-14 4-6 0-1 4-6 1 0 2-8 4-6 1-14-2-7 1-5-4 8-2 7-4 8-1-5-1 9-4 3-4 8 1 5-4 8-2 20-2 3-2 18 1 15-2 14-2 2-1 14-3 10 1 4 3zM553 -733l11 1-3 4-4 0-3 3-1 6 7 6 9 4 7 2-5 1-14-1-11 0-12-2 8-2-9-3 1-1-16 0-4-3 2-3 7 0 6-6-4 0 9-2 0-3 14-2zM1428 -544l1 6 4 6 0 6-1 5 3 6 3 12 5 10 3 5-5-4-4-1-6 1-5 11 0 4 6 9 3 0-1 8-1-6-7-1-5 8-3-6 2-6 0-5 2-4-3-7 2-9 0-9 1-5-1-4-4-3 1-16 7-1 2-5-4-4zM1438 -441l10 2 5-4-2 5 4 6-9 3-4-1-6 4-4 6-13-6-9 3-5-3-2 3 9 5-5 0-6 4 0-5-3-5 1-2 6-5-1-2 9 1 3-8 2-7-2-5 3-3 8 7zM1412 -414l3 0 0 8 3 3 2 5-1 7-2 1-2 6-4 1-2 4 1 9-4 5 0 4 3 4-4 2-1 3-5 3-1-8-2 6-3-2-4 7-3-5-4 5-13-2-4 1 4 4-6 1-4 6-4 0-4-7 3-2-7-3-16 5-9 1-1 4-4-3-8 1 1-4 4 0 15-11 13 0 10-2 5 2 4-3-1-2 7-7 1-7 5-1-4 3 1 4 13-4 6-6 5-3 6-13 1-3-4-2 3-4-1-3 4-2 1-4 3 3 4 0 1-3-4 1 1-4zM1344 -343l2 1 1 4-5 6-6-3-3 1-3 6-4 0-2-6 4-6 8 0 5-4zM1312 -336l4-1-1 4 4 0 1 5-3 2-4 12-6 4-5-3 0-8 4-5-2-5-6 4-2-5 14-7zM1210 -226l-2 7-5-6-2-7 0-5 9-13 6-3 3 3-5 18zM1109 -200l1 3-4 5-1 5-10 5-8-3 0-8 6-6 14-2zM800 -98l3 0 4 4 7 10 5 11-3 9-9 4-6-2-2-6-2-13 1 0 3-10zM495 124l4 7 3 9 0 7 3 7-3 6-3-5-3 1 2 7 0 5-4 5 0 10-8 22-2 8-5 11-3 15-4 9-5 4-5 0-7 4-4-1-11-5-3-6 0-9-3-6-1-8 2-7 4-3 5-12 0-5-4-11 0-9 4-7 1-5 7-3 11-2 8-6 3-4 1 3 3-4 2-10 3 1 5-4 1-5-1-3 4-4zM-692 527l4-1 5 3-2 4 12 7 11 5 10 2-1 2-12 1-17-2-9 1-6-2-8 1-11-3 9-2-2-4 4-3-1 4 4 4 5-1 4 3 3-2-10-3-1-3 7-3-7-1-4-2 10-7zM-818 -232l12 1 9 4 4 3 6 0 11 6 1-1 9 6 10 3 0 3 6 0 8 4-1 2-8 2-11-1-15 1 5-4 0-3-8-1-5-4-1-4-7-1-9-3-3-2-13-1-3-2 2-3-8 0-7 5-5 0-6 4 1-6 4-3 7-3zM209 -802l6 0 8 2 2-4 8 0-2 2 12-2 15 2 11 0 3 3-12 3-4 2-8 0-9 2-10 0 0-2-20 0-12-2 11-1-19 0-6-2 6-1-10-1 19-1-2-3zM168 -799l8 0 4 2-3 3 6-2 5 1 3 3 11 1 12 4-16 1-7 3-1 2-6 1-2 5-4 0-6 5-1 3-4 1-23-6-3-4 6 1 2-2 21-1-1-1-23 1-8-1-1-1 31-3-3-2 3-2-14 2-1-3-8 1 1 3-5 1-10 1-13-5-3-3 8 1-7-4-4 2-5-4 2-3 8 0 6 1 14-2 1 2-12 1 7 0 7 3 0-3 6-2 5 1 6 5 6 2-5-7 3-3zM96 -409l2 3-2 12-1 3-4-1-2 3-5-3 1-6-3-11 4 0 6-4zM95 -428l1 6-4 8-4-2-2-8 1-2zM156 -382l-5 7 2 5-2 3-6-1-21-10 3-4 10 2zM-527 -699l7 1-1 3-15 2-6-1 4-1-11-2 5-6 10 1zM-1272 -506l17 3 9 9 6 2 5 6-1 3-15-5 2-2-6 1-7-5-1-3-9-4-7 0 0-3-4-3 4-2zM-720 -197l10-2 9 3 5 5 9 2 4 3-4 4-2-2-9 0-4 1-8 0-4 7-7-6-8 0-5-1-5 3-6-4 3-3 14 3 5-3-5-4 1-3-7-3 5-2zM-496 2l5 0 7 2-5 11-6 0-3 3-7 0-3-8 2-7 4-2zM-31 -585l-1 2-8 3-1 4 7-1 13 0 3 2-8 9-6 2 5 1-7 3 8 0 9 4 4 8 12 7-1 1 6 8-4 3 11-1 6 2 0 3-4 7-5 1-1 3 7 0 0 2-12 4-10 0-6-1-6 3-10-1-4 1-4 4-4-2-10 4-1-2 7-6 4-4 11 0 7-5-9 3-13-3-3 1-4-3 9-3 4-3-1-4-6 1 6-4 9-2 3-8-3 1-4-4 2-5-6 2-11-1 4-6-1-6-6 3-4 4 2-7 4-7-5 3-4-2 5-5 0-7 4 0-1-3 2-3 20-1zM-72 -551l11-1 5 5 0 4-7 3 3 11-3 7-12 1-13 5-10 1-3-1 3-2-6-1 4-2-4 0 8-4 3-6-8-4 2-6-2-2 16 1 4-4-7-1 5-4 8-1zM-1800 -690l11 2 2 3 6 1 28 7 5 4-1 7 5 3 4-5-4-3 7 0 5 1 14 1 16 7 4 1-6 2-3 3-7-2 3 2-11 1 0 5-8 1 0 6-10-1-3-2-11-2-5-2-2-5-10-1-12 1-4-5 2-4-4 2-2-1-7 3 4 5-6 4 3598 1-4 2-9 2-8-1-5-3-1 2-10-2 6 4 7-2 0 4 6 2 2-2 4 4 2 5 5 3 3 5-5 4-11-2-7-1-26 7-11 2-12 6-18 7-2 4-4-1-8-5-11 0-11 3-7 4-2-1 3-5-13 4-1 2-6-2-6 1-4 2-1 5-12 9-1 3 5 3 2-1 5 1-4 4 0 6 5 1 0 5-3 2-4-2-5 1-4 7 4 6-4 3-9 0-7 3-3 4 2 7-4-1-10 3-1 6-4 5-14 8-2-3-1-12-3-5-5-23 4-14 7-5 3-3-2-2 6-1 3-2 5 0 8-4 8-7 20-11 2-2 10-4 7-1 3-4 2-10 4-2 8 0-11-2-10 1-3 8-6 1-16 9-6 2 2-4-6 0 5-8-7 1-5-2-10 1-6 0-8 3-1 2-9 6-7 3-7 6-2 3 11 1 0 2-7 0-5 1-6-1-5 3-5-1-11 1-2-2 12-1-8-3-8-1-11-2-8 3 1 2-6-1-8 1-11-1-5 2-3-2-24 0-12 4-2 3-11 5-3 4-4 1-13 7-10 9-24 12 0 2 6 1 9 0-1 8 5 0-1-3 7 2-6 3 5 0 9-2 1-5 6 1 4-1 17 11-2 2 0 6 3 2-8 10-2 7 0 9-3 11-8 6-8 8-3 6-6 7-9 6-9 8-8 9-14 7-5 1-9-2 0-4-5 0-6 7-5-1-9 10-1 8-14 9-7 2-2 6 4 1 6 5 2 4 7 9 2 6-1 6 2 0-4 9-7 1-1 2-7-1-4 5-1-3-7 4-2-8 4-6-2-9-3-2 8 0-4-8-8-3-4 3-7-4 6-6-1-2 2-6-10-5-3 2-11 1-7 3-6 5-6 0 6-2 1-3-5 0 2-4 3-2 5-5-4-3-7-1-7 7-9 3-7 7-11 1-2 5 4 4 9 2 2 3-1 4 5 2 13-7 8 3 10 1-1 5-6-1-9 4-3 4-6 3-7 6-2 6 11 4 6 13 0 3 5 3 5 7-12-3 10 7 2 4-4 1-9 7 6-2 9 4-2 8-4 5 1 2-5 1-8 12-2 4-5-1 3 5-6 3 3 0 0 6-5 0-5 8-5 0 0 4-15 8-1 5-10 2-12 1 0 3-7-6-1 7-12 5-4-1-3 2-6 1-4 3-2-1-2 4 3 4-4 2-3-3-1-5 2-4-8 1-6-5 0 2-7 2-6 6-5-1-2 7-5 4-4 9 3 5 6 6 0 2 7 8 8 6 8 9 5 15 0 6 1 7-2 0 0 9-2 4-17 9-8 1 3 2-4 5-9 5-4 5-3 0 0-10 3-3-8-6-8-1 2-3-2-2-3 2-1-6-6-6-8-6-8 0 1-7-3-1-7 1 0 12-4 7-1 6-3 6 0 6 2 5 3-1 3 6 3 4 1 11 6 3 5 0 3 4 5 3 7 7 4 6 0 11 0 9 4 3 5 12-9-1-7-4-14-10 0-4-6-7-1-7-5-17-4-5-1-5-2 0-4-5-8-6 4-15-1-7 2-3 0-6-1-16-4-5-4-12-1-17-3 1-4-8-4 7-8 4-4 5-1-3-6 1 0-5-5 4 4-16-2-6-3-6-6-6 5 0-6-7-7-2-6-9-1-5-5-12-6 3-3-5-2 3 2 5-4 5-2-2-6 3-7 1-6-1 1-4-5 4-6 2-2 3 1 5-7 8-11 4-11 12-4 2-5 5-9 7 0 3-5 3-5 0-3 5-4-1-3 2-2 6 0 9 2 8-1 7-3 7-1 17-4 0-4 6 0 4-8 4-1 5-6 3-5-3-4-5-3-6 0-4-6-15-5-7-4-10-4-14-4-6-1-3-4-7-3-15-3-11-2-11 2-8-3-9 4-2-5 0 2-3-4-2-3 4 3 3-3 3-10 5-5-1-5-4-10-10 12-4 2-4-7 2-11-4-2-4-5-3-2 1-4-4-1-6-5-1-3-7-7 2-9 1-1 1-11-2-1 2-9-1-12 2-7-2-17-1-17-4-3-11-6-3-7 2-8 4-12-1-10-6-2-3-8-2-4-3-4-10-7-8-1-3-5 2-5-3-6 4-5-1 1 6 7 17 6 5 6 4 2 5-2 2 8 13 0-6 5-8 2 3 1 9-3 7 5 0 1 3 7-2 13 1 5-2 3-5 12-10 5-5 0 13 2 5 6 6 14 3 12 14-4 7-5 4-4 7-4-2-2 4-2 6 1 6-6 1-5 3-4 6-8 2-4 8-10 0-5 2-10 3-4 5 0 3-6 4-22 7-7 5-7 1-6 3-9 3-8 1-7 5-11 2-4-2-3-5 1-3-6-21 1-3-1-7-4-7-5-5-6-8-4-11-12-7-5-8-1-6 0-9-7-11-8-4-3-5 0-5-20-27-6-1 4-14-3 2-3 13-2 2-10-8-1-5-5-9-2 4 5 10 6 7 5 13 6 9 6 12 6 6-3 0 2 10 11 8 1 5 3 4 0 16 3 8 11 7 3 7 4 15 5 8 1-4 3 5 10 4 5 6 5 4 2 4 7 4 3 6-8 6 6 0 7 8 5 4 5 0 9-4 8 1 8-5 6 1 9-2 12-2 7-5 5 2-2 5 0 6 3 3-5 1-1 9-15 24-3 8-10 17-11 12-9 8-17 11-8 8-15 16-6 9-5 1-3 5-4 2-1 6-2 3-4 9-3 2-4 12 1 4 6 8-2 4 1 5-1 4 3 8 2 7 8 8-2 6 2 13-1 9 1 10 2 3-2 7-8 9-7 6-10 2-9 5-9 11-6 4-8 6-1 0-1 6 3 4 3 9 1 8 1-4 1 9-2 8 1 0-3 7-6 3-13 5-5 3-2 4 4 1-2 10-3 11-2 4-10 8-10 16-14 13-10 8-8 4-7 3-4-1-4 3-6 0-2 2-12-2-3 1-11 0-4 3-13 1-5 3-4 0-8-7-4 1 1-3-6-11 4-1-1-10-5-7-5-9-2-7-5-8-8-6-4-6-3-11-2-13-3-8-1-12 1-3-2-5-8-13-3-7-7-13-7-9 0-13 0-9 2-2 3-10 3-12 4-6 4-3 4-7 0-7-6-14-2-7 4-3 0-3-11-23 1-1-6-14-8-8-7-8-5-5-5-6-5-12 5-3 0-7 2 0 1-8-2 0 4-8 1-14-3-5-6-3-1-5-3 1-3-4 0 3-8-1-5 3-9 1-5-3-2-8-5-6-8-4-13 0-10 1-7 2-2 3-6 0-11 6-12 4-4-1-16-3-16 1-12 4-6 3-9-2-8-5-12-10-5-2-11-9-6-2 0-3-6-5-2-10-4-7-7-3-4-7-2 1-4-4 0-7-4 1-9-6-1-9 4 0-8-13-3-2 4-1 6-9 0-8 4-9 0-10-1-5-3-4 3-8-7-9-2 2 2-10 5-7 5-12 9-7 2-9 4-9 8-4 4-10 3-2 9-2 6-3 9-7 8-10-2-6 1-7 5-7 1-5 6-6 17-8 5-8 5-10 6 1 5 4 5 1 11 0 12 1 16-8 4 0 5-4 8-2 13-1 4-2 8-1 10 0 6 2 11-4 4 2 3-2 7 2 9-1 9-3 5 1 2 5 7-4 0 2-6 6 1 4 4 3 1 4-6 7-4 3 1 4 8 2 2 2 11 5 10 0 19 5 3 7 6 4 13 2 8 3 7 5 8-2 5-6-3-7 5-6 12-5 6 0 9 3 2 4 17 3 2 4 7-1 13 2 8 3 10 2 4 0 10-6 11 0 6 4 18-1 3-1 5-6 5-15 4-8 4-3-1-7-1-4 2-4-2-3 4-4-2-2-6 3-8-2-9 6-9 2-8-5-6-3-8-1-2 7-7 0-6-2-1-3-7-1-6 1 5-3-9 0 2-2-4-5 1-3-9-3 8-1-3-3 2-2-3-4 1-3-7 1 1-5 5-4 8 1 16-1-1-2 8-1-8-3 3-2 20 1 10-6 11-3 13 0 3-1 3 4 8 0 4 4 19 4 10-2 9 1 11-4 4-6-3-7-7-4-9-4-12-8-5-1-3-3-12-4 9-3 3-6 6-1-7-5 7-1-1-1 9-3-1-2-34 7-9 4 1 5 6 4 10-1-2 3-8 0-5 3-4 0-8 4-5-2 2-5-11-3 12-5-5-3-7 1-7-2 8-3-11-1-7 1-6 7-6 2 1 4-1 5-6 0 0-2-4 7-1 9-6 2 0 5-4 2 5 5 3 5 8 3-3 2-6-1-7 1-13 9 1-2 5-3-7 0-2-2-8-2-13 3 1 3-6 2-7-3 0 5 7 7-5 0 2 3-4 1 14 6 1 6-5-3-6 1 5 5-3 1-5-2 3 5 0 5-2-3-4 3-3-5-2 3-3-4 0-4-5-4 3-3 4-1 11 3 3-2-8-2-9 1-4-1-3-6-5-3-4-7-4-2-2-5 3-11-7-4-12-7-8-5-9-1-9-8 4 0-6-4 0-4-6-2-3 5-4-3 0-7-13 4 2 4-3 3 2 5 11 6 5 9 12 8 8 0 0 5 11 3 9 4 5 6-2 3-4-5-10-2-4 6 6 5 1 4-6 3-1 3-4 5-4 0 3-8 2-1-5-12-8-2-1-5-7-1-4-4-6 0-5-3-10-8-9-6-7-11-12-4-7 5-9 2-7 5-4 1-10-3-5 0-5-2-8 4-2 3 2 6-1 4-11 6-11 2-13 16 1 4 4 3-8 6-2 6-5 0-5 4-4 5-22 0-8 3-4 4-4-2-5-8-4-2-9 2-8-1-4 1 2-4-1-10-6-3 1-6 3-2 4-15-2-8 2-5-2-5-3-2 3-3 7-1 5-4 4 2 16 0 12 2 9-1 13 2 8-3 5-21-1-6-7-2-6-10-23-5 4-2-4-3 15-3 5 3 3-1 10-1-5-10 6 0 2 3 9 1 6-1-2-3 10-3 4-3 0-4 3-3 13-4 7 0-4-1 7-1-3-2 6-5 2-5 14-6 7 0 5-3 7 0 5 2 1-4 4 0-4-5 4-1-3-3-1-6-5-2 1-10 5 1 1-2-5-2 3-2 10-1 4-4 5-1 0 5-2 6 5 1 1 2-6 1-1 3-6 4-1 5 6 5 9 1-1 4 5 1 7-3 5-3 11 3 2 3 7 3 0-2-7-1 23-4 4-3 7-1 10-1 4 4 7 0 6-5 12 0 0-6-1-3 0-10 6-8 9-1 10 7 7-2 0-6 2-6-7 0-4-5 1-3 9-3 10 0 1-1 24 2 2-4 8 0 2-2 10 1-4-3-6 0-5-2-1-3-10 2-3 0-15 2-5 1-22 4 2-2-3-2-4 2 1-4-12-2 0-4 2-6-3-4-2-6 6-4-2-2 8-1 2-3 7-3 11-6 3-3 7-1 0-6-7-3-9 0-6 1-7-1-1 2-7 2 0 2-5 4 4 3-7 6-14 4-8 3-1 3-6 1 1 2-4 1-4 8 0 10 8 1 8 5 2 3-8 4 1 3-15 5-2 8-1 7-5 9-13 1-5 3 0 4-13 0 0-4-4-5 4-3-5-3-7-8-4-8-1-6-4-1-2-4-4 6-5 0-12 7-10 3-9-1-9-4-1-5 3-1 4-4-9 3-3 0 2-4 9-2-5-1 8-5-3 1-11 6 1-9-2-4 10-1 10 0-3-1-14 1-4-6 2-5 12-4 14 0 3-2-12 1 2-3 11-1 5-2-2-2 4-1 9 0 3 2 8-1-1-1 7-2-1-2-4 2-10 3-3-3 10-6 9-3 0-3 7-2 1-4 5-5 3-1 1-4 9-5 13-1-10-1 6-3 5 1-2-3-5 1 2-3 10-2 3 3 1-5 3-2 7-2 3-3 4-1 2-3 3 1 6-3 5-1-1 4 5-5 18-1-5-2 13-2 6 4 1-2 10-5 4-3 10 1-5 3-3 5 15-8 2 0-1 5 10-4 0-3 8 1-2 7 4-5 5-1 18 6-10 2-11 0 8 1 0 2 6 0 13 1 5-3 9 2 1 2-8-1 2 2 10 1 3 1 22 1 18 5 7 3 12 3 1-1 7 4 6 1 4 5-2 4-7 4-12 3-9 0-11-1-18-2-7-2-13-2-6-3-10-1 13 7 2 2 7 1 7 3-4 5 4 4 1 4 7 2 8 4 10 2 7-2-1-3-8-1-7-4 4-4 6 1 5 2 18 3 6-2-6-5 0-3 9-4 8-1 7-4 10 1 9 4 4-7-2-4-4-1 3-8 0-3-8-3 17 0 8 1 8 7-12 0-6 4 7 2 4 3 5 1 12-2 2-6 13-3 16-5 12-1 3 2 4-2-4-1 15-4 1 6-6 1 13 0 8-3 6 0 11 0 11-3 9-1 3 3-3 3 8 0 0-3 6 0 4-3-7-6 8-3 24 2 8 2 8 2 20 4 14 6 7-7-6 0-5-5-12-2 5-10-5-1-2-3 3-2 14-4 7-10 6-2 19 0 13 2-2 6-7 6 7 3 1 7-2 2 1 5-1 7 2 2 8 3-4 4 1 3-6 3-8 6-4 0 2 2-9 3-8-3-9 0 2 2 11 3 8-1 8 2 5-4 14-4 3-4 7-4-4-6 2-4 19-2 7 5 0 7 5 2 12 0-13-2 1-4 3-1-3-6-17-3-12 1-8 0-4-6 2-5 5-4-8-7-4-1 6-4 13-3 1-3-3-4 6 0 3 5-5 5 3 1-2 4 8 1 15 0 10 2-4-3-7 0-12-3-3-3 11-1 5 2 6-2-7-2 10-2 9 0 14 3 7 4 15 0-1 3-6 1 0 8 3-4 4 0 1 6 6-2-5-6 4-5-4-3-6 0-4-3-14-3 0-4-3-2 1-5 12-1 17 0 31-2 4 1-12 3 13-1 5-2-4-1-10-5 10 0-14-2 4-2 5 1 7-2-5-2 8 0 25-5 33-3 7-1-13 1 1-2 16-1 15 1-4 2 8 0 22-3 11 1-10-4 20 0 2-5 5-2 16-4 9-1 17 2 4 1-19 3 14 0 1 1 12 0 5 1-10 4 12 0 4-2 31 0 15 3 2 3 5-2 3 7-10-2 4 2 7 1-8 5-31 7 0 1-7 2-9 3-9 1-6 3-5 0-5 5 8-3 13-1 21-3 10-2-11 0 5-3 18 3 7 0 0-3 6 4-2 1 21-2 20 1 12 0-1 4 13 2 13 1 22-1 4-2-3-3 11-3 12 3 7 0 3 2 4-2 7 0 12 3-3 3 7 2-9 2 7 0 3 2-5 2-11-3 0 1 11 5 9 7 14 4 4-2 6-7 5-3 7 4 13 1 12-2 19 4 3-4 6 0 5 2 8-1-4-5 5-2-9 0 4-3 15-1-4-3 14 2 14 0 28 3-1 0-14 0-6 1 24 0-4 2-5-1 1 3-7 0 1 2 6 0 16-6 10 0 11 1 4 4-8 0 10 3 15 2 9 5 13-1 21-2 21 1 14 2 6 5-2 5 11 2 1 5 6 2-1-5 9-2 18-1 3 1 24 1 7-2 5 1 2 3 10 2 3 3 9 0 5-2-4-6-4 0 3-5 21 1 7 2 4-1 21 0 11 3 19 2 11 4zM-155 -662l6-2-2 3 4 1-1 2 12 3 0 5-9 5-5 2-11 2-5 2-12 2-3 2-6 1-15-2-10-3-15 1 11-6-9-4-15-1 12-1 9 0-6-2 7-2-11-2-10 2-6-1 4-3 8 0-4-3 3-1 4 2 6-1-7-2 7-1 10 4 0 5 3 2 4-4 2 1 1-4 8 2 2-3 6-1 7 4-2-4 7 2 4-2 7 0 0-2 5-1zM-677 559l1-1 1 1-1 1zM-251 -370l1-1 1 1-1 1zM1456 -163l1-1 1 1-1 1zM1452 -142l1-1 1 1-1 1zM1235 17l1-1 1 1-1 1zM-666 552l1-1 1 1-1 1zM-751 449l1-1 1 1-1 1zM-755 488l-1-2 2-6 2 6zM-754 507l1-1 1 1-1 1zM-744 529l10 2-9 0zM-697 549l8 1 6 3 3 3-13-4-1 2-6-3zM-751 488l-4 4-1-3zM1211 -61l1-1 1 1-1 1zM-752 478l1-1 1 1-1 1zM-748 436l1-1 1 1-1 1zM-737 448l1-1 1 1-1 1zM-746 486l-3 0-3-6 4-1zM-646 547l8 0-8 2zM-620 392l1-1 1 1-1 1zM-729 535l7 3-4 3-2-2-5 0 0-2-5-2 4-1zM-671 552l-10 0-2-2 11 0zM-710 549l6 0 0 3zM-674 558l1-1 1 1-1 1zM-747 513l1-1 1 1-1 1zM-751 503l-3 0 1-3 4 1zM-748 516l3 4-4 3-2-5zM-739 438l1-1 1 1-1 1zM-714 540l4 1-1 3-8-1-1-4zM-742 519l1-1 1 1-1 1zM-737 444l-3 1 3 6-4 2-5-7 7-5zM-743 457l-4 0 4-5zM1457 -151l1-1 1 1-1 1zM1446 -133l1-1 1 1-1 1zM1456 -150l1-1 1 1-1 1zM1305 117l-4 1 2-5zM1306 114l7-2 2 2-6 5-4-3zM1173 -82l1-1 1 1-1 1zM1170 -79l1-1 1 1-1 1zM1198 -105l1-1 1 1-1 1zM1198 -115l1-1 1 1-1 1zM1200 -122l1-1 1 1-1 1zM1199 -117l1-1 1 1-1 1zM1225 -105l1-1 1 1-1 1zM1234 -94l0-6 6-13 1 7zM1237 -113l1-1 1 1-1 1zM1246 -98l-7 2-1-2 4-3zM1247 -91l1-1 1 1-1 1zM1236 -92l1-1 1 1-1 1zM1202 -53l1-1 1 1-1 1zM1220 -64l1-1 1 1-1 1zM1260 -98l1-1 1 1-1 1zM1256 -99l1-1 1 1-1 1zM1218 -135l1-1 1 1-1 1zM1220 -124l1-1 1 1-1 1zM1222 -125l1-1 1 1-1 1zM1226 -123l1-1 1 1-1 1zM1232 -129l1-1 1 1-1 1zM1237 -125l1-1 1 1-1 1zM1237 -123l3 5-5-4-3 3 0-7zM1244 -136l-4-1 2-4zM1304 17l-2 3-5-1zM1310 13l-3-3 4 0zM1308 8l1-1 1 1-1 1zM1305 5l1-1 1 1-1 1zM1308 0l5 2-3 2-8-2zM1294 2l1-1 1 1-1 1zM1285 -21l-3-2 4-3zM1274 0l1-1 1 1-1 1zM1273 -6l1-1 1 1-1 1zM1271 5l1-1 1 1-1 1zM1272 8l1-1 1 1-1 1zM1276 3l3 5-4 0-2-5zM1282 17l-8-1 2-3zM1286 35l1-1 1 1-1 1zM1285 36l1-1 1 1-1 1zM1282 37l1-1 1 1-1 1zM1232 46l-2 6 2 1-4 4-2-2 3-11zM1226 53l-3 0 1-5 3-2zM1219 54l1-1 1 1-1 1zM1231 41l1-1 1 1-1 1zM1260 25l1-1 1 1-1 1zM1259 18l1-1 1 1-1 1zM1250 17l3 1-9 2 0-3zM1237 20l1-1 1 1-1 1zM1232 12l-3 4 0-4zM1231 18l1-1 1 1-1 1zM1267 -40l1-1 1 1-1 1zM1266 -39l1-1 1 1-1 1zM1268 -38l1-1 1 1-1 1zM1256 -34l1-1 1 1-1 1zM1253 -27l1-1 1 1-1 1zM1204 63l1-1 1 1-1 1zM1313 80l-2-1 5-8 1 3zM1297 80l1-1 1 1-1 1zM1286 72l1-1 1 1-1 1zM1277 81l1-1 1 1-1 1zM1273 76l1-1 1 1-1 1zM1268 77l-3 3-7 0 2-3zM1255 81l1-1 1 1-1 1zM1233 103l1-1 1 1-1 1zM1230 109l-2-1 6-3zM1218 106l1-1 1 1-1 1zM1246 81l5 3-7 0zM1242 83l1-1 1 1-1 1zM1239 83l-3 3-4-1zM1232 84l1-1 1 1-1 1zM1194 87l1-1 1 1-1 1zM1190 82l1-1 1 1-1 1zM1178 -41l1-1 1 1-1 1zM1176 -33l1-1 1 1-1 1zM1083 -37l-3-3 4 0zM1170 -72l1-1 1 1-1 1zM547 -811l15 1 15 2-9 1-11 1-16-2zM-1556 -190l-3-1-1-6 2-6 6 3 4 5zM-162 -111l1-1 1 1-1 1zM-165 -197l1-1 1 1-1 1zM-160 -111l1-1 1 1-1 1zM-163 -284l-4 4-2-3zM-138 -289l1-1 1 1-1 1zM-142 -282l2-5 1 4zM-126 -74l1-1 1 1-1 1zM-154 -281l-3 3 0-4zM-158 -112l1-1 1 1-1 1zM-157 -115l1-1 1 1-1 1zM-253 -169l1-1 1 1-1 1zM-250 -168l1-1 1 1-1 1zM-173 -280l1-1 1 1-1 1zM-160 -115l1-1 1 1-1 1zM-161 -119l1-1 1 1-1 1zM-180 -278l1-1 1 1-1 1zM-230 -162l1-1 1 1-1 1zM-244 -149l1-1 1 1-1 1zM-179 -285l1-1 1 1-1 1zM-242 -166l1-1 1 1-1 1zM-230 -167l1-1 1 1-1 1zM-233 -151l1-1 1 1-1 1zM-235 -150l1-1 1 1-1 1zM-442 231l1-1 1 1-1 1zM-487 264l1-1 1 1-1 1zM-486 278l1-1 1 1-1 1zM-454 239l1-1 1 1-1 1zM-312 -394l1-1 1 1-1 1zM-272 -386l1-1 1 1-1 1zM-279 -386l1-1 1 1-1 1zM-287 -385l1-1 1 1-1 1zM-282 -385l1-1 1 1-1 1zM-257 -378l1-1 1 1-1 1zM-388 131l1-1 1 1-1 1zM-390 135l1-1 1 1-1 1zM1242 -106l1-1 1 1-1 1zM1252 -100l1-1 1 1-1 1zM1228 -74l1-1 1 1-1 1zM1257 -70l1-1 1 1-1 1zM1259 -96l1-1 1 1-1 1zM1245 -115l1-1 1 1-1 1zM1248 -116l1-1 1 1-1 1zM1279 29l1-1 1 1-1 1zM1275 33l1-1 1 1-1 1zM1240 60l1-1 1 1-1 1zM1235 53l1-1 1 1-1 1zM1207 71l1-1 1 1-1 1zM1229 85l1-1 1 1-1 1zM-866 -710l15-2 2 2 2-6-6-1-6-3 6-2 9 1-9-3-3-4 6-5 12-1 1-2 10-1 13 1 2 3 6 2 3 4-9 4 3 4 8-3 1-2 17 0 0-2 7-1 7 0 16 2 2 3-5 3 7-2 6 1-5 6 4-3 7 0 4 2 4-2 13 2 4 2-3 2 7 0 0 3-8 2 3 1 13-3 15 2 1 1-17 4 13-1 1 3 6-4 7 3 2 3-8-1-13 3 8-1 11 1 7 2-1 1-11 0-7 0 8 2-1 2-4 0 3 2 13 2-1 2 6-1-2 5 9-2 0 2 5-2 8 4 4 3 8 1-7 4 17-2 7 4-6 3-7-1 6 4-6 0-1 4-6 0-3 7-3-2-7 0-5-4-3-3 4-3-8 1-10-6-5 1 0 2-6-2 7 5-6 0-7-2 6 4 8 4-2 0 6 4 8 1 8 5-1 4 5 0 2 7-7-5 1 5 4 4-5 0 0 3-10-5-2 1-8-3-7-4 2 3-8-3-4 0 8 5 4 1 17 9-3 3-11-3-10 0-7-2-4-3-7-1-11-2-7-4 5-1-7-2-12-7 1-2-6 0-10-2 3 2-21 4-11-2-4-2 1-3 7-3 1-3 15 3 1-1 21-2-1-3-7-3 22-12-11-11-3 1-4-3-4 0-5-4-6 0-11 3 0-3 6 0 2-3-6-1-1-3-6 0 1-1-6 0-2-4-5 0-8-4-2 2 5 4-5 1-18-2-10 3-10-2-8 0-24-1-3-3-13 1-9-2-7-6 17 2 6-1-7-2-12-1-7-2-2-4 3-3-2-2 6-7 6-3 10-3 9-1 17 0 1 1-11 4-6 5 4 3 0 4 3 3 10 4zM-695 -830l31 1-4 1-17 1 11 0 25-2 4 1 9 0 5 2 16 1 2 2-9 3-24 3-20 1-3 1-18 2 4 0 26-2 9 0-7 2-31 6-11 3-10-1 4 3-18 1 12 0-5 3-10 1-11-1 1 3-21 1-14-1 18 3 6 0 0 1-14 0-15 0-12 0 7 2 16-1 19 3-5 2-15 0 12 2-7 3-21 1-1 4-6 2-19 0-11-2 6 2 8 1 10 0 1 3 9-1 3 2-3 2-12 3-12 1-1-2-10-1-7-2 3 2-17 0-3-2-1 3-8 1-10-1-4-2-2 2-17 0-12-1 1-3 11-3 15-1-9-3-3-2 11-2 8 2 6 2 9 1 10 0 8-3 2-3-11 5-15-1-2-3 9-3-4-1-4 2-8 0 3-2-10 2-7-1 1-2 7-4 16-1 19 1 9-1-17-1-4-1 9 0-15-5-13-2-2-3 3-2 26 1 18 5 9 0-20-6 5-1 24-1 5-1 27-3-17 0 3-3 14-2-11 1-13 2-2 2-15 2-19 1 7-2-12 1-7 1-22 0-3-1 14-3 19-1-25 1-15 3-16-1-4-1 9-1 19 0 16-3-24 2-23 1-3-2 14-4-18 2 5-2-19 0 12-3 11 0 8-2 10 0 6 1 4-1 11 1 2 0-13-2 17-2 13 1 6 2 4-1 32 3-7-1-19-3-4-1 7-1-4-1 13 0-4-1 25 0-15-2 26 0 16 4 4-1-15-4 27 0 11 2-1-1 6-2 14 1 14-1zM-943 -718l5 2 9 3-1 4 6 2 4 4-5 2 5 1-9 3 10 2 13 0-6 2 7 4-1 4 4 2 3-2 2-5 6-3 11 5 1 5-4 0 1 5 9 6 8-3 5-6 5-7 6-3-5-1 0-6 12 0 5 1 13 1-4 1 6 3 9 1-7 2 6 0 1 2-6 2-7 1 6 5 7 4-1 4-12 5-9 2-10-6-4 1 7 3 4 3-7 1-11-4-10 1 0 2 6 1 0 2-13 6-7 1-18-6-12-1 12 3 8 4 20 1-3 4-8 6-7 2-14 0 0 4-6 0-10-1 11 3-2 5-5 1-10 0 4 2-8 2 3 2-11 3 3 1-8 5-5 9-2 4 1 11 4 2 10-1 9 15-3 4 16-3 5 0 8 2 9 1 8 4 5 4 18 4 7 4 12 0 13 2 4 3-2 4 3 6-2 8 8 8 8 4 2 5 8 2 4-5 4 4 2-3-3-2 5-6-2-3-5-15-5-6 18-5 7-5 5-4 2-8-2-5-5-6-13-7 1-2 6-5 1-3 4-3-5-6 2-2-6 0 7-8-4-2-2-6 7-2 16 3 12 1 8-3 12 4 12 9 11 1 2 2 6-1-3 6 1 3-9 1 8 1 4 6-1 4 11 1 2 4 6 2 10-3 10-6 2-7 7-5 4 2 8 8 0 2 6 4-5 2 8 0-4 4 5-1 6 3-1 3-5 1 12 5-1 3-7 0 7 3-1 4 12 2 1 3-4 4 8-2 8 2 2 3 8-1 6 3-7 3-5 3-12 2-5 5 21-9 8 0 2 4 11 2 3 4 0 7 1 4-13 6-14 2-12 8-5 2-12 1-14-1-38 1-4 2-5 7-7 0-8 5-9 7-1 3-8 7-6 3-6 1-11 5-5 5-5 2 4 1 4-6 13-6 14-4 15-13 14-6 14-3 14 0 5 3 0 5-10 4-6-2-5 1 9 4 5-1 3 1-6 6 4 2 4 7 6 0-2 2 8 2 8 2 5-3 10 6-28 8-2-1-9 7-8 3-4-2 0-6 4-4 14-5-1 2 10-3-15 0 6-4-16 6-10 1-2-1-1 5-6 1-3 2-3-1-1 2-5-1-1 3-7 3-2-1-5 6-3 5 2 2-4 3 3 1 2 4 6 1-13 2-2-3-1 4-14 1-7 3-6 4 2 3-2 6-6 7-7-5 5 10-6 9-4 3 3-7-5-12-2 0-1 10-5-2 7 5-1 10 4 0 1 7-8 2 9 1-4 5-8-1 5 2-3 3 4 1-7 2-7 4-1 4-9 2-4 5-13 8-6 5-4 10 2 11 4 8 2 6 5 12 2 6-4 13-7 2-3-7-3-2-4-9-2 0-5-9 1-11-10-10-3-2-4 2-9 2-5-5-7-2-13 1-2-4-1 3-8 0-7 2-6-2 0 4 5-2 3 4-3 2 7 4-4 1-5-4-3 4-6 0-11-7-4 2-9-2-7 0-9 3-5 5-6 4-7-1 2 2-6 4-5 8-1 3 4 12-5 14-2 18 3 10 5 10 6 7 2 6 5 5 6 1 7 5 9-2 7-1 9-2 2 2 5-1-1-3 7-5 2-5 1-11 6-3 17-3 13 2-1 5-6 8-2 5 3 0-5 13-1-5-4 4 3 3-2 5 0 10-6 7 3-1 5 3 5-2 12 1 6-2 8 0 7 2 5 6 2-2 4 4 0 7-2 3-2 13-2 2 1 9-2 3 5 8 6 8 4 3 2 4 8 2 13-4 5-4 11 2 4 2 8 6 6 6-2-6 6-4 2-3 5-1-1-3 3-9 6-5 4 3 3-5 8 0 10-6 6-5 4 1 2 3-8 6 3 7-5 9 4 7 4 0 2-6-3-6-1-7 16-4-4-5 3-3 4 7 8 1 4 2 3 7 19-1 3 3 11 2 9-5 12-1 8 0-10 2 6 7 2-2 5 1 8 5-3 3-2 7 5-2 8 1 8 4 7 8-1 8 2-4 4 1 8 6 0 6 2-4 11 2 1-2 10 0 10 2 9 4 17 13 1 8 4 11 2 4 5 1 1 5-9 10-5 3-7 13-7 2 8 0 10-7 2 9 3 2 11-3-2 9 3-7 5-4 2 1 0-5 4-4 7-1 6 2 13 6 2 3 2-2 4 2 3 5-3 9 13-7 12 4 9 1 8-1 5 1 15 8 4 5 9 7 6 2 11 0 3 5 4 17 0 7-4 9-12 16-5 3-5 7-3 6-5 7-3 2-2-4-4 10 0 11 2 12-3 14 0 4-3 3-2 6 0 7-7 13-4 3-2 6-1 6-6 2-3 6-12 1-7-1-7 2-9 7-5 0-9 4-10 8-3 4-5 1 2 3-2 9 1 5 0 9-2 5-9 8-6 10-9 11-8 6-1-3 4 0 5-5 5-6 1-5-6 0-3 9-5 3-1 8-6 9-7 7-4 6-4 3-7 2-8-1-4 1-11-4-6 0-6-6 0-7-1 5 2 10 10 5 0 9 6 3 0 5-8 12-7 3-16 4-18 2-8-1 3 5-2 5-1 10-6 2-8 0-11-3-2 1 0 11 10 4 3-3 2 3-1 4-4 1-6-4-3 3 7 2-7 3-3 3-1 9-2 2 0 3-6 0-7 3-7 7 0 3 8 7 8 1 3 2-1 6-12 7-7 6-1 7-11 5-3 6 1 5 7 8-8-1-4 3-12 3-2 10-3 1-9-3-1-3 6-1 5-4-2 0-11 5 0 2-6-3 4-5 12-1-11-1-5 6-5-3 4-1-8-1-3-5 12 0 6-3-9 3-8-4 3-4-9-2-3-4 4 0 1-3 4 4 0-3-4-3 3-2 0-14-3-6 10 0-1-3-2 2-4 0-4-2 5-5-9-6-6 0 8-4-2-3 9-1 4-4-3 7 5-3-1-3 5-1-2-4 7-3 0-3-6-2 3-6 2-13 4 1-3-7-3-2-2 3-5-1-3-6 3-10 5-9-3-6 0-6-2-3 1-5 4 0 6-16 4-5 2-9 3-5 0-6 3-7-3-16 0-5 3-2 1-4-2-8 3-5 6-21-1-5 3-6-2-6 1-8-1-7 3-3 2-13-1-8 0-10-2-13-9-7-2-4-10-6-13-5-13-8-8-8-5-7 2-4-6-12-4-2 0-4-4-4-1-5-5-7-2-7-6-12-4-4-4-7-3-4-10-6 2-3-4-11 0-4 5-6 8-5 3-6-3-2-3 3-7-5 2-1-1-10 3-3 1-4 4-4 0-8 12-4-1-4 4-2 0-5 5-2 4-4 6-10-3 0 1-8-1-7 2-4-3-4 1-3-8-10-2-6 3-3-10-6-3 0-3 4-7 3-1 2 5 6-8 3-4-7-3 2-2-4-10-2-2 2-3-5-1 2-4-2 1-4-11-6 0-3-6-4 4 5-2 2-5-3-2-5 1-7-8-6-3-5-9-7 4-2-2-3-4 2-10-1-9-3-8-3-5 0-7-3-21-19-8-1-2-2-6 4-10 3-7-2-6-1-10-5-9-2-11-5-10-7-9-2-7-2-5-5-10-5-8-11 4-2-2-2 3-7-4-5-2-6-6-6-7-8-9-6 0-4-12-6-2-4 2-3-3-4-3 0-1-4-6-2 0-6-6-1-11-10-5-10-4-8 1-4-11-3-8-4 0 7 3 12 8 6 3 5 6 5 2 6 11 11 3 9 6 10 0 5 4 0 9 8-1 3-4 3-5-7-17-12 0-7-3-7-6-4-2-3-4 2-8-5-6-6 4 0 4-2 1-6-9-8-7-4-4-10-6-8-8-17-10-7-6-1-5-3-9-1-1-6-13-12 0-6-5-3-1-6 4 3-3-5 7 0-8-1 0 3-4-3-2-3-6-5-2-10-5-6 3-9-4-14 4-9 2-25-2-1 0-7-5-9-1-5 7 2 12 1 2 8 2-1 2-6-3-5-8-10-6 0-1-4-3 1-5-2-3-5-13 0-1-6-6 2-6-3-1-5 0-6-3 5-3-4 3-7-3 1-3-4-4-2 0-2 6 2-2-5-9 6-7-4 3-4-4-3 8-11-2-1-2 5-5 4-5-5 1-2-2-6-7 1-2 4-2-2 4-5-11-8-6-2-1-5-6-5-5-2-4-4-3-6-1 2 5 9-9-1-3-6 0 2-8-2 9 6-5 2-9-4-9-5-14-4 3-5-7 3-6 0-9-3-12-1-12 1-8-3 1-3-6 2-5-1 2-2-8 0-1-4-8 2-6-1-6 2 6 2-2 4-6 2-6-1-2 3-10 2-3 4-8 0-2-2 6-2-6-2 6-7-1-2 10-3 8 0-3-3-7 0-10 3-2 2-9 6-1 3-4 1-9 4-1 2 9 3-7 4-2 3-8 2-15 7-1 3-10 4-8 2 1 2-5 2-12 2-5 3-10 1 0-2-6 5-8-1 7-5 10-3 9 2-2-2 2-3 14-6 12-6 2-9 4-5-9 3-8-3 0 5-3-1-6-4-7-2-10 4-7 1 4-2-3-5 2-3-6-7 3-4-6 4 1 3-13 2-8-5-7-2 6-4 11 3 3-2-18-2 3-1-8-2-5-4 6-2-1-2 5-4 4 0 0-3 7-5 7 3 8-3 3-2 10 0 5-3-2-5-4-2 5-1-3-3-6 1-10 4-9-2-12 1-12-1-3-3-5-3 7-1-12-1-7-3 10-2 17-5 9-2 8 0-3 4 3 1 19 0 3-2-3-1-8-5 6 1 1 2 13 2 3-2-6-1-5 1-5-1 3-3-14 0-7-2-4-4-13-4-14-4 4 0 2-5 19 0 11-5 2-4 10-4 10-1 17-6 13 1 15-6 0 1 9 2-5 2 2 1 7-3 10 3 10-1 10 1-3 1 13 3 19-1 16 3 19 0 6 2 20-1 18 4 14 1 8 1 11 3 14 3 8 0 2-4 6-2 6 0 1-2 5 2-3 2 10-1 27-7 9 1-14 4-9 0-8 3-7 4 7 1 0-3 9-3 8 0 0 2 6-5 13-2 1 2 7-4 6-2-5-1 2-2 9 4 5 5 5 2 7 2 2-5 8-3 3 4-4 3 9 0 6-4 9 0 11 1 7 3 14 1 8 3 20 2 5-2 10 3 6 3-8 1-6 4 17 2 13 0 14-1 9-2 5 3 5 0 3 3 2-2 7 4-6 1 8 4 1-3 4 1-8-8 2-3 14-2 6-3-1-1-7 2-10 1-7 2-4-2 4-3 9-1 12-2 5 1 3 3 12 5 7-1 8 3 11 1 11-1 15 1 6-1 9 2 3-3-9 0-5-5 13-1 3 2 6 0-3 2 7-1-4 7 2 2 5 0 3 3 1-3-4-4 2-3 6 0 13-6-3-4-2 2-5-1 5-2-2-4-18-3-4-5 6-2-6-3 1-5 10-2-4-1 6-3 6-1zM-820 -630l-1 3-9 5-7 0-2-3 5-4zM-955 -778l19 0 5 1-4 2-25 0-1-2zM-935 -750l0 3-12 1-12-2-7-3 9-4 13-1 6 3zM-1098 -787l4 4-20 0-7-1-11 1 0-1 28-4zM-1053 -729l-9-4-7-2 3-2 11-1 9 2 0 2zM-1000 -739l8 2 16-2 6 2-6 2 3 1-11 4 9 0 4 4 6-1-3 4 2 5-10 2-9-2 3 4-5 1-5-1-5-4-9-4-11-1-10-5 4-3 4 0 5 4 9-1 4-2-3-3-11-1 6-4 9 0zM-849 -653l3-1 12 3 7 3 6 2 4 5-2 1 11-1 5 3-7 3-14-2-1-2-11-2-1 3-9 5-9 2-3-6-14 1 3-3 6-2-1-5 4-11 4-2 5 3zM-757 -683l5 1 1 7-7 2-12 0-3-4 6-5zM-795 -737l12 0 11 2 9 4-1 3-14-1-17 1-4-1-3-3-6-2 0-3zM-977 -765l1 6 3 5-6 0 2 3-9 1-16 0-5-3 11-4-3 0-26 2-3-1 9-3 6 1-6-3 4-1-6-1 2-1 19 5-4-3 4-1-9-2 12-1 5 1 5-2zM-1034 -793l5 1 3 3 9-2 21 5-2 3 7 2-1 2-8 1-6-1-5-3-15 0-1-2-16 1-7-2 12 0-4-5-6 2-1-3-6 1 1-3zM-919 -811l13 5 14 1 0 2 10 2-4-3 9 0-2 3 9 2-3 3 7 0 6 1 4-1 5 3-2 1-17 3-6 2-5-3 0 5-6-1-1 4-3 0-9-4 5 4-12-1 1 1-13 0-8-3 8 0-14-1-9-4 15-2 2-1 12-1-15-1-11 2-5-1-7 1-6-2 12-2-15 0-8-4 22 1 0-2-8 1-10-2 8-1-5-3 9 0 3 1 10 0-16-2 2-2 15-1 4-1-8-1 9-1zM-943 -769l11 1-3 4 5-2 12-1 11 1-2 2 16 1-1 1-19 0 10 1 11 4-4 1 7 1 0-1 7 1 9-1 13 2-1-1 15-2 7-1 7 0 10 0 19 2 6 2 1 2-8 1 10 2-7 1-2 2-15 1-11-1-2-2-5 2-31 1-17 0 1-3-15 3-22-3-4-6 2-4-9-6-6 1-16 0-7-3-9-1 5-1-4-2 10-1zM-962 -785l6 0 7 2-4 1 2 2-19 2-7-3 8-1-9 0-5-2 1-4 16 1zM-1105 -781l8 0-1 1-11 2 8 1-1 2-18 2-12-2 0-4 20-2zM-1156 -774l-7 3 1 5-8 1-2 2-8-1 2-4-10 3 2 2-6 2-3-2-4 4-5 1-4-4-2 2-14 1-2-3 2-2 8 0 25-9 11-1 13 0-1-1zM-1083 -761l4 0-1 3 9-1 7-2 8 2 1 2-4 5-13 3-12 0-4-2-7 2-10 1-12 3-13 1-7-1-7-2 16-3 10 0 8-2-27 1 2-3-5 0-5 3-12 1-8-2-10 0 3-3 11 0 10-2-19 1 0-1 20-2-13 0-3-2 8-2 2-1 14-1 4 3 11 0 12 4 4 3 20 0 2-2-9-2 3-1-8-3 10-5 8 1 0 3 4 2zM-932 -742l10 2 11 0 7 1-17 11-21 0 6 4-4 4-12 0-1-5-2-3-1-9 8 0-3-3 6-1zM-974 -696l11 3 6 6-7 2-11 0-8-3-11-1-1-2 10-2 2-5 5-1zM-1145 -726l10-1 3-3 12 1 7 2-6 3 8 0 9-3-5-3 7 0 13 5 5 7 3 2 6-3-4-2-5-10 2-2 9 1 1-1 12 3 4 2 2 4 8 8-2 5 6 3 9 3 1-2 14 6 6 1 1 3-7 0-6-1-4 2-8-1 3 5 7-3 4 1 1 4-10 2-22-1 1-2-13-1-4-2-7 4-10 1-5 1-24 3-18 0-5-3-1-4-19-1-9-1-6-4 0-3 25-2 20 1 10-1-5-1-17-3-22 1-16 0-8-4 5-1 20-3 3-1-21 1-5 0 5-3-12 0 0-3 7-3-3-1 12-5 27-5 4 1 1 4zM-1197 -741l6 1 6-2 13 0 17 6 1 2-11 1-25 6-4 3-8 2-4 7-11 1-11 3-6-1-6-5-13-3-5 0 8-6 2-5 10-7-5-2-4-3 30-2 21 3zM-1022 -760l-4 2-7 0 3-1-8 0-5-3 12-1 5 0zM-555 -515l-5 2 2 3-9 9-1 5 6-5 7 1-5 3-1 2 9 0 0 3 7-3 1 2 4-1 4 3-6 3 5 1-4 3 10-3 0 3-5 2-3 4 3 1 3-3 4-1-3 4 4-1 1 3-4 8-5 0 0-4-6 2 3-5-3-5-4 5-3 0-4 5-5 0 9-7-5-1-5 2 0-3-11 2-13-1-8 1-2-4 10-5-4-1 3-5 4-1 0-3 7-12 6-6 7-3zM158 -686l5-3 2 3-6 2-16 2 3-2 8-2 1-4 4-3zM-449 -821l-19-2-5-4 9 0 16 3zM-300 -836l15 2 26 1-3 1-39 0-19 1 0 1 16-1 34 0 19-1 6 3 20 1 10 2-10 2-14 1-57 1-2 2 20 0 27 0 8 3 7 0 5-3 18-1 1 5-5 3-14 4 12-1 11-3 8-3 8 0 0 1 17 1 11-3 8-1 19 0 13 1 10 2-21 5-10 0 0 2-23 2 9 2-10 2-12 0-13-1-8 3 1 2 8 1-1 4 3 1-6 1-4 3-10 1 1 1-7 8 1 1 7-2 14 2-12 1 5 2 9 2 10 0-2 4-16-1-8 0-7 2-7-1-3 1 7 1 5 3 13 1 6 4 1 4-4 2-7-1-5 2 4 4 2-3 4 0 8 5-2 2-17 2-12-2 3 3 16 2-1 3-10 1-7 1-8 0-12-5-6 3-20 4 22-3 7 0 19 5-1 5-2 3-18-4-5-5-21 3 3 0 16-2 1 5 27 7-5 2 7 0 3 10-9 0 0-4-3 5-6-1-7-1-6-6-13-4-11 0-1 1 13 1 1 2-10 2-16 0 2 3-9 2 10 1 13-1 2 1-11 3 21-3 18 3 14 0-7 3-8 1 1 1-18 6-10 3-27 4-7 0-7 2-8 0-9-3 1 4-10 4-9 9-11 5-7-2 3 3-8 3-7-1-7 3-2-1 7-6-5 0-8 7-16 1 6 2-7 3-8-1 9 6-6 3 3 5-5 2-1 2-10 6-8 0 7 1-1 9-4 9-6 4 2 3-10 3-4-2-9-2 0-2-6-2 2-6-11 4-13-1-7-4-5-6 6-2-8 1 0-2-7-3-1-3-11-8 0-4 10-2 1-1-12 2 4-5 11-1-6-1-7 2-5 4-4-13-9-1 1-4-3 0 13-5 3-2-11 5-7 0 0-2 6-4-9-3 1-3 11-3 15 1 2-2-8 1-5-1-14 3 5-7 16 1 4-2-10 1-12-1 4-3 7-1 7 2 4-2 5-10 4-3-20-1-5-1-12-2-5-3 3-1 14 0 13 4 8 0-6-2 0-3-5-1 4-1-16-1 3-3 7-1-7-1-7 1-1-3-5 2 0 2-7 1-9-2 3-5-3-4 8-1 1-3-10-2 4-2-8-3 2-3-8-3 4-3-15-5-8-4 1-3-29-5-20-1-6 1-3-1-12 2-4-1-12 0 4 2-15-1-12-2 0-1 12-3-11 0-11-1-7-2 2-2 19 0 4-1 17-1 5 1 1-3-4-1-13 2-6-1-8 1-12-2-15-2-7-3 4-3 34-4 16-2 14 0 6-2 9-8-13 1-13-1-1-2 6-2 10-2 11-3 6-1 8 2 1-3 16 1 3-3-1-3 4-2 9 0 30 4-24-5 6-1 40-3 7 1 4 2 0 4 6-2 0-4 2 0 19 4 14 0-12-3-3-3 21 1 23 3 13 3 8 0-1-3 4-3-4-1-10-2 5-1 24 1 8 0 5-1-34-1-13 0-1-2 8 1 22-3 19 2 9-2 15 1 6 2 3-2-7-2 9-1 48-1zM-1800 165l3600 0zM-1409 179l1-1 1 1-1 1zM-1371 183l1-1 1 1-1 1zM-1409 182l1-1 1 1-1 1zM-1426 161l1-1 1 1-1 1zM-1519 114l1-1 1 1-1 1zM-789 336l1-1 1 1-1 1z";
+
+/* ---------- EL VIENTO DE CADA UNO, DIBUJADO ----------
+   Dos vistas: la escala (abajo la calma, arriba el mejor viento) y la carta (dónde va
+   cada uno). El dorado es siempre quien mira; los demás, en marfil. Las líneas que se
+   mueven van en su propio lienzo, entre el fondo y los barcos. */
+/* Por dónde se va: la mar de cada tramo. Las millas están en la escala de una vuelta de
+   3.500; si VUELTA cambia, se ajustan solas. La tercera es para decir «vas por…». */
+const ZONAS=[[0,"Guadalquivir","el Guadalquivir"],[5,"Golfo de Cádiz","el golfo de Cádiz"],[45,"Canarias"],[125,"Cabo Verde"],[194,"Sierra Leona"],[250,"El ecuador","el ecuador"],[328,"Costa de Brasil","la costa de Brasil"],[538,"Sur de Brasil","el sur de Brasil"],[613,"Patagonia","la Patagonia"],[733,"Estrecho de Magallanes","el estrecho de Magallanes"],[774,"Pacífico Sur","el Pacífico Sur"],[1300,"Pacífico central","el Pacífico central"],[1663,"Pacífico Norte","el Pacífico Norte"],[1808,"Mar de Filipinas","el mar de Filipinas"],[1926,"Filipinas"],[1988,"Borneo"],[2075,"Molucas","las Molucas"],[2175,"Timor"],[2219,"Océano Índico","el océano Índico"],[2750,"Buena Esperanza","el cabo de Buena Esperanza"],[2888,"Atlántico Sur","el Atlántico Sur"],[3175,"Cabo Verde"],[3300,"Azores","las Azores"],[3438,"Golfo de Cádiz","el golfo de Cádiz"],[3495,"Guadalquivir","el Guadalquivir"]];
+const zona=mi=>{const r=(Math.max(0,mi)%VUELTA)*3500/VUELTA;let z=ZONAS[0];for(const x of ZONAS)if(r>=x[0])z=x;return z;};
+const zonaDe=mi=>zona(mi)[1], zonaCon=mi=>zona(mi)[2]||zona(mi)[1];
+/* Colores: de la calma (oscuro) al mejor viento (claro). */
+const mezcla=(T,w)=>{let i=0;while(i<T.length-2&&w>T[i+1][0])i++;const a=T[i],b=T[i+1],k=Math.max(0,Math.min(1,(w-a[0])/(b[0]-a[0])));return "rgb("+[1,2,3].map(j=>Math.round(a[j]+(b[j]-a[j])*k)).join(",")+")";};
+const tono=w=>mezcla([[0,58,95,125],[5,84,134,171],[10,128,176,206],[15,190,214,228],[20,240,240,232]],w);
+const franja=w=>mezcla([[0,9,20,32],[2.5,11,27,42],[7.5,14,40,61],[12.5,20,60,87],[17.5,33,88,119],[22.5,48,106,139],[30,56,116,150]],w);
+/* La brisa. «campo» da, en cada punto, los nudos y el rumbo; «gr», lo largas y gruesas
+   que son las líneas. La velocidad y la cantidad, las que eligió Javi. Se para sola al
+   salir de la pantalla y queda quieta si el móvil pide menos movimiento. */
+let AIRE=null;
+const LINEAS=70*Math.pow(589/79,.4), PRISA=Math.pow(3.4,.3);
+function brisa(cv,W,H,campo,gr){
+  const a=cv.getContext("2d"),P=[],n=Math.round(LINEAS*W*H/(361*330)),largo=2*Math.round(28/Math.pow(PRISA,.55)*(1+(gr-1)*.9));
+  const nace=(p,ya)=>{p.x=Math.random()*W;p.y=Math.random()*H;p.l=[];p.T=200+Math.random()*200;p.t=0;p.e=ya?Math.random()*p.T:0;return p;};
+  const paso=(p,dt)=>{
+    p.t+=dt;const c=campo(p.x,p.y),v=(.09+c[0]*.0125)*PRISA*dt;
+    p.x+=c[1]*v;p.y+=c[2]*v;p.w=c[0];p.s=(p.s||0)+dt;
+    if(p.s>=4){p.s=0;p.l.push(p.x,p.y);if(p.l.length>largo)p.l.splice(0,2);}
+    if(p.t>p.T||p.x<-30||p.y<-30||p.x>W+30||p.y>H+30)nace(p);
+  };
+  const pinta=()=>{
+    a.clearRect(0,0,W,H);a.lineCap="butt";a.lineJoin="round";
+    for(const p of P){
+      const m=p.l.length/2;if(m<3)continue;
+      const vida=Math.min(1,p.t/60,(p.T-p.t)/70);if(vida<=0)continue;
+      a.strokeStyle=tono(p.w);a.lineWidth=(1.15+.03*p.w)*.92*gr;
+      for(let c=0;c<8;c++){                                 // cada línea se apaga hacia la cola
+        const i=Math.floor((m-1)*c/8),j=Math.floor((m-1)*(c+1)/8);if(j<=i)continue;
+        a.globalAlpha=.66*vida*(c+1)/8;a.beginPath();a.moveTo(p.l[2*i],p.l[2*i+1]);
+        for(let q=i+1;q<=j;q++)a.lineTo(p.l[2*q],p.l[2*q+1]);
+        a.stroke();
+      }
+    }
+    a.globalAlpha=1;
+  };
+  for(let i=0;i<n;i++){const p=nace({},true);for(let k=0;k<p.e;k++)paso(p,1);P.push(p);}
+  pinta();
+  if(AIRE)cancelAnimationFrame(AIRE.raf);
+  const yo=AIRE={raf:0,P:P};
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  let t0=0;
+  const bucle=t=>{
+    if(AIRE!==yo||!cv.isConnected)return;
+    const dt=t0?Math.min(3,(t-t0)/16.7):1;t0=t;
+    if(!document.hidden){for(const p of P)paso(p,dt);pinta();}
+    yo.raf=requestAnimationFrame(bucle);
+  };
+  yo.raf=requestAnimationFrame(bucle);
+}
+/* Tres lienzos, uno encima de otro: fondo, viento y barcos. */
+function lienzos(caja,W,H){
+  const D=Math.min(3,window.devicePixelRatio||1);
+  caja.style.height=H+"px";caja.innerHTML="<canvas></canvas><canvas></canvas><canvas></canvas>";bAncho=W;
+  return [...caja.querySelectorAll("canvas")].map(c=>{c.width=Math.round(W*D);c.height=Math.round(H*D);c.getContext("2d").setTransform(D,0,0,D,0,0);return c;});
+}
+/* El barco visto desde arriba, con la proa al rumbo. */
+function casco(g,x,y,rumbo,k,yo){
+  g.save();g.translate(x,y);g.rotate(rumbo);g.scale(k,k);
+  g.beginPath();g.moveTo(0,-10);g.bezierCurveTo(4.6,-5,5,3,3.2,8);g.lineTo(-3.2,8);g.bezierCurveTo(-5,3,-4.6,-5,0,-10);g.closePath();
+  g.fillStyle=yo?"#C9A063":"#EFE7D6";g.strokeStyle="#0a1826";g.lineWidth=1.8;g.stroke();g.fill();g.restore();
+}
+/* --- La escala ---
+   La calma abajo y el mejor viento arriba, en arcos. Cada persona tiene su calle, por
+   orden; la estela son sus últimos 7 días y la raya dorada, tu altura. Caben doce: si
+   sois más, salen las once primeras y tú. */
+function vientoEscala(caja,gente){
+  let L=gente.slice().sort((p,q)=>q.w-p.w);
+  if(L.length>12){const y=L.findIndex(g=>g.yo);L=L.filter((g,i)=>i<(y>11?11:12)||i===y);}
+  const W=caja.clientWidth,H=Math.round(W*.98),K=300*W/361,cx=W/2,y0=H-44,y1=62,cy=y0+K;
+  const [c0,ca,cb]=lienzos(caja,W,H),z=c0.getContext("2d"),b=cb.getContext("2d"),est=getComputedStyle(caja),F=est.fontFamily,DS=est.getPropertyValue("--disp")||"sans-serif";
+  const alto=w=>K+(y0-y1)*w/AJUSTE.tope, Y=(w,x)=>cy-Math.sqrt(Math.pow(alto(w),2)-Math.pow(x-cx,2));
+  const arco=(g,w)=>{let on=false;for(let x=-4;x<=W+4;x+=6){const y=Y(w,x);if(isNaN(y))continue;on?g.lineTo(x,y):g.moveTo(x,y);on=true;}};
+  z.fillStyle=franja(0);z.fillRect(0,0,W,H);
+  for(let w=0;w<AJUSTE.tope*1.6;w+=5){z.beginPath();z.rect(-4,-9,W+8,H+18);z.arc(cx,cy,alto(w),0,2*Math.PI,true);z.fillStyle=franja(w+2.5);z.fill("evenodd");}
+  b.lineJoin="round";b.textBaseline="middle";
+  for(let w=0;w<=AJUSTE.tope;w+=5){b.beginPath();arco(b,w);b.strokeStyle="rgba(200,220,236,.22)";b.lineWidth=1;b.stroke();}
+  const yo=L.find(g=>g.yo);
+  if(yo){b.beginPath();arco(b,yo.w);b.setLineDash([7,6]);b.strokeStyle="#E3BE7F";b.lineWidth=2;b.stroke();b.setLineDash([]);}
+  /* los nudos de cada arco, y qué es bueno y qué no */
+  const texto=(t,x,y,color,borde)=>{b.lineWidth=4;b.strokeStyle="rgba(10,22,35,"+(borde||.85)+")";b.strokeText(t,x,y);b.fillStyle=color;b.fillText(t,x,y);};
+  b.font="600 13px "+F;b.textAlign="left";
+  for(let w=5;w<=AJUSTE.tope;w+=5){const y=Y(w,14);if(!(y>=12))continue;texto(w===5?"5 nudos":String(w),8,y,"#d6e4ef",.8);}
+  b.font="600 15px "+DS;b.textAlign="center";b.fillStyle="#7f9cb4";b.fillText("calma",cx,Math.min(H-11,Y(0,cx)+16));
+  {const X=W-58;b.save();b.translate(X,(Y(15,X)+Y(20,X))/2);b.rotate(Math.atan2(X-cx,alto(17.5)));b.fillStyle="#d9e8f2";b.fillText("óptimo",0,0);b.restore();}
+  /* barcos: estela, casco y nudos */
+  const mucha=L.length>7,iz=34,calle=(W-iz-8)/L.length,ancho=Math.min(44,calle*.62),puesto=[],T=[];
+  L.forEach(function(g,i){
+    const x0=iz+calle*(i+.5)+ancho*.32,x=cx+(x0-cx)*Math.min(1,.72*alto(g.w)/(W/2-18));
+    const P=[6,5,4,3,2,1,0].map(q=>{const X=x-ancho*q/6;return [X,Y(airea(g.v,q),X)];}),en=q=>P[Math.max(0,Math.min(6,q))],E=[];
+    for(let q=0;q<6;q++)for(let f=0;f<6;f++){const t=f/6,A=en(q-1),B=en(q),Z=en(q+1),N=en(q+2);E.push([0,1].map(o=>.5*(2*B[o]+(Z[o]-A[o])*t+(2*A[o]-5*B[o]+4*Z[o]-N[o])*t*t+(3*B[o]-A[o]-3*Z[o]+N[o])*t*t*t)));}
+    E.push(P[6]);b.lineCap="butt";
+    if(!mucha||g.yo)for(let q=1;q<E.length;q++){b.beginPath();b.moveTo(E[q-1][0],E[q-1][1]);b.lineTo(E[q][0],E[q][1]);b.globalAlpha=.15+.7*q/E.length;b.strokeStyle=g.yo?"#E3BE7F":"#EFE7D6";b.lineWidth=g.yo?3:2.2;b.stroke();}
+    b.globalAlpha=1;
+    const X=P[6][0],YY=P[6][1],giro=mucha?0:Math.max(-.6,Math.min(.6,Math.atan2(P[6][1]-P[5][1],P[6][0]-P[5][0])*.6));
+    casco(b,X,YY,giro+Math.PI/2,(g.yo?1.35:1.1)*(mucha?.8:1),g.yo);
+    b.textAlign="center";b.font="600 "+(mucha?17:21)+"px "+DS;texto(String(Math.round(g.w)),X,YY-23,g.yo?"#F0CD93":"#fff");
+    puesto.push([X-11,YY-34,X+11,YY+9]);T.push([g,X,YY]);
+  });
+  /* nombres: debajo si caben; si no, algo más lejos y con un hilo hasta su barco */
+  b.font="600 "+(mucha?13:14)+"px "+F;
+  for(const [g,X,Yb] of T){
+    const nom=corta(b,g.n,W*.3),a=b.measureText(nom).width/2,x=Math.max(iz-4+a,Math.min(W-6-a,X));
+    for(const d of [21,37,-44,53,-60,69,85]){
+      const y=Yb+d,C=[x-a-2,y-7,x+a+2,y+7];
+      if(y<9||y>H-8||(d!==85&&puesto.some(q=>C[0]<q[2]&&C[2]>q[0]&&C[1]<q[3]&&C[3]>q[1])))continue;
+      puesto.push(C);
+      if(d>25||d<0){b.beginPath();b.moveTo(X,d>0?Yb+8:Yb-33);b.lineTo(x,d>0?y-8:y+8);b.lineWidth=1;b.strokeStyle="rgba(214,228,239,.5)";b.stroke();}
+      texto(nom,x,y,g.yo?"#F0CD93":"#F4EEDF");break;
+    }
+  }
+  brisa(ca,W,H,function(x,y){const dx=x-cx,dy=y-cy,r=Math.hypot(dx,dy)||1,s=r-K;return [s<=0?0:Math.min(24,AJUSTE.tope*s/(y0-y1)),-dy/r,dx/r];},1.5);
+}
+/* Un apodo largo se recorta para que quepa. */
+function corta(g,t,max){if(g.measureText(t).width<=max)return t;let s=t;while(s.length>1&&g.measureText(s+"…").width>max)s=s.slice(0,-1);return s.trim()+"…";}
+/* --- La carta ---
+   Mercator, con el recuadro ajustado a donde están todos. Las islas que cruzan el
+   antimeridiano se desenrollan para que no quede una raya de lado a lado. */
+let PLANA=null,FINA=null;
+const merc=la=>Math.log(Math.tan(Math.PI/4+Math.max(-84,Math.min(84,la))*Math.PI/360))*180/Math.PI;
+const plano=(s,e)=>s.split("z").filter(Boolean).map(function(t){
+  const n=t.match(/-?\d+/g).map(Number);let x=n[0],y=n[1];const P=[[x/e,merc(-y/e)]];
+  for(let i=2;i<n.length;i+=2){x+=n[i];y+=n[i+1];let l=x/e;const a=P[P.length-1][0];while(l-a>180)l-=360;while(a-l>180)l+=360;P.push([l,merc(-y/e)]);}
+  return P;});
+/* Costa con más detalle para las primeras semanas, cuando todos van entre Sevilla y Cabo Verde. */
+const CERCA="M300 -4450l0 3350-1781 0 0-2-2 2-28 0 11-22-13 9-10 13 0-12-13-2-7-15 6-16-8 10-4-6 8-13 20-3-3-12-12 2 2 7-13-1-8-12 11-15 25 1 12-7 0 14 12 4-12-10 6-12-8 0-13 7-18-6-19 12-24 10-7-7-6 9 4-16 6-9 15-3-15-2-12 11-15 4-19-11-4-11 5-11-15 4-12-11-14-4-8-17 22-14 19 8 20-3 18-5 0-7-14 9-16 0-6 4-20-10-19 10-4-27 5-22-4-2-4-26 15-16 13 21 13 3 16-7 10-10 17 2 23-3-1-3-41 3-14 10-20-2-6-28-6-6 9-17-15 10-5-16 5-6 12 0-1-5 16-12-5-2-18 18-6-2-5 9-6-22-5-2-6-20-12-8-12-20-15-9-9 0-2 9-10-11 17-4 23-13 26-30 35-55-1-49 7-22 1-15 12-30 17-32 12-41 2-29-4-52-6-15-8-37-16-22-10-4-7-12 18-4 8-12-7-1-12 9 23-33-6-13 9-11-5-11 6-6-10-13-13-31-10-10-1 18-13-11-10-27-16-21-9 12 2 10-6 16-4-7 9-61 4-14 0-19 5-15 10-20 15-16 15-3 9-19 7-7 2-15 6-17 11-7 1-11-6 0 9-10 22-43 14-20-2-5-11 6 6-10 22-13 39-41 22-12 10-13 7-23-1-29 7-24 6-8 10-25 13-23 0-12 9-14 10-3 12-13 26-7 30-19 14-22 10-31 8-11 14-36 10-5 9-17 13-6 33-3 17-5 28-4 6-3 51-21 16-19 28-24 47-23 13-10 10-14 21-20 8-15 24-26 17-29 4-28-9-13-19-15 7-10-1-35 2-23-4-3 16-23 2-10 30-30 10-20-2-12 4-12-1-11 26-22 13-8 24-25 10-14 8 1 21-14 35-10 22-11 14-2 43-21 28-20 26-38 27-46 9-24 18-38 9-28 33-4 13-9 18 2-5 6 9 25 18 16 30 18 39 9 42-10 20 3 9-7 8 6 23 4 16-5 24-13 8 22 13 3 26 2 7-5 20 6 17 1 29-5 25-17 22-6 11-22 15-10 20-9 14 5 17-6 4-8 13-5 9 9 14 3 15-7 10-19 51-28 23-5 18-11 32-6 8 2 46-4 15 0 27-7 13 5 17-2 30-20 7 0 0-494-7 4-48 18-18 8-14 15-7 3-52 8-33 9-4 4-18 2-28 22 16 9-2 5-25 7-5 4-20 29-28 25-27 31-12 20 0 13 11 21 0 10 9 13 11 8 16 4 9 9-26 11-5 9-27 8-7 9-10 3 0 13-10 3-4 19-7 5-13 22 15 10-22 6-15-2-4 5-13-5-22 9-21 13-12 12-12 25-22 25-8 0-11-9-26 2-8 11-10 2-17-7-40 0-8 5-19-4-46-1-16 4-18-1-12 14-20 9-19-1-29 10-17 24-6-2-2 12-16 5-18-8-13-9-12-1-12-11-7-17 0-11-15-4-6-11 5-8-11-15-39-21-20-4-24 1-18 3-31 17-18-1-18-8-26 1-14-4-42 10 12-21 8-26-3-10 3-25-9-11 11-24-2-17-14-12 28 7-12-8-18-2-9 7-15 3 1-14-6-12 20-2 10-8-6-14-10 10 0 10-21 4-17-4-1-10 8-12-2-10 10-24-6-11 16-4 15-16 2-10 20-44-4-6 15-40 12-11-5-9-6 13 9-34-1-14-11-25 0-9-10-27 1-12-3-24 9-10 19-10-25 4 21-18-12 4-6-6 5-18-15 3-7 8-6-7 4-11 14-9-25-1 0-11-13 3-1-16 14-9 0-6 20-4-5-4 16-6 14 5 13-2 23-10 12 10 0-9-12-7 7-9 35-21 6 6 17-8 7 9 11-3 13 5 7 8 14 4 51-2 14 3 29-5 15 3 16-2 10-6 13 9 26 0 24 7 34 4 10 3 43 2 28-4 20-6 7 3 18-5 14 5-6 4 41 6 18-7 14-1 29 8 11 5 24 3 47-11 18-18 14-44 10-48zM-1605 -1112l0 7-14 1-1-7 12-10zM-1602 -1151l7-10 5 16-14 3zM-1617 -1187l18-3-5 15-12-6zM-2429 -1492l-9 10-14-8 3-9 15-5zM-2313 -1531l2 14-6 5-9-5 1-9zM-2268 -1611l-7 10-11 3-10-5 4-21 21 3zM-2407 -1661l4 5-20-4-9 12-10-18 6-2zM-2293 -1659l-6-23 7-4 4 17zM-2492 -1689l5 6-13 4-8-7 11-6zM-1793 -2785l5 2-10 19-15-6-4-6 11 0zM-1731 -2821l10 1 11 10-13 8-11-8zM161 -3909l1 6-21 14-1 6-18-6 14-19 18-4zM-2346 -1502l-4 10-18-2-9-10-2-13 5-16 23 22zM-2505 -1703l-14 10-11 1-6-15 24-12 15 9zM-1539 -2803l1 18-20 12-20-11-4-14 11-10 0-9 29 3zM-1643 -2815l-12 13-13 2-16-21-7-15 40-6 10-10 27-6 1 4-23 16zM-1397 -2874l13 3 0 30-9 17-28 8-9 9-20 0 26-13 9-22 12-17zM-1776 -2882l4 9-11 28-13-22-4-11 9-7zM-1348 -2924l6 3-6 21-23 9-7 7-8-2 3-14 6-7 23-7zM-1679 -3269l-19 4-16-5-10-8 4-9 13 6 15-3 23 8zM-2520 -3787l7 5-6 8-31 3-20-3-16-11 10-6 8 7 22 1zM300 -3932l-4-4-20-4 0-10-10-6-17 9-10-5-3-9 21-10 14-11 22-10 7-1z",CAJA=[-27,11,3,44.5];
+function cartaVientos(caja,gente){
+  if(!PLANA){PLANA=plano(COSTAS,10);FINA=plano(CERCA,100);}
+  const W=caja.clientWidth;
+  const B=gente.map(function(p){const r=p.mi%VUELTA,q=enRuta(r),a=enRuta(Math.max(0,r-5)),z=enRuta(Math.min(VUELTA,r+5));return {p:p,w:p.w,x:q[1],y:merc(q[0]),h:Math.atan2(-(merc(z[0])-merc(a[0])),z[1]-a[1])};});
+  /* el recuadro: todos dentro; quien va solo, entre su última escala y la siguiente */
+  const E=B.map(b=>[b.x,b.y]);if(B.length===1){const v=viaje(B[0].p.mi);for(const e of [v.ult,v.sig]){const q=RUTA[e.i];E.push([q[1],merc(q[0])]);}}
+  const xs=E.map(b=>b[0]),ys=E.map(b=>b[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),H0=Math.round(W*.76);
+  const k=Math.min((W-92)/Math.max(x1-x0,1),(H0-92)/Math.max(y1-y0,1),W/(B.length===1?45:11)),H=Math.min(H0,Math.round((merc(72)-merc(-60))*k));
+  const mx=(x0+x1)/2,my=Math.max(merc(-60)+H/2/k,Math.min(merc(72)-H/2/k,(y0+y1)/2)),X=x=>W/2+(x-mx)*k,Y=y=>H/2-(y-my)*k;
+  const [cf,cw,cv]=lienzos(caja,W,H),f=cf.getContext("2d"),g=cv.getContext("2d"),F=getComputedStyle(caja).fontFamily;
+  const dentro=mx-W/2/k>CAJA[0]&&mx+W/2/k<CAJA[2]&&my-H/2/k>merc(CAJA[1])&&my+H/2/k<merc(CAJA[3]),T=dentro?FINA:PLANA;
+  const borde=(a,b)=>dentro&&((a[0]===b[0]&&(a[0]===CAJA[0]||a[0]===CAJA[2]))||a[1]===b[1]);     // el recorte de la costa fina no es costa
+  const mar=f.createLinearGradient(0,0,0,H);mar.addColorStop(0,"#122b42");mar.addColorStop(1,"#0d2033");f.fillStyle=mar;f.fillRect(0,0,W,H);
+  const paso=k<3?30:k<9?10:5;f.beginPath();
+  for(let l=-420;l<=60;l+=paso){const x=X(l);if(x>0&&x<W){f.moveTo(x,0);f.lineTo(x,H);}}
+  for(let l=-75;l<=75;l+=paso){const y=Y(merc(l));if(y>0&&y<H){f.moveTo(0,y);f.lineTo(W,y);}}
+  f.strokeStyle="rgba(150,184,210,.13)";f.lineWidth=1;f.stroke();
+  for(const o of dentro?[0]:[360,0,-360,-720]){
+    g.beginPath();for(const P of T){P.forEach((q,i)=>i?g.lineTo(X(q[0]+o),Y(q[1])):g.moveTo(X(q[0]+o),Y(q[1])));g.closePath();}
+    g.fillStyle="#2b5170";g.fill("evenodd");
+    g.beginPath();for(const P of T)for(let i=0;i<P.length;i++){const q=P[i],a=P[(i+1)%P.length];if(borde(q,a))continue;g.moveTo(X(q[0]+o),Y(q[1]));g.lineTo(X(a[0]+o),Y(a[1]));}
+    g.strokeStyle="#6593b6";g.lineWidth=.9;g.lineCap="round";g.stroke();
+  }
+  g.beginPath();for(let m=0;m<=VUELTA;m+=4){const q=enRuta(m),x=X(q[1]),y=Y(merc(q[0]));m?g.lineTo(x,y):g.moveTo(x,y);}
+  g.setLineDash([1.5,6.5]);g.lineCap="round";g.lineWidth=2;g.strokeStyle="rgba(196,217,232,.62)";g.stroke();g.setLineDash([]);
+  const caj=[];B.forEach(b=>{b.px=X(b.x);b.py=Y(b.y);caj.push([b.px-11,b.py-11,b.px+11,b.py+11]);});
+  B.sort((a,b)=>(a.p.yo?1:0)-(b.p.yo?1:0)).forEach(b=>casco(g,b.px,b.py,b.h+Math.PI/2,b.p.yo?1.25:1,b.p.yo));
+  g.textBaseline="middle";g.textAlign="left";g.lineJoin="round";g.font="600 14.5px "+F;
+  B.sort((a,b)=>(b.p.yo?99:b.w)-(a.p.yo?99:a.w));
+  for(const b of B){
+    const n=corta(g,b.p.n,W*.34),an=g.measureText(n).width,x=b.px,y=b.py;
+    for(const [u,q] of [[x+15,y],[x-15-an,y],[x-an/2,y+22],[x-an/2,y-22],[x+12,y+20],[x-12-an,y+20],[x+12,y-20],[x-12-an,y-20],[x-an/2,y+36],[x-an/2,y-36]]){
+      if(u<6||u+an>W-6||q<11||q>H-11||caj.some(c=>u-2<c[2]&&u+an+2>c[0]&&q-9<c[3]&&q+9>c[1]))continue;
+      caj.push([u-2,q-9,u+an+2,q+9]);g.lineWidth=4;g.strokeStyle="rgba(10,24,38,.9)";g.strokeText(n,u,q);g.fillStyle=b.p.yo?"#E6C690":"#F4EEDF";g.fillText(n,u,q);break;
+    }
+  }
+  /* El rumbo del viento es el de verdad, en media: alisios, vientos del oeste y los cinco
+     anticiclones. La fuerza, la de quien está cerca. */
+  const inv=y=>(2*Math.atan(Math.exp(y*Math.PI/180))-Math.PI/2)*180/Math.PI,Q=8,nx=Math.ceil(W/Q)+1,ny=Math.ceil(H/Q)+1,C=[];
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+    const x=i*Q,y=j*Q,lo=mx+(x-W/2)/k,la=inv(my-(y-H/2)/k),q=Math.abs(la),e=(c,s)=>Math.exp(-Math.pow((q-c)/s,2));
+    let u=.9*(e(50,14)-e(11,12)),n=-Math.sign(la)*.35*e(11,12);
+    for(const [a0,o0,s] of [[33,-35,1],[36,-150,1],[-28,-8,-1],[-28,-95,-1],[-30,75,-1]]){
+      let dl=(lo-o0)%360;if(dl>180)dl-=360;if(dl<-180)dl+=360;
+      const dx=dl*Math.cos(la*Math.PI/180),dy=la-a0,d=Math.hypot(dx,dy),z=1.5*Math.exp(-d*d/784)/12;
+      u+=s*dy*z+dx*z*.25;n+=-s*dx*z+dy*z*.25;
+    }
+    const m=Math.hypot(u,n)||1;let S1=1/22500,w=9/22500;
+    for(const b of B){const p=1/(Math.pow(b.px-x,2)+Math.pow(b.py-y,2)+500);S1+=p;w+=p*b.w;}
+    C.push([w/S1,u/m,-n/m]);
+  }
+  brisa(cw,W,H,(x,y)=>C[Math.min(ny-1,Math.max(0,Math.round(y/Q)))*nx+Math.min(nx-1,Math.max(0,Math.round(x/Q)))],1);
 }
 
 /* ---------- MANUAL ----------
@@ -894,7 +1677,6 @@ function helpView(){
   const pl=[ENTRY_GAP.d1,LV.d1.gap,LV.d2.gap,LV.w1.gap,LV.w2.gap,LV.m1.gap];      // 2,2,7,7,30,30
   const meses=Math.round(pl.reduce((a,b)=>a+b,0)/30*2)/2;                          // 2,5
   const p1=CREDIT.w1,p2=CREDIT.m1-CREDIT.w1,p3=CREDIT.done-CREDIT.m1;             // 1,3,10
-  const pts=n=>n+(n===1?" punto":" puntos");
   app.innerHTML=topBack()+`<div class="man">
   <h2 style="margin-top:6px">Cómo funciona</h2>
   <p class="sub" style="margin-bottom:16px">TAVI te enseña vocabulario con fichas y te lo vuelve a preguntar justo cuando empiezas a olvidarlo. Cada ficha es un significado: una palabra con tres significados son tres fichas.</p>
@@ -904,7 +1686,7 @@ function helpView(){
     <p>Con <b>Empezar a estudiarla</b> pasa a tu tarjetero. Con <b>Más tarde</b> la dejas para otro día.</p></div>
   <div class="card"><p class="lvltxt">Paso 2</p><h3>Tarjetero · Aprendiendo</h3>
     <p>Aquí están las fichas que estás estudiando ahora.</p>
-    <ul><li><b>Entrenar</b> te las pregunta en orden aleatorio, las veces que quieras. No da puntos: es para practicar.</li>
+    <ul><li><b>Entrenar</b> te las pregunta en orden aleatorio, las veces que quieras. No da millas, pero sí viento.</li>
     <li><b>🧠 Asociación</b> te cuenta una escena para que la palabra se te quede.</li>
     <li><b>★</b> marca tus palabras del día: se quedan arriba y resaltadas.</li>
     <li>Cuando te la sepas, pulsa <b>Ya me la sé</b>. La ficha sale del tarjetero y empieza su travesía.</li></ul></div>
@@ -916,21 +1698,33 @@ function helpView(){
     <li><b>No la sabía</b>: eliges entre repetirla en el mismo nivel o retroceder para volver a estudiarla.</li>
     <li><b>Deshacer</b> corrige un toque equivocado.</li></ul>
     <p>Entre una comprobación y la siguiente la ficha está <b>En travesía</b>: no se puede repasar antes de tiempo.</p></div>
-  <div class="card"><p class="lvltxt">Marcador</p><h3>Puntos</h3>
-    <p>Solo puntúa lo que aguanta en el tiempo:</p>
-    <ul><li><b>${pts(p1)}</b> al superar las dos comprobaciones de «1 día».</li>
-    <li><b>${pts(p2)}</b> al superar las de «1 semana».</li>
-    <li><b>${pts(p3)}</b> al superar las de «1 mes».</li></ul>
-    <p>Son ${CREDIT.done} por ficha dominada, y esos ya no se pierden. Entre 6 y 12 meses después TAVI te la vuelve a preguntar: si la recuerdas, ${pts(REV_PTS)} más.</p>
-    <p>Si retrocedes una ficha antes de dominarla, pierdes sus puntos hasta que vuelvas a superarla.</p></div>
+  <div class="card"><p class="lvltxt">Avance</p><h3>Millas</h3>
+    <p>Dicen por dónde vas en la vuelta al mundo. Las ganas cuando una palabra aguanta en el tiempo:</p>
+    <ul><li><b>${nMillas(p1)}</b> al superar las dos comprobaciones de «1 día».</li>
+    <li><b>${nMillas(p2)}</b> al superar las de «1 semana».</li>
+    <li><b>${nMillas(p3)}</b> al superar las de «1 mes».</li></ul>
+    <p>Son ${CREDIT.done} por ficha dominada, y esas ya no se pierden. Entre 6 y 12 meses después TAVI te la vuelve a preguntar: si la recuerdas, ${nMillas(REV_PTS)} más.</p>
+    <p>El <b>viento</b> también empuja: 2 millas al día por cada 5 nudos.</p>
+    <p>Si retrocedes una ficha antes de dominarla, pierdes sus millas hasta que vuelvas a superarla.</p></div>
+  <div class="card"><p class="lvltxt">Esfuerzo</p><h3>Viento</h3>
+    <p>Es lo que has trabajado en los últimos 7 días, en nudos. Con ${RETOS.map(x=>x[0]).join(", ").replace(/, (\d+)$/," y $1")} tarjetas al día tienes ${RETOS.map(x=>nudosReto(x[0])).join(", ").replace(/, (\d+)$/," y $1")} nudos.</p>
+    <ul><li>Una tarjeta cuenta si la tienes <b>dos segundos</b> delante antes de mirar. Da igual contestar que la sabías o que no.</li>
+    <li>La primera vez que ves una palabra en el día es la que más suma. Desde la cuarta, nada: mejor dejarla para otro día.</li>
+    <li>Cumplir tu <b>reto</b> suma un poco. Lo eliges tocando el aro: subirlo vale al momento; bajarlo, desde mañana.</li>
+    <li>Los días seguidos suman, cada uno algo más que el anterior.</li></ul></div>
   <div class="card"><p class="lvltxt">Constancia</p><h3>Racha y actividad</h3>
     <ul><li><b>Racha</b>: días seguidos en los que has estudiado algo, sea repasar, entrenar o añadir palabras.</li>
-    <li><b>Tarjetas vistas</b>: cuántas respuestas has destapado, en Entrenar o en Repasar hoy, la supieras o no. Está en Progreso.</li>
+    <li><b>Comodín</b>: a los ${AJUSTE.comodin} días seguidos ganas uno, el flotador que sale en la casilla de la racha. Si un día fallas, se gasta solo y la racha sigue. Solo se guarda uno.</li>
     <li><b>% de los días</b>: qué parte de los días estudias. En Progreso puedes ponerlo a cero con «Contar desde hoy».</li>
-    ${mActivo()?"<li><b>Grupo</b>: opcional. Toca la casilla de la racha, únete al Grupo TAVI o a otro con su código, y veis el ritmo, la racha, los puntos y la travesía de cada uno. Puedes estar en varios grupos a la vez, invitar a más gente y cambiar tu apodo.</li>":""}</ul></div>
+    ${mActivo()?"<li><b>Grupo</b>: opcional. Toca la casilla de la racha, únete al Grupo TAVI o a otro con su código, y veis el viento y la travesía de cada uno. Puedes estar en varios grupos a la vez, invitar a más gente y cambiar tu apodo.</li>":""}</ul></div>
+  <div class="card"><p class="lvltxt">Lo que dicen los estudios</p><h3>Consejos</h3>
+    ${Object.keys(AVISOS).map(k=>'<button class="consejo" onclick="avisoHoja(\''+k+'\',1)"><span>'+AVISOS[k].c+'</span><i>›</i></button>').join("")}</div>
   <div class="card"><p class="lvltxt">Importante</p><h3>Tus datos</h3>
-    <p>${mActivo()?"Todo se guarda en tu móvil y nadie más ve lo que estudias. La única excepción es el <b>marcador del grupo</b>, y solo si te unes: entonces se envían tu apodo, tus días de estudio, tu ritmo, tu racha, tus puntos y cuántas fichas tienes en cada fase. Nunca qué palabras son.":"Todo se guarda en tu móvil. No hay cuentas ni servidor: nadie más ve lo que estudias."}</p>
-    <p>Por eso, antes de cambiar de móvil o de borrar la app, entra en <b>Datos y copia</b> y pulsa <b>Descargar copia</b>. Con <b>Restaurar copia completa</b> lo recuperas todo.</p></div>
+    ${COPIA_EN_NUBE&&mActivo()?`<p>Todo se guarda en tu móvil. Solo salen de él dos cosas, y las dos las decides tú:</p>
+    <ul><li><b>Copia automática</b>: tus fichas, millas y días, para recuperarlos si borras la app o cambias de móvil. Solo se abre con tu código: guárdalo. Se activa en <b>Datos y copia</b>.</li>
+    <li><b>Marcador del grupo</b>: tu apodo, tus días de estudio, tu viento, tu racha, tus millas y cuántas fichas tienes en cada fase. Nunca qué palabras son.</li></ul>
+    <p>Sin la copia automática, borrar el icono borra también el progreso. Si no la usas, antes entra en <b>Datos y copia</b> y pulsa <b>Descargar copia</b>. Con <b>Restaurar copia completa</b> lo recuperas todo.</p>`:`<p>${mActivo()?"Todo se guarda en tu móvil y nadie más ve lo que estudias. La única excepción es el <b>marcador del grupo</b>, y solo si te unes: entonces se envían tu apodo, tus días de estudio, tu viento, tu racha, tus millas y cuántas fichas tienes en cada fase. Nunca qué palabras son.":"Todo se guarda en tu móvil. No hay cuentas ni servidor: nadie más ve lo que estudias."}</p>
+    <p>Por eso, antes de cambiar de móvil o de borrar la app, entra en <b>Datos y copia</b> y pulsa <b>Descargar copia</b>. Con <b>Restaurar copia completa</b> lo recuperas todo.</p>`}</div>
   <div class="card"><p class="lvltxt">En el móvil</p><h3>Instalarla</h3>
     <ul><li><b>iPhone</b>: ábrela en Safari, pulsa Compartir y elige «Añadir a pantalla de inicio».</li>
     <li><b>Android</b>: ábrela en Chrome, abre el menú ⋮ y elige «Añadir a pantalla de inicio» y después «Instalar».</li></ul>
@@ -961,7 +1755,8 @@ function weekText(){
   const L=["TAVI · "+(S.nombre?S.nombre+" · ":"")+rango,
     w.dias.map(x=>x.on?"🟩":"⬜").join("")+" "+w.act+"/7 días",
     "🔥 Racha: "+S.streak+(S.streak===1?" día":" días"),
-    "⭐ "+w.p+(w.p===1?" punto":" puntos")+" esta semana · "+S.pts+" en total"];
+    "💨 Viento: "+nNudos(Math.round(vientoAhora())),
+    "⛵ "+nMillas(w.p+millasViento(w.dias[0].k))+" esta semana · "+millas()+" en total"];
   if(w.d)L.push("🏅 "+w.d+(w.d===1?" dominada":" dominadas"));
   const url=(typeof location!=="undefined"&&/^https?:$/.test(location.protocol))
     ?location.origin+location.pathname.replace(/index\.html$/,""):"";
@@ -1009,7 +1804,8 @@ function copyWeek(){
 /* ---------- MARCADOR DEL GRUPO (opcional, apagado por defecto) ----------
    Para picarse sin mandar nada a mano. Quien se une envía desde su móvil,
    cuando estudia y hay conexión, SOLO esto: apodo, qué días de los últimos 7
-   ha estudiado, racha, puntos totales y la fecha. Ni fichas ni historial.
+   ha estudiado, su viento de los últimos 14, racha, millas y la fecha. Ni fichas ni
+   qué se ha estudiado.
    · Unirse es una decisión de cada móvil: el estado va en MK, aparte de KEY,
      así que restaurar una copia en otro teléfono NO se pone a compartir sola.
    · Cada móvil tiene una identidad anónima (sin correo ni contraseña) y las
@@ -1043,23 +1839,26 @@ mLoad();
 
 /* El código del grupo: solo minúsculas y cifras, para que no haya dudas al dictarlo. */
 const grupoLimpio=v=>String(v||"").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"").slice(0,24);
-/* Mi fila: lo mismo que enseña «Mi semana», ni una cifra más. */
+/* Mi fila: solo números, y el apodo. */
+const V_DIAS=14;                                           // para tu viento de cada uno de los últimos 7 días hacen falta 14
 function miFila(){
   const w=weekData();
   const n=st=>S.cards.filter(c=>st.includes(c.st)).length,a=activity(),ac=acierto30(),vg=vistasGlobal();
   const dias=Object.keys(S.hist||{}).sort();   // mismo arranque que usa activity()
+  const v=diasAtras(),aire={};for(let i=0;i<V_DIAS;i++)aire["h"+i]=Math.round((v[i]||0)*10);     // h0 es hoy; en décimas de nudo
   const desde=a?parseInt(((S.actFrom&&(!dias.length||S.actFrom>dias[0]))?S.actFrom:dias[0]).replace(/-/g,""),10):0;
-  return {n:S.nombre||"",d:w.dias.map(x=>x.on?"1":"0").join(""),f:today(),r:streakCount(),t:S.pts,m:puntosMes(),v:vistas7(),
+  return {n:S.nombre||"",d:w.dias.map(x=>x.on?"1":"0").join(""),f:today(),r:streakCount(),t:millas(),m:millasMes(),v:vistas7(),
     /* la ficha: solo números. De la travesía, cuántas fichas hay en cada fase, nunca cuáles. */
-    x:{ap:n(["learning"]),t1:n(["d1","d2"]),t7:n(["w1","w2"]),t30:n(["m1","m2"]),tr:S.cards.filter(c=>c.st==="done"&&c.due).length,
-       dm:n(["done"]),pe:n(["pending"]),ps:w.p>0?w.p:0,vh:vistasDe(today()),du:dueCards().length,
-       ac:a?a.activos:0,at:a?a.total:0,ad:desde,rm:rachaRecord(),ok:ac.o,ko:ac.k,vt:vg.t,vd:vg.d}};
+    x:Object.assign({ap:n(["learning"]),t1:n(["d1","d2"]),t7:n(["w1","w2"]),t30:n(["m1","m2"]),tr:S.cards.filter(c=>c.st==="done"&&c.due).length,
+       dm:n(["done"]),pe:n(["pending"]),ps:Math.max(0,w.p+millasViento(w.dias[0].k)),vh:vistasDe(today()),du:dueCards().length,
+       ac:a?a.activos:0,at:a?a.total:0,ad:desde,rm:rachaRecord(),ok:ac.o,ko:ac.k,vt:vg.t,vd:vg.d,
+       wd:v.length,wm:v.length?Math.round(v.reduce((s,x)=>s+x,0)/v.length*10):0},aire)};
 }
 const mDia=f=>new Date(f+"T12:00:00").getTime();
 const filaValida=x=>!!x&&typeof x.n==="string"&&x.n.length>0&&x.n.length<=24&&/^[01]{7}$/.test(x.d)
   &&typeof x.f==="string"&&/^\d{4}-\d\d-\d\d$/.test(x.f)&&!isNaN(mDia(x.f))
   &&[x.r,x.t,x.m,x.v].every(z=>Number.isFinite(z)&&z>=0);
-const X_CLAVES=["ap","t1","t7","t30","tr","dm","pe","ps","vh","du","ac","at","ad","rm","ok","ko","vt","vd"];
+const X_CLAVES=["ap","t1","t7","t30","tr","dm","pe","ps","vh","du","ac","at","ad","rm","ok","ko","vt","vd","wd","wm"].concat(Array.from({length:V_DIAS},(_,i)=>"h"+i));
 /* De la ficha ajena solo se aceptan las cifras conocidas; lo demás se tira. */
 function xLimpio(x){
   if(!x||typeof x!=="object")return null;
@@ -1070,36 +1869,47 @@ function xLimpio(x){
 /* Cada fila cuenta SUS últimos 7 días, hasta el día en que se envió. Para comparar
    a todos en la misma semana se desplaza hasta hoy: los días posteriores a su
    último envío no se saben ("?"), y una racha con más de un día sin noticias no
-   se da por viva. Los puntos del mes solo valen si el envío es de este mes; las
-   tarjetas vistas, si es de hoy o de ayer. */
+   se da por viva. Las millas del mes solo valen si el envío es de este mes. */
 function alinear(f,hoy){
   let k=Math.round((mDia(hoy)-mDia(f.f))/864e5);
   if(!(k>0))k=0;
   const d=k>=7?"???????":f.d.slice(k)+"?".repeat(k);
-  return {n:f.n,d:d,k:k,act:(d.match(/1/g)||[]).length,r:k<=1?f.r:0,t:f.t,yo:!!f.yo,
-    m:f.f.slice(0,7)===hoy.slice(0,7)?f.m:0,v:k<=1?f.v:-1,x:xLimpio(f.x),v7:f.v,mf:f.m,rf:f.r,f:f.f,d0:f.d};
+  return conAire({n:f.n,d:d,k:k,act:(d.match(/1/g)||[]).length,r:k<=1?f.r:0,t:f.t,yo:!!f.yo,
+    m:f.f.slice(0,7)===hoy.slice(0,7)?f.m:0,x:xLimpio(f.x),v7:f.v,mf:f.m,rf:f.r,f:f.f,d0:f.d},f);
 }
-/* Cuatro pestañas, cada una con dos cifras a la vista:
-   «r» RITMO: tarjetas al día en los últimos 7 días y en global;
-   «s» RACHA: racha y porcentaje de días, con los últimos 7 días debajo;
-   «m» PUNTOS: los del mes y los totales;
-   «t» TRAVESÍA: fichas en travesía y dominadas, con el reparto por fases.
-   Manda la columna que se toque (por defecto la primera); la otra desempata.
+/* Tres pestañas:
+   «v» VIENTO: lo que ha trabajado cada uno en sus últimos 7 días. Arriba, la vista;
+       debajo, la lista por orden. No hay salida ni meta: cada día cuenta el de hoy;
+   «m» DE MEDIA: lo mismo desde el primer día. Sale a partir de la primera semana;
+   «t» TRAVESÍA: por dónde va cada uno en la vuelta al mundo. Sin puestos: no es una carrera.
    Quien lleva un mes sin dar señales no sale. */
-let bTab="r",bL=[],bEstado="ok";
-const bCol={r:0,s:0,m:0,t:0};
-const B_VAL={
-  r:[x=>x.v,x=>(x.x&&x.x.vd)?x.x.vt/x.x.vd:-1],
-  s:[x=>(x.k>1?-1:x.r)*8+x.act,x=>(x.x&&x.x.at)?x.x.ac/x.x.at:-1],
-  m:[x=>x.m,x=>x.t],
-  t:[x=>x.x?x.x.t1+x.x.t7+x.x.t30:-1,x=>x.x?x.x.dm:-1]
-};
-function boardRows(filas,hoy,tab,col){
-  const L=filas.filter(filaValida).map(f=>alinear(f,hoy)),V=B_VAL[tab]||B_VAL.s,c=col?1:0;
-  const ord=(a,b)=>V[c](b)-V[c](a)||V[1-c](b)-V[1-c](a)||a.n.localeCompare(b.n,"es");
-  return {viejas:L.filter(x=>x.k>=30).length,L:L.filter(x=>x.k<30).sort(ord)};
+let bTab="v",bL=[],bEstado="ok",bFirma="";
+const B_ORD={v:x=>x.w,m:x=>x.md?x.md.w:-1,t:x=>x.mi};
+function boardRows(filas,hoy,tab){
+  const L=filas.filter(filaValida).map(f=>alinear(f,hoy)),V=B_ORD[tab]||B_ORD.v;
+  return {viejas:L.filter(x=>x.k>=30).length,L:L.filter(x=>x.k<30).sort((a,b)=>V(b)-V(a)||b.mi-a.mi||a.n.localeCompare(b.n,"es"))};
 }
-function boardSort(c){bCol[bTab]=c;boardPaint(bEstado);}
+/* El viento de una fila. Desde la v3.12 cada móvil manda el de sus últimos 14 días y su
+   media. Las filas de una versión anterior no lo traen: se estima con sus tarjetas y sus
+   días, igual que hace la app al actualizarse, para que nadie salga en calma por eso. */
+function conAire(o,f){
+  const x=o.x,k=o.k; let v=[];
+  if(x&&x.wd){
+    for(let i=0;i<V_DIAS;i++)v.push(x["h"+i]/10);
+    o.mi=f.t; o.dias=x.wd; o.media=x.wm/10;
+  }else{
+    const act=(f.d.match(/1/g)||[]).length,uno=act?vientoDia(f.v/act*AJUSTE.porTarjeta):0;
+    for(let i=0;i<7;i++)v.push(f.d.charAt(6-i)==="1"?uno:0);
+    v=v.concat(Array(7).fill(uno*act/7));
+    const p=x&&x.at?Math.min(1,x.ac/x.at):0;
+    o.media=p&&x.vd?vientoDia(x.vt/x.vd/p*AJUSTE.porTarjeta)*p:0;
+    o.dias=x?x.at:0; o.mi=f.t+Math.floor(empuje(o.media)*(x?x.vd:0));
+  }
+  o.v=Array(k).fill(0).concat(v);                          // los días de los que no hay noticias cuentan como calma
+  o.w=airea(o.v,0); o.wf=airea(v,0);
+  o.md=o.dias>=7&&x?{w:o.media,c:x.vd?Math.round(x.vt/x.vd):0,p:x.at?Math.round(x.ac/x.at*100):0,m:Math.round(o.mi/o.dias)}:null;
+  return o;
+}
 function boardTab(t){bTab=t;boardPaint(bEstado);}
 
 /* --- red: todo con límite de tiempo y sin caché --- */
@@ -1110,7 +1920,9 @@ function mPide(url,opt){
     .finally(function(){clearTimeout(t);});
 }
 /* Identidad anónima de este móvil: se crea al unirse y se renueva sola. */
-async function mToken(){
+let mTurno=null;
+function mToken(){return mTurno||(mTurno=mTokenPide().finally(function(){mTurno=null;}));}   // el marcador y la copia comparten identidad: una petición cada vez
+async function mTokenPide(){
   const ahora=Date.now();
   if(M.it&&M.exp&&M.exp-ahora>60000)return M.it;
   if(M.rt){
@@ -1171,11 +1983,11 @@ function boardView(){
   if(!mActivo()){home();return;}
   if(!mDentro()){
     app.innerHTML=topBack()+`<h2 style="margin-top:6px">Marcador del grupo</h2>
-  <p class="sub">Compara tus días de estudio con los de tu grupo.</p>
+  <p class="sub">El viento de cada uno, y por dónde va en la vuelta al mundo.</p>
   <div class="man"><div class="card" style="margin-top:14px"><p class="lvltxt">Ahora está apagado</p>
     <p style="margin-top:8px">Si te unes, este móvil enviará a un servidor (Firebase, de Google), cuando estudies y haya conexión:</p>
-    <ul><li>tu apodo,</li><li>qué días has estudiado, tu racha y tu porcentaje de días,</li><li>cuántas tarjetas ves y tu acierto en los repasos,</li><li>tus puntos,</li><li>tu travesía: cuántas fichas tienes en cada fase, no cuáles,</li><li>la fecha del envío.</li></ul>
-    <p>Nada más: ni qué palabras estudias ni tu historial. Lo ve quien tenga el código del grupo. Puedes dejarlo cuando quieras y tu fila se borra.</p></div></div>
+    <ul><li>tu apodo,</li><li>qué días has estudiado, tu racha y tu porcentaje de días,</li><li>cuántas tarjetas ves y tu acierto en los repasos,</li><li>tu viento de los últimos 14 días: lo que has trabajado cada día, en nudos,</li><li>tus millas,</li><li>tu travesía: cuántas fichas tienes en cada fase, no cuáles,</li><li>la fecha del envío.</li></ul>
+    <p>Nada más: ni qué palabras estudias ni qué contestas. Lo ve quien tenga el código del grupo. Puedes dejarlo cuando quieras y tu fila se borra.</p></div></div>
   <label class="namefield"><span class="lvltxt">Tu apodo</span>
     <input type="text" id="nom" maxlength="24" autocomplete="off" autocapitalize="words" enterkeyhint="next" placeholder="Como te verán los demás" value="${esc(S.nombre||"")}" oninput="setName(this.value)" onchange="save()"></label>
   <label class="namefield"><span class="lvltxt">Código del grupo</span>
@@ -1193,59 +2005,66 @@ function boardView(){
     function(){if(document.getElementById("mbd"))boardPaint("sinred");});
 }
 const mHace=t=>{const m=Math.round((Date.now()-t)/60000);
-  return m<1?"ahora mismo":m<60?"hace "+m+" min":m<1440?"hace "+Math.round(m/60)+" h":"hace "+Math.round(m/1440)+" días";};
+  return m<1?"ahora mismo":m<60?"hace "+m+" min":m<1440?"hace "+Math.round(m/60)+" h":(m=>"hace "+m+(m===1?" día":" días"))(Math.round(m/1440));};
+/* Barra de viento: tres rachas que se alargan con los nudos. */
+let rN=0;
+function rachaSvg(w,yo){
+  const L=Math.max(14,Math.min(1,w/AJUSTE.tope)*300),c=yo?"#E3BE7F":"#9fc0d8",i="rv"+(++rN);
+  if(w<1)return '<svg class="rch" viewBox="0 0 330 30" aria-hidden="true"><path d="M2 15.5H46" stroke="'+c+'" stroke-opacity=".35" stroke-width="2.6" stroke-linecap="round"/></svg>';
+  const ln=(y,l,r,s)=>'<path d="M2 '+y+'H'+(l-r).toFixed(1)+'a'+r+' '+r+' 0 1 '+(s>0?1:0)+' '+(-r*.9).toFixed(1)+' '+(s*r*1.42).toFixed(1)+'" stroke="url(#'+i+')"/>';
+  return '<svg class="rch" viewBox="0 0 330 30" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><defs><linearGradient id="'+i+'" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="'+L.toFixed(0)+'" y2="0"><stop offset="0" stop-color="'+c+'" stop-opacity=".12"/><stop offset="1" stop-color="'+c+'"/></linearGradient></defs>'+ln(15.5,L,5.5,-1)+(L>40?ln(9,L*.56,4,-1):"")+(L>30?ln(21,L*.74,4,1):"")+'</svg>';
+}
+function boardFila(x,i,tab){
+  const ago=x.k>1?"hace "+x.k+" días":"",zona=zonaDe(x.mi)+(x.mi>=VUELTA?" · vuelta "+(Math.floor(x.mi/VUELTA)+1):"");
+  const cab=(c,p,pie,v)=>'<div class="fila'+c+(x.yo?" yo":"")+(x.k>1?" old":"")+'" onclick="boardPerson('+i+')"><div class="a">'+(p==null?"":'<span class="p">'+p+'</span>')+'<span class="n"><b>'+esc(x.n)+(x.yo?" · tú":"")+'</b><i>'+pie+'</i></span><span class="v">'+v+'</span></div>';
+  if(tab==="t"){
+    const X=(2+316*(x.mi%VUELTA)/VUELTA).toFixed(1);
+    return cab(" tr",null,zona+(ago?" · "+ago:""),x.mi+'<small>'+(x.mi===1?"milla":"millas")+'</small>'+(x.yo&&millasViento()?'<i>'+millasViento()+' las puso el viento</i>':""))+
+      '<svg class="via" viewBox="0 0 330 16" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M2 8H328" stroke="#41627e" stroke-width="2" stroke-dasharray="1.5 7"/><path d="M2 8H'+X+'" stroke="'+(x.yo?"#C9A063":"#8fb3cf")+'" stroke-width="2.6"/><circle cx="'+X+'" cy="8" r="4.6" fill="#EFE7D6"/></svg></div>';
+  }
+  if(tab==="m"){
+    if(!x.md)return cab(" nv","",!x.x?"aún no ha mandado su ficha":x.dias?"lleva "+x.dias+(x.dias===1?" día":" días")+": la media sale a los 7":"aún no ha empezado","")+'</div>';
+    return cab("",i+1,x.md.c+(x.md.c===1?" tarjeta":" tarjetas")+' al día<br>'+x.md.p+' % de los días',(x.md.w<.5?'<small>en calma</small>':Math.round(x.md.w)+'<small>'+(Math.round(x.md.w)===1?"nudo":"nudos")+'</small>')+'<i>'+nMillas(x.md.m)+' al día</i>')+rachaSvg(x.md.w,x.yo)+'</div>';
+  }
+  const m=Math.round(empuje(x.w));
+  return cab("",i+1,zona+" · "+(ago||"racha "+x.r),(x.w<.5?'<small>en calma</small>':Math.round(x.w)+'<small>'+(Math.round(x.w)===1?"nudo":"nudos")+'</small>')+(m?'<i>+'+nMillas(m)+' al día</i>':""))+rachaSvg(x.w,x.yo)+'</div>';
+}
 function boardPaint(estado){
   /* Mi fila sale siempre de este móvil, así va al día aunque no haya conexión. */
   const mia=Object.assign(miFila(),{yo:true});
   const V=mVisto(),base=((V&&V.filas)||[]).filter(f=>!f.yo);
-  const R=boardRows(mia.n?base.concat([mia]):base,today(),bTab,bCol[bTab]);
+  const R=boardRows(mia.n?base.concat([mia]):base,today(),bTab);
   bL=R.L;bEstado=estado;
-  const dec=v=>v.toFixed(1).replace(".",",").replace(",0","");
-  const MES=MESES[new Date().getMonth()];
-  const cab=bTab==="m"?[MES,"Total"]:bTab==="r"?["7 días","Global"]:bTab==="t"?["Travesía","Dominadas"]:["Racha","% días"];
-  /* Barras: en RITMO las dos comparten escala (son la misma unidad, así se ve si
-     la semana va por encima o por debajo de lo habitual); en PUNTOS cada una
-     tiene la suya, porque el total siempre es mucho mayor que el mes. */
-  const num=bTab==="r"?[x=>Math.max(0,x.v)/7,x=>(x.x&&x.x.vd)?x.x.vt/x.x.vd:0]:[x=>x.m,x=>x.t];
-  const m1=Math.max(1e-9,...R.L.map(num[0])),m2=Math.max(1e-9,...R.L.map(num[1])),mc=Math.max(m1,m2);
-  const pc=(v,mx)=>Math.max(v>0?3:0,Math.round(v/mx*100));
-  const fila=(x,i)=>{
-    const g=x.x;
-    const c1=bTab==="m"?x.m:bTab==="r"?(x.v<0?"–":dec(x.v/7)):bTab==="t"?(g?g.t1+g.t7+g.t30:"–"):(x.k>1?"–":x.r);
-    const c2=bTab==="m"?x.t:bTab==="r"?((g&&g.vd)?dec(g.vt/g.vd):"–"):bTab==="t"?(g?g.dm:"–"):((g&&g.at)?Math.round(g.ac/g.at*100)+"%":"–");
-    /* Segundo renglón: lo que se ve de un vistazo en cada pestaña. */
-    const vis=bTab==="s"?'<span class="week">'+x.d.split("").map(c=>'<i class="'+(c==="1"?"on":c==="?"?"nd":"")+'"></i>').join("")+'</span><small class="act">'+x.act+'/7</small>'
-      :bTab==="t"?(g?'<span class="pipe"><span>1 día <b>'+g.t1+'</b></span><span>1 semana <b>'+g.t7+'</b></span><span>1 mes <b>'+g.t30+'</b></span><span>retención <b>'+g.tr+'</b></span></span>':"")
-      :'<span class="bars"><span class="bar"><i style="width:'+pc(num[0](x),bTab==="r"?mc:m1)+'%"></i></span><span class="bar b2"><i style="width:'+pc(num[1](x),bTab==="r"?mc:m2)+'%"></i></span></span>';
-    const ago=x.k>1?'<small class="ago">hace '+x.k+' días</small>':"";
-    return '<div class="brow'+(x.yo?" me":"")+(x.k>1?" old":"")+'" onclick="boardPerson('+i+')"><span class="pos">'+(i+1)+'</span>'+
-    '<b class="nom">'+esc(x.n)+(x.yo?" · tú":"")+'</b><b class="cifra">'+c1+'</b><b class="det">'+c2+'</b>'+
-    '<span class="pie">'+vis+ago+'</span></div>';};
-  const lema=bTab==="m"?"Puntos ganados este mes y desde el principio."
-    :bTab==="r"?"Tarjetas vistas al día, de media: en los últimos 7 días y desde que empezó."
-    :bTab==="t"?"Fichas esperando su comprobación, por fases, y las ya dominadas."
-    :"Días seguidos estudiando, los últimos 7 días (hoy a la derecha) y qué parte de todos los días estudia.";
-  const cabeza='<div class="bhead"><span></span><span></span>'+[0,1].map(c=>'<span class="'+(bCol[bTab]===c?"on":"")+'" onclick="boardSort('+c+')">'+cab[c]+(bCol[bTab]===c?" ▾":"")+'</span>').join("")+'</div>';
-  const st=estado==="cargando"?"Actualizando…"
+  const st=(estado==="cargando"?"Actualizando…"
     :estado==="ok"?"Actualizado ahora mismo."
-    :(V?"Sin conexión: esto es lo último que bajé, "+mHace(V.t)+".":"Sin conexión: aún no he podido bajar el marcador.");
+    :(V?"Sin conexión: esto es lo último que bajé, "+mHace(V.t)+".":"Sin conexión: aún no he podido bajar el marcador."))+
+    (R.viejas?" "+R.viejas+(R.viejas===1?" persona lleva":" personas llevan")+" más de un mes sin dar señales y no "+(R.viejas===1?"sale":"salen")+".":"");
+  /* Si no ha cambiado nada, no se repinta: el viento sigue soplando donde estaba. */
+  const firma=bTab+M.grupo+JSON.stringify(R)+M.grupos.join(),mb=document.getElementById("mbd");
+  if(mb&&mb.isConnected&&firma===bFirma){document.getElementById("mst").textContent=st;return;}
+  bFirma=firma;
+  const tab=(t,n)=>'<button class="'+(bTab===t?"primary":"ghost")+'" onclick="boardTab(\''+t+'\')">'+n+'</button>';
   app.innerHTML=topBack()+`<h2 style="margin-top:6px">Marcador del grupo</h2>
   <p class="sub"><b style="color:var(--ivory)">${esc(grupoNombre(M.grupo))}</b> · ${R.L.length} ${R.L.length===1?"persona":"personas"}</p>
   ${M.grupos.length>1?'<div class="gsel">'+M.grupos.map(g=>'<button class="'+(g===M.grupo?"on":"")+'" onclick="boardGo(\''+g+'\')">'+esc(grupoNombre(g).replace(/^Grupo /,""))+'</button>').join("")+'</div>':""}
-  <div class="row tabs4" style="margin:14px 0 10px">
-    <button class="${bTab==="r"?"primary":"ghost"}" onclick="boardTab('r')">Ritmo</button>
-    <button class="${bTab==="s"?"primary":"ghost"}" onclick="boardTab('s')">Racha</button>
-    <button class="${bTab==="m"?"primary":"ghost"}" onclick="boardTab('m')">Puntos</button>
-    <button class="${bTab==="t"?"primary":"ghost"}" onclick="boardTab('t')">Travesía</button>
-  </div>
-  <p class="hint" style="margin:0 0 10px">${lema}</p>
-  <div class="card board${bTab==="t"?" t4":""}" id="mbd">${R.L.length?cabeza+R.L.map(fila).join(""):'<div class="empty">Todavía no hay nadie.</div>'}</div>
-  <p class="hint" id="mst" style="margin:0 0 14px">${st}${R.viejas?" "+R.viejas+(R.viejas===1?" persona lleva":" personas llevan")+" más de un mes sin dar señales y no "+(R.viejas===1?"sale":"salen")+".":""}</p>
+  <div class="tabs3">${tab("v","Viento")}${tab("m","De media")}${tab("t","Travesía")}</div>
+  ${bTab==="m"||!R.L.length?"":'<div id="mapa" role="img" aria-label="'+(bTab==="v"?"El viento de cada uno: abajo la calma, arriba el mejor":"Por dónde va cada uno en la vuelta al mundo")+'"></div>'}
+  <div id="mbd">${R.L.length?R.L.map((x,i)=>boardFila(x,i,bTab)).join(""):'<div class="empty">Todavía no hay nadie.</div>'}</div>
+  <p class="hint" id="mst" style="margin:10px 0 14px">${st}</p>
   <div class="row"><button class="ghost" onclick="boardView()">Actualizar</button><button class="ghost" id="minv" onclick="boardInvite()">Invitar</button></div>
-  <p class="hint">Toca el nombre de una columna para ordenar por ella, y a una persona para ver su ficha. Tu fila se envía sola cuando estudias con conexión.</p>
+  <p class="hint">${bTab==="v"?"El viento es lo que ha estudiado cada uno en sus últimos 7 días. La estela de cada barco es esa semana. ":bTab==="m"?"Cuenta desde el primer día de cada uno. ":"Por dónde va cada uno en la ruta de Elcano. "}Toca a una persona para ver su ficha. Tu fila se envía sola cuando estudias con conexión.</p>
   <button class="ghost" id="medit" style="margin-top:6px" onclick="boardEdit()">Mis grupos y mi apodo</button>
   <button class="helplink" id="mleave" onclick="boardLeave()">Dejar de compartir</button>`+backBtn();
+  bDibuja();
 }
+function bDibuja(){
+  const e=document.getElementById("mapa");
+  if(!e||!e.clientWidth||!e.querySelectorAll)return;
+  if(bTab==="v")vientoEscala(e,bL);else if(bTab==="t")cartaVientos(e,bL);
+}
+/* Al girar el móvil cambia el ancho: se vuelve a dibujar. */
+let bAncho=0;
+window.addEventListener("resize",function(){const e=document.getElementById("mapa");if(e&&e.clientWidth&&e.clientWidth!==bAncho)bDibuja();});
 /* La ficha: todo lo que esa persona envió la última vez, tal cual. Es una foto de
    ese día, así que arriba dice de cuándo es. Se dibuja con las mismas piezas que
    la portada y Progreso: casillas, cuadros de la semana, barras y la travesía
@@ -1265,7 +2084,7 @@ function boardPerson(i){
     return '<div class="'+(j===6?"hoy":"")+'"><i class="'+(c==="1"?"on":"")+'"></i>'+DIAS[d.getDay()]+'</div>';}).join("");
   const volver='<button class="back" style="padding:10px 0 4px" onclick="boardPaint(bEstado)">‹ Volver al marcador</button>';
   app.innerHTML=volver+'<h2 style="margin-top:6px">'+esc(p.n)+(p.yo?" · tú":"")+'</h2><p class="sub">'+cuando+'</p>'+
-  '<div class="stats" style="margin-top:14px">'+tile(dec(r7),"Tarjetas al día",1)+tile(p.rf,"Racha días",0)+tile(p.t,"Puntos",1)+'</div>'+
+  '<div class="stats" style="margin-top:14px">'+tile(Math.round(p.wf),Math.round(p.wf)===1?"Nudo":"Nudos",1)+tile(p.rf,"Racha días",0)+tile(p.mi,p.mi===1?"Milla":"Millas",1)+'</div>'+
   (x?'<div class="card"><p class="lvltxt" style="margin-bottom:12px">Ritmo · tarjetas al día</p>'+
       barra("7 días",dec(r7),r7/mr*100)+barra("Global",x.vd?dec(rg):"–",rg/mr*100," b2")+
       '<p class="hint">'+p.v7+' vistas en 7 días · '+x.vt+' en total · '+x.vh+' ese día.</p>'+
@@ -1276,8 +2095,8 @@ function boardPerson(i){
       '<div class="stats" style="margin:16px 0 14px">'+tile(p.rf,"Racha",0)+tile(x.rm,"Récord",0)+tile(x.at?pd+"%":"–","De los días",1)+'</div>'+
       '<div class="barwrap"><i style="width:'+pd+'%"></i></div>'+
       '<p class="hint">'+(x.at?x.ac+" de "+x.at+" días con estudio"+(desde?", desde el "+desde:"")+".":"Aún sin días registrados.")+'</p></div>'+
-    '<div class="card"><p class="lvltxt" style="margin-bottom:4px">Puntos</p>'+
-      '<div class="stats" style="margin:10px 0 2px">'+tile(x.ps,"Esa semana",0)+tile(p.mf,"Ese mes",1)+tile(p.t,"Total",0)+'</div></div>'+
+    '<div class="card"><p class="lvltxt" style="margin-bottom:4px">Millas</p>'+
+      '<div class="stats" style="margin:10px 0 2px">'+tile(x.ps,"Esa semana",0)+tile(p.mf,"Ese mes",1)+tile(p.mi,"Total",0)+'</div></div>'+
     '<div class="card"><p class="lvltxt" style="margin-bottom:4px">Fichas</p>'+
       '<div class="stats" style="margin:10px 0 4px">'+tile(x.ap,"Aprendiendo",0)+tile(x.dm,"Dominadas",1)+tile(x.pe,"Sin empezar",0)+'</div>'+
       '<fieldset class="voyage"><legend>En travesía</legend><span>1 día <b>'+x.t1+'</b></span><span>1 semana <b>'+x.t7+'</b></span><span>1 mes <b>'+x.t30+'</b></span><span>retención <b>'+x.tr+'</b></span></fieldset>'+
@@ -1398,6 +2217,186 @@ async function boardLeave(){
   }
 }
 
+/* ---------- COPIA AUTOMÁTICA ----------
+   Guarda el PROGRESO (no los textos de las fichas, que ya van en la app) en el
+   Firebase de quien publica, bajo un código que solo tiene esta persona. Con ese
+   código se recupera todo en otro móvil, o en este si se borra el icono.
+   · Es opcional: se pregunta una vez, cuando ya hay algo que perder. Antes de
+     decir que sí no sale ni una petición del móvil.
+   · Su estado vive en su propia clave (CK), fuera del progreso: restaurar una
+     copia a mano ni la enciende ni la apaga.
+   · Dos móviles con el mismo código no se pisan: antes de escribir se mira el
+     sello de lo que hay guardado; si lo puso otro, se para y se pregunta.
+   · Si en el móvil queda muchísimo menos que en la copia (datos perdidos), tampoco
+     se escribe: se pregunta. Una copia buena no se tapa con una vacía. */
+const CK="tavi-copia-v1";
+const COD_LETRAS="abcdefghjkmnpqrstuvwxyz23456789";      // sin i, l, o, 0 ni 1: no se confunden al copiarlo a mano
+const COD_LARGO=12;
+let C={};
+function cLoad(){try{C=JSON.parse(localStorage.getItem(CK)||"{}")||{};}catch(e){C={};}}
+function cSave(){try{localStorage.setItem(CK,JSON.stringify(C));}catch(e){}}
+cLoad();
+const codLimpio=v=>String(v||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+const codVer=c=>(String(c||"").toUpperCase().match(/.{1,4}/g)||[]).join("-");
+function codNuevo(){
+  const b=new Uint8Array(COD_LARGO);crypto.getRandomValues(b);
+  return Array.from(b,x=>COD_LETRAS[x%COD_LETRAS.length]).join("");
+}
+/* Lo que viaja: de cada ficha del mazo, solo lo que cambia al estudiar; las que
+   se añadieron a mano van enteras, porque su texto no está en la app. El orden de
+   la lista se respeta (es el orden en que se presentan las nuevas). */
+const FICHA_FIJO=["id","en","es","sense","ipa","fen","fes","assoc","pk"];
+const FICHA_CERO={st:"pending",due:null,seen:0,earned:0,locked:0};
+const mazoBase=()=>{const o={};SEED.forEach(c=>{o[c.id]=c;});return o;};
+function progreso(){
+  const base=mazoBase(),r={v:1};
+  Object.keys(S).forEach(k=>{if(k!=="cards"&&k!=="ts")r[k]=S[k];});
+  r.cards=S.cards.map(c=>{
+    if(!base[c.id])return c;
+    const o={id:c.id};let n=0;
+    Object.keys(c).forEach(k=>{if(!FICHA_FIJO.includes(k)&&c[k]!==FICHA_CERO[k]){o[k]=c[k];n++;}});
+    return n?o:c.id;
+  });
+  return JSON.stringify(r);
+}
+function rehacer(txt){
+  const d=JSON.parse(txt);
+  if(!d||typeof d!=="object"||!Array.isArray(d.cards))throw new Error("copia dañada");
+  const base=mazoBase(),vistas={},cards=[];
+  d.cards.forEach(x=>{
+    const id=typeof x==="string"?x:(x&&x.id);
+    if(typeof id!=="string"||vistas[id])return;
+    const suelto=typeof x==="string"?{}:x;
+    if(base[id])cards.push(Object.assign({},base[id],FICHA_CERO,suelto));
+    else if(suelto.en&&suelto.es&&/^[\p{L}\p{N}_.: -]{1,80}$/u.test(id))cards.push(suelto);
+    else return;
+    vistas[id]=true;
+  });
+  const o=Object.assign({},d,{cards:cards});delete o.v;
+  if(!Number.isFinite(o.pts))o.pts=0;
+  ["hist","vis","rep","esf","hoy","com","reto","av"].forEach(k=>{if(o[k]!=null&&typeof o[k]!=="object")delete o[k];});
+  if(o.nombre!=null)o.nombre=String(o.nombre).slice(0,24);
+  return o;
+}
+const empezadas=s=>s.cards.filter(c=>c.st&&c.st!=="pending").length;
+function huella(t){let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36)+"."+t.length;}
+const cUrl=(cod,campo,tok)=>MARCADOR.db.replace(/\/+$/,"")+"/c/"+cod+campo+".json?auth="+encodeURIComponent(tok);
+let cOcupado=false;
+/* Devuelve true si la copia está al día. No escribe si no hay nada nuevo. */
+async function cEnviar(aunque){
+  if(!mActivo()||!C.on||!C.cod||cOcupado||navigator.onLine===false)return false;
+  try{const g=JSON.parse(localStorage.getItem(CK)||"null");if(g&&g.cod===C.cod)C=g;}catch(e){}   // en Android, el icono y el navegador comparten este dato
+  if((C.choque||C.menos!=null)&&!aunque)return false;
+  const txt=progreso(),h=huella(txt),n=empezadas(S);
+  if(C.h===h&&!aunque)return true;
+  if(!aunque&&C.n>=5&&n<C.n*.3){C.menos=n;cSave();return false;}
+  cOcupado=true;
+  try{
+    const tok=await mToken();
+    const r=await mPide(cUrl(C.cod,"/t",tok));
+    if(!r.ok)throw new Error("copia");
+    if(!aunque&&r.data!==null&&r.data!==C.t&&r.data!==C.p){C.choque=r.data;cSave();return false;}
+    C.p=Math.max(Date.now(),(r.data||0)+1);cSave();          // sello de este envío: si la respuesta se pierde, luego se reconoce como mío
+    const w=await mPide(cUrl(C.cod,"",tok)+"&print=silent",{method:"PUT",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({d:txt,t:C.p,s:{".sv":"timestamp"}})});
+    if(!w.ok)throw new Error("copia");
+    C.t=C.p;C.h=h;C.n=n;C.cuando=Date.now();delete C.p;delete C.choque;delete C.menos;cSave();
+    return true;
+  }catch(e){return false;}
+  finally{cOcupado=false;}
+}
+async function cTraer(cod){
+  const tok=await mToken();
+  const r=await mPide(cUrl(cod,"",tok));
+  if(!r.ok)throw new Error("copia");
+  if(!r.data||typeof r.data.d!=="string")return null;        // con ese código no hay nada guardado
+  return {s:rehacer(r.data.d),t:r.data.t,cuando:r.data.s||r.data.t};
+}
+/* Callado, al volver al panel y al dejar la app: si no hay nada nuevo, no toca la red. */
+function cSync(){if(C.on)cEnviar().then(function(){if(document.getElementById("copia"))cPinta();});}
+document.addEventListener("visibilitychange",function(){if(document.hidden)cSync();});
+
+/* --- lo que se ve: el recuadro de arriba en «Datos y copia» --- */
+const hayAlgo=()=>S.pts>0||S.cards.some(c=>c.st!=="pending");
+let cVuelta=null;                                             // copia traída, a la espera de que se confirme
+function cCuadro(){
+  if(cVuelta){
+    const v=cVuelta,n=empezadas(v.s);
+    return `<p class="lvltxt">He encontrado tu copia</p>
+    <p style="margin:10px 0 0">${v.s.nombre?"<b>"+esc(v.s.nombre)+"</b> · ":""}<b>${v.s.pts}</b> ${v.s.pts===1?"milla aprendiendo":"millas aprendiendo"} y <b>${n}</b> ${n===1?"ficha empezada":"fichas empezadas"}. Se guardó ${mHace(v.cuando)}.</p>
+    ${hayAlgo()?'<p class="hint">Sustituye lo que hay ahora en este móvil: '+millas()+' millas y '+empezadas(S)+' fichas empezadas.</p>':""}
+    <button class="primary" style="margin-top:14px" onclick="cAplicar()">Recuperar esta copia</button>
+    <button class="ghost" style="margin-top:10px" onclick="cVuelta=null;cPinta()">Cancelar</button>`;
+  }
+  if(!C.on)return `<p class="lvltxt">Apagada</p>
+    <p style="margin:10px 0 0">Tu progreso solo está en este móvil. Si borras el icono o cambias de teléfono, se pierde.</p>
+    <button class="primary" style="margin-top:14px" onclick="cActivar()">Activar la copia automática</button>
+    <label class="namefield" style="margin:18px 0 0"><span class="lvltxt">¿Ya tenías una? Escribe tu código</span>
+      <input type="text" id="ccod" maxlength="20" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="XXXX-XXXX-XXXX"></label>
+    <button class="ghost" id="crec" style="margin-top:10px" onclick="cRecuperar()">Recuperar mi progreso</button>`;
+  if(C.choque||C.menos!=null)return `<p class="lvltxt" style="color:var(--bad)">En pausa</p>
+    <p style="margin:10px 0 0">${C.choque?"Otro móvil ha guardado con tu mismo código, "+mHace(C.choque)+". No he tocado su copia.":"En este móvil hay mucho menos que en tu copia: "+C.menos+" fichas empezadas, frente a "+C.n+". No la he tocado."} ¿Con cuál te quedas?</p>
+    <button class="primary" id="crec" style="margin-top:14px" onclick="cRecuperar(C.cod)">${C.choque?"Traer lo del otro móvil":"Recuperar la copia"}</button>
+    <button class="ghost" id="cmio" style="margin-top:10px" onclick="cMio()">Guardar lo de este móvil</button>`;
+  return `<p class="lvltxt">${C.cuando?(C.h===huella(progreso())?"Al día":"Pendiente de guardar"):"Sin guardar todavía"}</p>
+    <p style="margin:10px 0 0">${C.cuando?"Última copia: "+mHace(C.cuando)+".":"Aún no he podido guardarla. Lo intento yo solo cada vez que abras la app con conexión."}</p>
+    <p class="lvltxt" style="margin:16px 0 4px">Tu código</p>
+    <p class="codigo">${codVer(C.cod)}</p>
+    <p class="hint" style="margin:6px 0 0">${C.visto?"Con él lo recuperas todo":"<b style=\"color:var(--ivory)\">Guárdalo fuera de la app.</b> Con él lo recuperas todo"} en otro móvil, o en este si borras el icono. Nadie más puede abrir tu copia sin el código.</p>
+    <button class="${C.visto?"ghost":"primary"}" style="margin-top:14px" onclick="cCompartir()">${C.visto?"Enviarme el código otra vez":"Enviarme el código"}</button>
+    <button class="helplink" style="margin-top:6px" onclick="cApagar(this)">Dejar de guardar copia</button>`;
+}
+function cPinta(){const e=document.getElementById("copia");if(e)e.innerHTML=cCuadro();}
+async function cActivar(){
+  C={on:true,cod:codNuevo()};cSave();
+  if(document.getElementById("copia"))cPinta();else dataView();
+  if(await cEnviar())toast("Copia guardada");
+  cPinta();
+}
+function cAhoraNo(){C.no=today();cSave();home();}
+function cCompartir(){
+  const t="Mi código de TAVI: "+codVer(C.cod)+"\nPara recuperar mi progreso: en TAVI, «Datos y copia», escribirlo y pulsar «Recuperar mi progreso».\nhttps://javiergonzaleznegro.github.io/SLP/";
+  const hecho=function(){C.visto=true;cSave();cPinta();};
+  if(navigator.share){navigator.share({text:t}).then(hecho,function(){});return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast("Código copiado");hecho();},function(){toast("Apunta el código a mano");});return;}
+  toast("Apunta el código a mano");
+}
+async function cRecuperar(cod){
+  const c=codLimpio(cod||(document.getElementById("ccod")||{}).value),b=document.getElementById("crec");
+  if(c.length!==COD_LARGO){toast("El código tiene "+COD_LARGO+" letras y números");return;}
+  if(navigator.onLine===false){toast("Sin conexión: recupérala cuando tengas cobertura");return;}
+  if(b){b.disabled=true;b.textContent="Buscando…";}
+  try{
+    const v=await cTraer(c);
+    if(!v){toast("Con ese código no hay ninguna copia");cPinta();return;}
+    v.cod=c;cVuelta=v;cPinta();window.scrollTo(0,0);
+  }catch(e){toast("No he podido conectar. Prueba otra vez.");cPinta();}
+}
+function cAplicar(){
+  const v=cVuelta;if(!v)return;
+  cVuelta=null;
+  S=v.s;save();syncSeed();
+  C={on:true,cod:v.cod,t:v.t,cuando:v.cuando,visto:true,n:empezadas(S),h:huella(progreso())};cSave();
+  toast("Progreso recuperado");home();
+}
+async function cMio(){
+  const b=document.getElementById("cmio");
+  if(!b.dataset.c){b.dataset.c="1";b.textContent="¿Seguro? Se sustituye la otra";b.style.color="var(--bad)";return;}
+  b.disabled=true;
+  if(!await cEnviar(true))toast("No he podido conectar. Prueba otra vez.");
+  cPinta();
+}
+async function cApagar(b){
+  if(!b.dataset.c){b.dataset.c="1";b.textContent="¿Seguro? Se borra la copia guardada";b.style.color="var(--bad)";return;}
+  b.disabled=true;b.textContent="Borrando…";
+  try{
+    const tok=await mToken(),r=await mPide(cUrl(C.cod,"",tok),{method:"DELETE"});
+    if(!r.ok)throw new Error("copia");
+    C={no:today()};cSave();toast("Copia borrada");
+  }catch(e){toast("Sin conexión no puedo borrar la copia");}
+  cPinta();
+}
+
 /* ---------- REPASO ---------- */
 let queue=[],qTotal=0,sesOk=0,sesKo=0;
 /* Deshacer: guarda la ficha y el marcador tal y como estaban antes de responder,
@@ -1407,6 +2406,7 @@ function snapshot(c){
   const h=S.hist&&S.hist[today()];
   lastAct={id:c.id,st:c.st,due:c.due,earned:c.earned,locked:c.locked,rdir:c.rdir,seen:c.seen,
            pts:S.pts,hist:h?{p:h.p,d:h.d}:null,ok:sesOk,ko:sesKo,
+           av:ses?ses.av.length:0,
            rep:(S.rep&&S.rep[today()])?{o:S.rep[today()].o,k:S.rep[today()].k}:null};
 }
 function undoLast(){
@@ -1420,6 +2420,8 @@ function undoLast(){
   if(lastAct.hist)S.hist[today()]=lastAct.hist; else delete S.hist[today()];
   S.streak=streakCount();
   sesOk=lastAct.ok;sesKo=lastAct.ko;
+  if(ses)ses.av.length=Math.min(ses.av.length,lastAct.av);
+  yaContada=lastAct.id;
   if(S.rep){if(lastAct.rep)S.rep[today()]=lastAct.rep;else delete S.rep[today()];}
   if(queue[0]!==lastAct.id)queue.unshift(lastAct.id);
   lastAct=null;
@@ -1430,19 +2432,16 @@ function review(){
   const due=dueCards();
   for(let i=due.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[due[i],due[j]]=[due[j],due[i]];}
   queue=due.map(c=>c.id);
-  qTotal=queue.length;sesOk=0;sesKo=0;lastAct=null;
+  qTotal=queue.length;sesOk=0;sesKo=0;lastAct=null;yaContada=null;sesEmpieza();
   if(!qTotal){
-    app.innerHTML='<div class="empty">Sin repasos pendientes.<br>El tarjetero está al día: vuelve mañana.</div>'+backBtn();
+    app.innerHTML='<div class="empty">Sin repasos pendientes.<br>El tarjetero está al día: vuelve mañana.</div>'+
+      (S.cards.some(c=>c.st==="learning")?'<button class="ghost" onclick="learningList()">Seguir con el tarjetero</button>':"")+backBtn();
     return;
   }
   question();
 }
 function question(){
-  if(!queue.length){
-    app.innerHTML='<div class="empty">Repaso de hoy completado.<br>'+sesOk+' aciertos · '+sesKo+' fallos.<br>Buen rumbo.</div>'+
-      (lastAct?'<button class="back" onclick="undoLast()">↩ Deshacer la última respuesta</button>':'')+backBtn();
-    return;
-  }
+  if(!queue.length){cierre();return;}
   const c=byId(queue[0]);
   const rev=c.st==="done";
   const dir=rev?(c.rdir||"en"):LV[c.st].dir;
@@ -1462,13 +2461,14 @@ function question(){
   <div class="progress">${qTotal-queue.length+1} de ${qTotal}</div>
   <div class="card">
     ${levelRow(c,pill)}
-    ${front}
+    ${pastilla(vecesHoy(c.id)>=AJUSTE.vez.length&&yaContada!==c.id?"hoy ya no suma":"")}${front}
     <div id="answer" class="hidden"></div>
   </div>
   <div id="controls">
     <button class="primary" onclick="reveal()">Mostrar respuesta</button>
   </div>
   ${lastAct?'<button class="back" onclick="undoLast()">↩ Deshacer la respuesta anterior</button>':''}`;
+  tFrente=Date.now();
 }
 function reveal(){
   const c=byId(queue[0]);
@@ -1485,7 +2485,9 @@ function reveal(){
       <button class="speak" onclick="speak('${esc(c.en).replace(/'/g,"\\'")}. ${esc(c.fen).replace(/'/g,"\\'")}')">▶ Escuchar</button>${assocBlock(c)}`;
   }
   ans.classList.remove("hidden");
-  logView();save();
+  const no=vecesHoy(c.id)<AJUSTE.vez.length?cuenta(c):(cuenta(c),"");    // la cuarta ya lo dice antes de mirar
+  if(no)ans.innerHTML=pastilla(no)+ans.innerHTML;
+  save();
   document.getElementById("controls").innerHTML=`
     <div class="row">
       <button class="badbtn" onclick="fail()">✗ No la sabía</button>
@@ -1502,6 +2504,7 @@ function pass(){
     c.rdir=(c.rdir==="en")?"es":"en";       // alterna la dirección la próxima vez
     const n=scheduleRevision(c);
     logDay(gain,0); save();
+    if(ses)ses.av.push({en:nomFicha(c),a:"la sigues recordando",p:gain});
     toast("+"+gain+" · retención confirmada · vuelve en "+Math.round(n/30)+" meses");
     question(); return;
   }
@@ -1512,16 +2515,19 @@ function pass(){
   if(c.st==="done"){c.locked=c.earned;scheduleRevision(c);}
   logDay(delta,c.st==="done"?1:0);
   save();
-  if(c.st==="done")toast("★ Dominada · +"+delta+" puntos");
-  else if(delta>0)toast("+"+delta+(delta===1?" punto":" puntos")+" · siguiente en "+lv.gap+" días");
+  if(delta>0&&ses)ses.av.push({en:nomFicha(c),a:c.st==="done"?"dominada":c.st==="m1"?"pasa a 1 mes":"pasa a 1 semana",p:delta});
+  if(c.st==="done")toast("★ Dominada · +"+nMillas(delta));
+  else if(delta>0)toast("+"+nMillas(delta)+" · siguiente en "+lv.gap+" días");
   else toast("✓ Siguiente comprobación en "+lv.gap+" días");
   question();
+  if(c.st==="w1")aviso("semana");
 }
 function fail(){
   const c=byId(queue[0]);
+  aviso("falla");
   if(c.st==="done"){                       // falla un repaso de retención
     document.getElementById("controls").innerHTML=
-      '<p class="hint" style="text-align:center;margin-bottom:10px">Sigue siendo tuya: los puntos ya conseguidos no se pierden.</p>'+
+      '<p class="hint" style="text-align:center;margin-bottom:10px">Sigue siendo tuya: las millas ya conseguidas no se pierden.</p>'+
       '<div class="menu">'+
       '<button class="ghost" onclick="keepLevel()">↻ Volver a comprobarla en 30 días</button>'+
       '<button class="ghost" onclick="demote(\'learning\')">‹ Volver a estudiarla desde el principio</button>'+
@@ -1531,14 +2537,14 @@ function fail(){
   const lv=LV[c.st];
   const cost=st=>{
     const d=Math.max(creditFor(c,st),c.locked||0)-(c.earned||0);
-    return d<0?' <span style="opacity:.8">('+d+" pts)</span>":"";
+    return d<0?' <span style="opacity:.8">(−'+nMillas(-d)+")</span>":"";
   };
   let opts=`<button class="ghost" onclick="keepLevel()">↻ Repetir · te la pregunto en ${lv.keep} días</button>`;
   DEMOTES[c.st].forEach(([st,name])=>{
     opts+=`<button class="ghost" onclick="demote('${st}')">‹ Retroceder a ${name}${cost(st)}</button>`;
   });
   document.getElementById("controls").innerHTML=
-    '<p class="hint" style="text-align:center;margin-bottom:10px">Retroceder descuenta los puntos de esa palabra; los recuperas cuando vuelvas a superarla.</p>'+
+    '<p class="hint" style="text-align:center;margin-bottom:10px">Retroceder descuenta las millas de esa palabra; las recuperas cuando vuelvas a superarla.</p>'+
     '<div class="menu">'+opts+'</div>';
 }
 /* Un «No la sabía» en el repaso suma una repetición al contador 🏋️, igual que
@@ -1563,7 +2569,7 @@ function demote(st){
   const delta=setCredit(c,st);
   if(delta)logDay(delta,0);
   touchStreak();sesKo++;logRep(false);save();
-  if(delta<0)toast(delta+" puntos · recuperables");
+  if(delta<0)toast("−"+nMillas(-delta)+" · recuperables");
   question();
 }
 
@@ -1644,7 +2650,7 @@ function bars(data,labels,stars){
 /* Actividad total: días usados frente a días transcurridos desde el primer uso */
 /* Qué parte de los días se ha estudiado. Por defecto cuenta desde el primer día
    con estudio; «Contar desde hoy» guarda una fecha de arranque (S.actFrom) y
-   cuenta desde ahí. No borra nada: el historial, los puntos y la racha siguen
+   cuenta desde ahí. No borra nada: el historial, las millas y la racha siguen
    intactos, y «Volver al principio» deshace el reinicio. */
 function activity(){
   const todas=Object.keys(S.hist||{}).sort();
@@ -1670,18 +2676,18 @@ function restoreActivity(){
 function progressView(tab){
   if(!S.hist)S.hist={};
   const done=S.cards.filter(c=>c.st==="done").length;
-  const th=S.hist[today()]||{p:0,d:0};
+  const M7=millasPorDia(),th=M7[today()]||0;
   let chart,caption;
   if(tab==="d"){
     const data=[],labels=[],stars=[];
     for(let i=13;i>=0;i--){
       const k=addDays(-i);
       const h=S.hist[k]||{p:0,d:0};
-      data.push(h.p);stars.push(h.d);
+      data.push(M7[k]||0);stars.push(h.d);
       labels.push(parseInt(k.slice(8),10));
     }
     chart=bars(data,labels,stars);
-    caption="Puntos por día · últimos 14 días";
+    caption="Millas por día · últimos 14 días";
   }else if(tab==="w"){
     const data=[],labels=[],stars=[];
     const base=new Date();
@@ -1692,28 +2698,29 @@ function progressView(tab){
       for(let d=0;d<7;d++){
         const dd=new Date(start);dd.setDate(start.getDate()+d);
         const key=dd.getFullYear()+"-"+String(dd.getMonth()+1).padStart(2,"0")+"-"+String(dd.getDate()).padStart(2,"0");
-        const h=S.hist[key];if(h){p+=h.p;dn+=h.d;}
+        const h=S.hist[key];if(h)dn+=h.d;
+        p+=M7[key]||0;
       }
       data.push(p);stars.push(dn);
       labels.push(start.getDate()+"/"+(start.getMonth()+1));
     }
     chart=bars(data,labels,stars);
-    caption="Puntos por semana · últimas 8 semanas (lun–dom)";
+    caption="Millas por semana · últimas 8 semanas (lun–dom)";
   }else{
     const data=[],labels=[],stars=[];
     for(let j=5;j>=0;j--){
       const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-j);
       const key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
       let p=0,dn=0;
-      Object.keys(S.hist).forEach(k=>{if(k.slice(0,7)===key){p+=S.hist[k].p;dn+=S.hist[k].d;}});
+      Object.keys(M7).forEach(k=>{if(k.slice(0,7)===key){p+=M7[k];dn+=(S.hist[k]||{d:0}).d;}});
       data.push(p);stars.push(dn);
       labels.push(MESES[d.getMonth()]);
     }
     chart=bars(data,labels,stars);
-    caption="Puntos por mes · últimos 6 meses";
+    caption="Millas por mes · últimos 6 meses";
   }
   const per=tab==="d"?"día":tab==="w"?"semana":"mes";
-  /* Tarjetas vistas, en los mismos tramos que la gráfica de puntos. */
+  /* Tarjetas vistas, en los mismos tramos que la gráfica de millas. */
   const vd=[],vl=[];
   if(tab==="d"){for(let i=13;i>=0;i--){const k=addDays(-i);vd.push(vistasDe(k));vl.push(parseInt(k.slice(8),10));}}
   else if(tab==="w"){
@@ -1731,7 +2738,7 @@ function progressView(tab){
   app.innerHTML=`
   <h2>Progreso</h2>
   <div class="stats">
-    <div class="stat"><b style="color:var(--brass)">${th.p}</b><span>Puntos hoy</span></div>
+    <div class="stat"><b style="color:var(--brass)">${th}</b><span>${th===1?"Milla hoy":"Millas hoy"}</span></div>
     <div class="stat"><b style="color:var(--brass)">${done}</b><span>Dominadas</span></div>
     <div class="stat"><b>${S.streak}</b><span>Racha días</span></div>
   </div>
@@ -1743,12 +2750,12 @@ function progressView(tab){
   <div class="card">
     <p class="lvltxt" style="margin-bottom:12px">${caption}</p>
     ${chart}
-    <p class="hint">★ = dominadas ese ${per} · Puntos por ficha: 1 / 3 / 10</p>
+    <p class="hint">★ = dominadas ese ${per} · Cada palabra da 1, 3 y 10 millas. El resto las pone el viento.</p>
   </div>
   <div class="card" id="vcard">
     <p class="lvltxt" style="margin-bottom:12px">Tarjetas vistas por ${per}</p>
     ${bars(vd,vl,vd.map(()=>0))}
-    <p class="hint">Hoy: <b style="color:var(--ivory)">${vistasDe(today())}</b> · media de los últimos 7 días: <b style="color:var(--ivory)">${vMedia}</b> al día. Cuenta cada vez que ves la respuesta, en Entrenar o en Repasar hoy.</p>
+    <p class="hint">Hoy: <b style="color:var(--ivory)">${vistasDe(today())}</b> · media de los últimos 7 días: <b style="color:var(--ivory)">${vMedia}</b> al día. Cuentan las que has tenido delante dos segundos o más, hasta tres veces por palabra y día, en Entrenar o en Repasar hoy.</p>
   </div>
   <h2>Actividad</h2>
   ${(()=>{const a=activity();
@@ -1859,7 +2866,7 @@ function known(id){
   }
 }
 
-/* ---------- ENTRENAMIENTO (práctica libre, sin puntos) ---------- */
+/* ---------- ENTRENAMIENTO (práctica libre: da viento, no millas) ---------- */
 let tPool=[],tDir="en";
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function trainStart(){
@@ -1886,20 +2893,23 @@ function trainCard(){
   <div class="progress">Entrenamiento · ${tPool.length} en cola</div>
   <div class="card${c.fav?" fav":""}">
     <div class="levelrow"><span class="lvltxt">${c.fav?"★ ":""}${tDir==="en"?"EN → ES":"ES → EN"}</span>${c.seen?'<span class="seen">'+c.seen+' 🏋️</span>':''}</div>
-    ${front}
+    ${pastilla(vecesHoy(c.id)>=AJUSTE.vez.length?"hoy ya no suma":"")}${front}
     <div id="tans" class="hidden"></div>
   </div>
   <div id="tctrl"><button class="primary" onclick="trainReveal()">Mostrar traducción</button></div>
   <button class="back" onclick="learningList()">✕ Terminar entrenamiento</button>`;
+  tFrente=Date.now();
 }
 function trainReveal(){
   const c=byId(tPool[0]);
   c.seen=(c.seen||0)+1;          // la repetición se cuenta aquí, al mostrar
-  logView();touchStreak();save();
+  touchStreak();
+  const no=vecesHoy(c.id)<AJUSTE.vez.length?cuenta(c):(cuenta(c),"");
+  save();
   const back=tDir==="en"
     ?`<div class="divider"></div><div class="word">${esc(c.es)}</div><div><span class="sense">${esc(c.sense)}</span></div><div class="phrase es">${esc(c.fes)}</div>${assocBlock(c)}`
     :`<div class="divider"></div><div class="word">${esc(c.en)}</div><div class="ipa">${esc(c.ipa)}</div><div class="phrase">${esc(c.fen)}</div><button class="speak" onclick="speak('${esc(c.en).replace(/'/g,"\\'")}. ${esc(c.fen).replace(/'/g,"\\'")}')">▶ Escuchar</button>${assocBlock(c)}`;
-  const t=document.getElementById("tans");t.innerHTML=back;t.classList.remove("hidden");
+  const t=document.getElementById("tans");t.innerHTML=pastilla(no)+back;t.classList.remove("hidden");
   document.getElementById("tctrl").innerHTML=`
     <div class="row">
       <button class="ghost" style="flex:1" onclick="trainNext()">↻ Repasar más</button>
@@ -1923,7 +2933,7 @@ function trainGot(){
 /* ---------- PAQUETES ----------
    Un paquete es un mazo con nombre e idioma. Cada ficha pertenece a uno (campo
    pk; las que no lo llevan son del primero, que es el mazo de inglés con el
-   que nació la app). El progreso se ve por paquete; los puntos, la racha y la
+   que nació la app). El progreso se ve por paquete; las millas, la racha y la
    actividad son de la persona y suman de todos.
    Para añadir un paquete: una línea aquí y sus fichas en SEED con su pk. */
 const PACKS=[
@@ -1963,7 +2973,7 @@ function packsView(){
       <div class="barwrap" style="margin:12px 0 8px"><i style="width:${pct}%"></i></div>
       <p class="hint" style="margin:0 0 14px">${emp} de ${e.total} empezadas · ${e.apr} aprendiendo · ${e.trav} en travesía · ${e.dom} dominadas</p>
       <button class="primary" onclick="newCards('${k.id}')"${e.pend?"":" disabled"}>${e.pend?"Añadir palabras · quedan "+e.pend:"Paquete completo"}</button></div>`;}).join("")}</div>
-  <p class="hint">Cuando haya más paquetes, de otros idiomas o temas, aparecerán aquí. Tus puntos y tu racha cuentan lo de todos.</p>`+backBtn();
+  <p class="hint">Cuando haya más paquetes, de otros idiomas o temas, aparecerán aquí. Tus millas, tu viento y tu racha cuentan lo de todos.</p>`+backBtn();
   window.scrollTo(0,0);
 }
 function newCards(pk){
@@ -1994,7 +3004,10 @@ function newCards(pk){
 }
 function startLearn(id){
   const c=byId(id);c.st="learning";
-  touchStreak();save();toast("Al tarjetero de Aprendiendo");newCards();
+  touchStreak();
+  const h=deHoy();h.n=(h.n||0)+1;
+  save();toast("Al tarjetero de Aprendiendo");newCards();
+  if(h.n>AJUSTE.avisaNuevas)aviso("nuevas");
 }
 function skipCard(id){
   const i=S.cards.findIndex(c=>c.id===id);
@@ -2007,15 +3020,16 @@ function dataView(){
   const done=S.cards.filter(c=>c.st==="done").length;
   const inplay=S.cards.filter(c=>["learning","d1","d2","w1","w2","m1","m2"].includes(c.st)).length;
   const nexpr=S.cards.filter(isMulti).length;
-  app.innerHTML=`
+  cVuelta=null;
+  app.innerHTML=`${COPIA_EN_NUBE&&mActivo()?'<h2>Copia automática</h2><div class="card man" id="copia">'+cCuadro()+'</div>':""}
   <h2>Datos</h2>
   <div class="card">
-    <p class="sub">Fichas totales: <b style="color:var(--ivory)">${S.cards.length}</b> · En juego: <b style="color:var(--ivory)">${inplay}</b> · Dominadas: <b style="color:var(--brass)">${done}</b> · Puntos: <b style="color:var(--brass)">${S.pts}</b></p>
+    <p class="sub">Fichas totales: <b style="color:var(--ivory)">${S.cards.length}</b> · En juego: <b style="color:var(--ivory)">${inplay}</b> · Dominadas: <b style="color:var(--brass)">${done}</b> · Millas: <b style="color:var(--brass)">${millas()}</b></p>
     <p class="sub" style="margin-top:6px">Palabras sueltas: <b style="color:var(--ivory)">${S.cards.length-nexpr}</b> · Expresiones: <b style="color:var(--ivory)">${nexpr}</b></p>
   </div>
   <div class="menu"><button class="big" onclick="masteredList()"><span>Ver dominadas</span><span class="n">${done}</span></button></div>
-  <h2>Copia de seguridad</h2>
-  <p class="sub">Descarga o copia el archivo completo (fichas y progreso) y guárdalo fuera de la app. Es lo único que te permite recuperarlo todo si cambias de móvil o borras la app.</p>
+  <h2>Copia a mano</h2>
+  <p class="sub">Descarga o copia el archivo completo (fichas y progreso) y guárdalo fuera de la app. ${COPIA_EN_NUBE&&mActivo()?"Hace falta si no usas la automática: sin una de las dos, no hay forma de recuperar nada si cambias de móvil o borras la app":"Es lo único que te permite recuperarlo todo si cambias de móvil o borras la app"}.</p>
   <div class="menu" style="margin-top:10px">
     <button class="primary" onclick="exportData()">Descargar copia</button>
     <button class="ghost" onclick="copyData()">Copiar al portapapeles</button>
