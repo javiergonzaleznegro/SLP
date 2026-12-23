@@ -431,6 +431,11 @@ input[type=search]{-webkit-appearance:none;appearance:none}
 /* ---------- marcador del grupo: viento, de media y travesía ---------- */
 .tabs3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
 .tabs3 button{padding:12px 2px;font-size:15px}
+.ccar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);cursor:pointer}
+.ccar b{display:block;font-weight:400;font-size:17px}.ccar i{display:block;font-style:normal;font-size:14.5px;line-height:1.35;color:var(--faded);margin-top:2px}.ccar .q{color:var(--brass);font-size:24px;line-height:1}
+.cinv{margin-top:12px;border-color:var(--brass)}.cinv p{margin-top:8px}.cinv .row{margin-top:12px}
+.cop{padding:12px 14px;border:1px solid var(--brass);border-radius:14px;margin-top:10px}.cop b{display:block;font-size:18px;font-weight:400}.cop i{display:block;font-style:normal;color:var(--brass);font-size:14.5px;margin-top:2px}.cop span{display:block;color:var(--faded);font-size:15px;margin-top:6px}
+.cest{margin-top:8px}.cgan{margin-top:10px;padding:12px 14px;border-radius:14px;background:rgba(201,160,99,.12);border:1px solid var(--brass);line-height:1.4}
 #mapa{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#0b1b2c;touch-action:pan-y}
 #mapa canvas{position:absolute;inset:0;width:100%;height:100%}
 .fila{padding:14px 2px 9px;border-top:1px solid var(--line);cursor:pointer}
@@ -1006,7 +1011,7 @@ const KEY="bitacora-slp-v1";
    service worker sube en la misma entrega.
    Nota: hasta la 3.9 la app llevó solo dos números, saltándose esta norma. El
    tercero arranca aquí; los números ya publicados no se reescriben. */
-const VERSION="3.13.1";
+const VERSION="3.14.0";
 /* Marcador del grupo. Los dos datos salen del proyecto de Firebase de quien
    publica la app (no son secretos: van en cualquier web que use Firebase).
    VACÍOS = el marcador no existe: ni botón ni una sola petición a internet. */
@@ -1687,6 +1692,9 @@ function rachaRota(){
    vez no ve ninguna: S.ver nace ya con la versión puesta (ver load).
    Al publicar algo que se note, una entrada arriba del todo, con pocas líneas. */
 const NOVEDADES=[
+  {v:"3.14.0",l:[
+    ["🏁","<b>Carreras</b> con tu grupo: en su marcador, «Proponer una carrera». Todos empiezan de 0 y gana el primero que llega. La primera, la Sídney–Hobart."],
+    ["⏱️","La vuelta al mundo se corre <b>a récord</b>: en Travesía sale cuántos días lleva cada uno."]]},
   {v:"3.13.1",l:[
     ["🌍","El <b>globo</b> de la vuelta al mundo ya se gira con un dedo, hacia donde quieras, y se acerca con dos."]]},
   {v:"3.13.0",l:[
@@ -1958,7 +1966,7 @@ function enRuta(mi){
 const BARCO=["M-9.5 -4.6L9.5 -4.6L6.2 1.2Q5.6 2.2 4.4 2.2L-4.6 2.2Q-5.8 2.2 -6.4 1.2Z","M-.6 -6.2L-.6 -19L8 -6.2Z","M-2.6 -6.2L-2.6 -15.5L-8.2 -6.2Z"];
 const vec=(la,lo)=>{const a=la*Math.PI/180,o=lo*Math.PI/180;return [Math.cos(a)*Math.cos(o),Math.cos(a)*Math.sin(o),Math.sin(a)];};
 const Z_MAX=6,Z_FINO=1.7,LAT_MAX=80;
-let GL=null,TIERRA=[null,null],SENTIDO=[1,1],TRAZO=null,GSCR=null;
+let GL=null,TIERRA=[null,null],SENTIDO=[1,1],GSCR=null,R_ELCANO=null;
 /* Dos juegos de costas: el ligero para el globo entero (las de la carta más la Antártida, en
    décimas de grado) y el fino para cuando se acerca (vigésimas). Cada uno se lee una vez,
    y el fino solo si hace falta. */
@@ -1979,18 +1987,36 @@ function costas(fino){
       proyecta(P,GSCR,[e[0],e[1],c[1]*e[2]-c[2]*e[1],c[2]*e[0]-c[0]*e[2],c[0]*e[1]-c[1]*e[0],c[0],c[1],c[2],1]);giro+=vueltas(GSCR,P.length);});
     SENTIDO[k]=giro<0?-1:1;
   }
-  /* el trazado: cada vértice de la ruta en su sitio y, entre dos, pasos de un grado y medio como mucho */
-  if(!TRAZO){TRAZO=[];
-    for(let i=0;i<RUTA.length-1;i++){
-      const P=[RUTA[i]].concat(DETALLE[i]||[],[RUTA[i+1]]),S=[0];
-      for(let j=1;j<P.length;j++)S.push(S[j-1]+Math.hypot(P[j][0]-P[j-1][0],(P[j][1]-P[j-1][1])*Math.cos(P[j][0]*Math.PI/180)));
-      const t=S[S.length-1]||1;
-      for(let j=1;j<P.length;j++){const n=Math.max(1,Math.ceil(Math.max(Math.abs(P[j][0]-P[j-1][0]),Math.abs(P[j][1]-P[j-1][1]))/1.5));
-        for(let h=(i||j>1)?1:0;h<=n;h++){const f=h/n;TRAZO.push([RUTA_MI[i]+(RUTA_MI[i+1]-RUTA_MI[i])*(S[j-1]+(S[j]-S[j-1])*f)/t,vec(P[j-1][0]+(P[j][0]-P[j-1][0])*f,P[j-1][1]+(P[j][1]-P[j-1][1])*f)]);}}
-    }
-  }
   return TIERRA[k];
 }
+/* Un recorrido para el globo: sus puntos, las millas de cada uno, sus paradas con nombre y
+   cómo se pasa de una milla a un punto. El de siempre es la vuelta de Elcano; una carrera
+   trae el suyo (GL.r). */
+function rutaElcano(){return R_ELCANO||(R_ELCANO={P:RUTA,MI:RUTA_MI,E:ESCALAS,D:DETALLE,total:VUELTA,en:enRuta,T:null});}
+function rutaDe(P,total){
+  const rad=Math.PI/180,L=[0];
+  for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],h=Math.pow(Math.sin((b[0]-a[0])*rad/2),2)+Math.cos(a[0]*rad)*Math.cos(b[0]*rad)*Math.pow(Math.sin((b[1]-a[1])*rad/2),2);L.push(L[i-1]+2*Math.asin(Math.sqrt(h)));}
+  const MI=L.map(x=>x/(L[L.length-1]||1)*total),E=[];
+  P.forEach(function(q,i){if(q[2])E.push({i:i,n:q[2],mi:Math.round(MI[i])});});
+  return {P:P,MI:MI,E:E,D:{},total:total,T:null,en:function(mi){
+    let i=1;while(i<MI.length-1&&MI[i]<mi)i++;
+    const k=Math.max(0,Math.min(1,(mi-MI[i-1])/((MI[i]-MI[i-1])||1)));
+    return [P[i-1][0]+(P[i][0]-P[i-1][0])*k,P[i-1][1]+(P[i][1]-P[i-1][1])*k];}};
+}
+/* El trazado de un recorrido: cada vértice en su sitio y, entre dos, pasos de un grado y medio como mucho. */
+function trazoDe(Rt){
+  if(Rt.T)return Rt.T;
+  const T=[],P0=Rt.P,M0=Rt.MI;
+  for(let i=0;i<P0.length-1;i++){
+    const P=[P0[i]].concat(Rt.D[i]||[],[P0[i+1]]),S=[0];
+    for(let j=1;j<P.length;j++)S.push(S[j-1]+Math.hypot(P[j][0]-P[j-1][0],(P[j][1]-P[j-1][1])*Math.cos(P[j][0]*Math.PI/180)));
+    const t=S[S.length-1]||1;
+    for(let j=1;j<P.length;j++){const n=Math.max(1,Math.ceil(Math.max(Math.abs(P[j][0]-P[j-1][0]),Math.abs(P[j][1]-P[j-1][1]))/1.5));
+      for(let h=(i||j>1)?1:0;h<=n;h++){const f=h/n;T.push([M0[i]+(M0[i+1]-M0[i])*(S[j-1]+(S[j]-S[j-1])*f)/t,vec(P[j-1][0]+(P[j][0]-P[j-1][0])*f,P[j-1][1]+(P[j][1]-P[j-1][1])*f)]);}}
+  }
+  return Rt.T=T;
+}
+const zTope=()=>(GL&&GL.zx)||Z_MAX;
 /* Los tres ejes de la vista y el radio del globo en pantalla. */
 function globoEjes(){
   const cv=document.getElementById("globo"),W=cv?cv.clientWidth:0,lo=GL.lo*Math.PI/180,c=vec(GL.la,GL.lo),e=[-Math.sin(lo),Math.cos(lo),0];
@@ -2056,6 +2082,7 @@ function pintaGlobo(){
   const E=globoEjes(),W=E.W,H=W/2,R=E.R,c=E.c,e=E.e,n=E.n,px=Math.min(3,window.devicePixelRatio||1);
   if(cv.width!==Math.round(W*px)){cv.width=Math.round(W*px);cv.height=Math.round(W*px);}
   const g=cv.getContext("2d");g.setTransform(px,0,0,px,W*px/2,W*px/2);g.clearRect(-H,-H,W,W);
+  const Rt=GL.r||rutaElcano(),TZ=trazoDe(Rt);
   const pr=p=>[(p[0]*e[0]+p[1]*e[1])*R,-(p[0]*n[0]+p[1]*n[1]+p[2]*n[2])*R,p[0]*c[0]+p[1]*c[1]+p[2]*c[2]];
   const mar=g.createRadialGradient(-R*.35,-R*.4,R*.1,0,0,R);mar.addColorStop(0,"#1c4260");mar.addColorStop(.65,"#122c43");mar.addColorStop(1,"#0a1826");
   g.beginPath();g.arc(0,0,R,0,7);g.fillStyle=mar;g.fill();
@@ -2098,21 +2125,34 @@ function pintaGlobo(){
   /* la derrota: lo navegado, en latón; lo que falta, a puntos */
   /* un trozo del trazado, de la milla a a la b, con sus dos extremos justos */
   const traza=(a,b)=>{g.beginPath();let on=false;
-    const pon=u=>{const s=pr(u);if(s[2]>.02){on?g.lineTo(s[0],s[1]):g.moveTo(s[0],s[1]);on=true;}else on=false;},punta=m=>{const q=enRuta(m);pon(vec(q[0],q[1]));};
-    punta(a);TRAZO.forEach(function(t){if(t[0]>a&&t[0]<b)pon(t[1]);});punta(b);};
+    const pon=u=>{const s=pr(u);if(s[2]>.02){on?g.lineTo(s[0],s[1]):g.moveTo(s[0],s[1]);on=true;}else on=false;},punta=m=>{const q=Rt.en(m);pon(vec(q[0],q[1]));};
+    punta(a);TZ.forEach(function(t){if(t[0]>a&&t[0]<b)pon(t[1]);});punta(b);};
   g.lineCap="round";g.lineJoin="round";
-  traza(GL.mi,VUELTA);g.setLineDash([1.5,6.5]);g.lineWidth=2.2;g.strokeStyle="#B9CFE0";g.stroke();g.setLineDash([]);
+  traza(GL.mi,Rt.total);g.setLineDash([1.5,6.5]);g.lineWidth=2.2;g.strokeStyle="#B9CFE0";g.stroke();g.setLineDash([]);
   traza(0,GL.mi);g.lineWidth=3;g.strokeStyle="#C9A063";g.stroke();
   /* escalas */
-  const E2=ESCALAS.map(function(x){const p=RUTA[x.i],s=pr(vec(p[0],p[1]));return {x:s[0],y:s[1],z:s[2],e:x,ya:x.mi<=GL.mi};}).filter(s=>s.z>.12&&Math.abs(s.x)<H+6&&Math.abs(s.y)<H+6);
+  const E2=Rt.E.map(function(x){const p=Rt.P[x.i],s=pr(vec(p[0],p[1]));return {x:s[0],y:s[1],z:s[2],e:x,ya:x.mi<=GL.mi};}).filter(s=>s.z>.12&&Math.abs(s.x)<H+6&&Math.abs(s.y)<H+6);
   E2.forEach(function(s){g.beginPath();g.arc(s.x,s.y,3.6,0,7);g.fillStyle=s.ya?"#C9A063":"#0C1B2A";g.fill();g.lineWidth=1.5;g.strokeStyle=s.ya?"#EFE7D6":"#B9CFE0";g.stroke();});
   /* el barco */
-  const yo=enRuta(GL.mi),vyo=vec(yo[0],yo[1]),b=pr(vyo),cajas=[],puestos={};
-  if(b[2]>0){g.save();g.translate(b[0],b[1]);g.beginPath();g.arc(0,0,17,0,7);g.fillStyle="#14273b";g.fill();g.lineWidth=2.2;g.strokeStyle="#C9A063";g.stroke();g.translate(.6,6.8);
+  const yo=Rt.en(GL.mi),vyo=vec(yo[0],yo[1]),b=pr(vyo),cajas=[],puestos={},letra="600 13px "+(getComputedStyle(document.body).fontFamily||"sans-serif");
+  /* los demás barcos de una carrera: un punto con su inicial y, si cabe, su nombre */
+  (GL.otros||[]).forEach(function(o){
+    const q=Rt.en(Math.min(o.mi,Rt.total)),s=pr(vec(q[0],q[1]));
+    if(s[2]<=.05||Math.abs(s[0])>H-12||Math.abs(s[1])>H-12)return;
+    g.beginPath();g.arc(s[0],s[1],11,0,7);g.fillStyle="#14273b";g.fill();g.lineWidth=1.6;g.strokeStyle="#B9CFE0";g.stroke();
+    g.font=letra;g.textAlign="center";g.textBaseline="middle";g.fillStyle="#EFE7D6";g.fillText(Array.from(o.n)[0]||"",s[0],s[1]+.5);g.textAlign="left";
+    o.s=s;cajas.push([s[0]-12,s[1]-12,s[0]+12,s[1]+12]);});
+  if(b[2]>0&&!GL.sinBarco){g.save();g.translate(b[0],b[1]);g.beginPath();g.arc(0,0,17,0,7);g.fillStyle="#14273b";g.fill();g.lineWidth=2.2;g.strokeStyle="#C9A063";g.stroke();g.translate(.6,6.8);
     if(window.Path2D)BARCO.forEach(function(d,i){g.fillStyle=i===1?"#C9A063":"#EFE7D6";g.fill(new Path2D(d));});g.restore();cajas.push([b[0]-19,b[1]-19,b[0]+19,b[1]+19]);}
   /* nombres: primero la siguiente escala y la última; los demás, si caben sin pisarse */
-  const v=viaje(GL.mi),orden=s=>s.e===v.sig?0:s.e===v.ult?1:2-s.z;
-  g.font="600 13px "+(getComputedStyle(document.body).fontFamily||"sans-serif");g.textBaseline="middle";g.lineWidth=3.5;
+  const v=GL.r?{sig:Rt.E.find(x=>x.mi>GL.mi)||null,ult:Rt.E.filter(x=>x.mi<=GL.mi).pop()||null}:viaje(GL.mi),orden=s=>s.e===v.sig?0:s.e===v.ult?1:2-s.z;
+  g.font=letra;g.textAlign="left";g.textBaseline="middle";g.lineWidth=3.5;
+  const cabe=k=>!(Math.hypot(k[0],(k[1]+k[3])/2)>R-2||Math.hypot(k[2],(k[1]+k[3])/2)>R-2||k[0]<-H+2||k[2]>H-2||k[1]<-H+2||k[3]>H-2||cajas.some(o=>k[0]<o[2]&&k[2]>o[0]&&k[1]<o[3]&&k[3]>o[1]));
+  (GL.otros||[]).forEach(function(o){
+    if(!o.s)return;const w=g.measureText(o.n).width;
+    for(const d of [[15,0],[-15-w,0],[-w/2,-19],[-w/2,20]]){const x=o.s[0]+d[0],y=o.s[1]+d[1],k=[x-3,y-9,x+w+3,y+9];if(!cabe(k))continue;
+      g.strokeStyle="rgba(10,24,38,.85)";g.strokeText(o.n,x,y);g.fillStyle="#B9CFE0";g.fillText(o.n,x,y);cajas.push(k);break;}
+    o.s=null;});
   E2.sort((a,b)=>orden(a)-orden(b)).forEach(function(s){
     const nom=s.e.n.split(",")[0],w=g.measureText(nom).width;
     if(puestos[nom])return;
@@ -2123,7 +2163,11 @@ function pintaGlobo(){
   });
   /* el marco y el botón de volver al barco solo salen cuando hacen falta */
   const caja=cv.parentNode;
-  if(caja&&caja.classList){caja.classList.toggle("zm",GL.z>1.02);caja.classList.toggle("ido",GL.z>1.02||vyo[0]*c[0]+vyo[1]*c[1]+vyo[2]*c[2]<.9986);}
+  if(caja&&caja.classList){
+    /* «casa» es la vista de partida: el barco y el globo entero, o el encuadre de una carrera */
+    const ca=GL.casa,vc=ca?vec(ca.la,ca.lo):vyo,zc=ca?ca.z:1,lejos=Math.acos(Math.max(-1,Math.min(1,vc[0]*c[0]+vc[1]*c[1]+vc[2]*c[2])))*180/Math.PI;
+    caja.classList.toggle("zm",GL.z>1.02);caja.classList.toggle("ido",Math.abs(GL.z/zc-1)>.02||lejos>3/zc);
+  }
 }
 /* Un solo dibujo por fotograma, por muchos movimientos del dedo que lleguen. */
 function globoPide(){if(!GL||GL.q)return;GL.q=true;(window.requestAnimationFrame||setTimeout)(function(){if(GL){GL.q=false;pintaGlobo();}});}
@@ -2131,7 +2175,7 @@ function globoPara(){if(GL)GL.an=(GL.an||0)+1;}
 /* Lleva la vista a otro centro y otro aumento, con un giro corto. */
 function globoAnima(la,lo,z){
   if(!GL)return;
-  globoPara();la=gLat(la);z=Math.max(1,Math.min(Z_MAX,z));
+  globoPara();la=gLat(la);z=Math.max(1,Math.min(zTope(),z));
   let d=(lo-GL.lo)%360;if(d>180)d-=360;if(d<-180)d+=360;
   const a={la:GL.la,lo:GL.lo,z:GL.z},raf=window.requestAnimationFrame,quieto=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(quieto||!raf||!window.performance){GL.la=la;GL.lo=a.lo+d;GL.z=z;globoPide();return;}
@@ -2144,11 +2188,11 @@ function globoAnima(la,lo,z){
   })();
 }
 function globoZoom(f){if(GL)globoAnima(GL.la,GL.lo,GL.z*f);}
-function globoCentra(){if(!GL)return;const q=enRuta(GL.mi);globoAnima(q[0],q[1],1);}
+function globoCentra(){if(!GL)return;if(GL.casa){globoAnima(GL.casa.la,GL.casa.lo,GL.casa.z);return;}const q=enRuta(GL.mi);globoAnima(q[0],q[1],1);}
 function globoEscala(k){if(!GL)return;const p=RUTA[ESCALAS[k].i];globoAnima(p[0],p[1],GL.z);window.scrollTo(0,0);}
 /* Dos toques seguidos: acerca ese punto; ya en lo más cerca, vuelve al barco. */
 function globoToque(x,y){
-  if(GL.z>Z_MAX-.05){globoCentra();return;}
+  if(GL.z>zTope()-.05){globoCentra();return;}
   const v=globoEn(x,y);
   if(v)globoAnima(Math.asin(Math.max(-1,Math.min(1,v[2])))*180/Math.PI,Math.atan2(v[1],v[0])*180/Math.PI,GL.z*2);else globoZoom(2);
 }
@@ -2173,7 +2217,7 @@ function globoDedo(){
     if(!GL||!D.has(ev.pointerId))return;
     const a=D.get(ev.pointerId),b=pos(ev);mov+=Math.abs(b[0]-a[0])+Math.abs(b[1]-a[1]);D.set(ev.pointerId,b);
     if(D.size===1){if(!(ag&&globoLleva(ag,b[0],b[1]))){globoGira(b[0]-a[0],b[1]-a[1]);agarra();}}
-    else{const m=medio();GL.z=Math.max(1,Math.min(Z_MAX,z0*m[2]/d0));if(ag)globoLleva(ag,m[0],m[1]);}
+    else{const m=medio();GL.z=Math.max(1,Math.min(zTope(),z0*m[2]/d0));if(ag)globoLleva(ag,m[0],m[1]);}
     globoPide();
   });
   const fin=function(ev){
@@ -2187,7 +2231,7 @@ function globoDedo(){
   };
   cv.addEventListener("pointerup",fin);cv.addEventListener("pointercancel",fin);
   /* en un ordenador: el gesto de pellizco del panel táctil llega como rueda con Ctrl */
-  cv.addEventListener("wheel",function(ev){if(!GL||!ev.ctrlKey)return;ev.preventDefault();globoPara();GL.z=Math.max(1,Math.min(Z_MAX,GL.z*Math.exp(-ev.deltaY*.01)));globoPide();},{passive:false});
+  cv.addEventListener("wheel",function(ev){if(!GL||!ev.ctrlKey)return;ev.preventDefault();globoPara();GL.z=Math.max(1,Math.min(zTope(),GL.z*Math.exp(-ev.deltaY*.01)));globoPide();},{passive:false});
   /* en el iPhone: que la página ni se mueva ni se amplíe mientras el dedo está en el globo */
   ["touchmove","gesturestart","gesturechange"].forEach(t=>cv.addEventListener(t,function(ev){ev.preventDefault();},{passive:false}));
 }
@@ -2576,7 +2620,7 @@ mLoad();
 const grupoLimpio=v=>String(v||"").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"").slice(0,24);
 /* Mi fila: solo números, y el apodo. */
 const V_DIAS=14;                                           // para tu viento de cada uno de los últimos 7 días hacen falta 14
-function miFila(){
+function miFila0(){
   const w=weekData();
   const n=st=>S.cards.filter(c=>st.includes(c.st)).length,a=activity(),ac=acierto30(),vg=vistasGlobal();
   const dias=Object.keys(S.hist||{}).sort();   // mismo arranque que usa activity()
@@ -2593,14 +2637,14 @@ const mDia=f=>new Date(f+"T12:00:00").getTime();
 const filaValida=x=>!!x&&typeof x.n==="string"&&x.n.length>0&&x.n.length<=24&&/^[01]{7}$/.test(x.d)
   &&typeof x.f==="string"&&/^\d{4}-\d\d-\d\d$/.test(x.f)&&!isNaN(mDia(x.f))
   &&[x.r,x.t,x.m,x.v].every(z=>Number.isFinite(z)&&z>=0);
-const X_CLAVES=["ap","t1","t7","t30","tr","dm","pe","ps","vh","du","ac","at","ad","rm","ok","ko","vt","vd","wd","wm"].concat(Array.from({length:V_DIAS},(_,i)=>"h"+i));
+const X_CLAVES=["ap","t1","t7","t30","tr","dm","pe","ps","vh","du","ac","at","ad","rm","ok","ko","vt","vd","wd","wm","ci","cd","cm","cf","vf"].concat(Array.from({length:V_DIAS},(_,i)=>"h"+i));
 /* De la ficha ajena solo se aceptan las cifras conocidas, enteras y posibles; lo demás se tira.
    El viento va en décimas de nudo y ningún día puede pasar del tope. */
 const mEntero=(z,max)=>Number.isFinite(z)&&z>0?Math.min(Math.floor(z),max):0;
 function xLimpio(x){
   if(!x||typeof x!=="object")return null;
   const o={};
-  X_CLAVES.forEach(function(k){o[k]=mEntero(x[k],/^h\d|^wm$/.test(k)?AJUSTE.tope*10:k==="ad"?99999999:999999);});
+  X_CLAVES.forEach(function(k){o[k]=mEntero(x[k],/^h\d|^wm$/.test(k)?AJUSTE.tope*10:/^(ad|cd|cf|vf)$/.test(k)?99999999:999999);});
   return o;
 }
 /* Cada fila cuenta SUS últimos 7 días, hasta el día en que se envió. Para comparar
@@ -2683,16 +2727,16 @@ const mUrl=(ruta,tok)=>MARCADOR.db.replace(/\/+$/,"")+"/g/"+ruta+".json?auth="+e
 /* Sube mi fila solo si ha cambiado desde el último envío. */
 async function mEnviar(){
   if(!mDentro()||navigator.onLine===false)return false;
-  const f=miFila(); if(!f.n)return false;
-  const huella=JSON.stringify(f),E=M.enviados||(M.enviados={});
-  const faltan=M.grupos.filter(g=>E[g]!==huella);          // la misma fila va a cada grupo en el que estoy
+  if(!miFila().n)return false;
+  const E=M.enviados||(M.enviados={}),F={};
+  M.grupos.forEach(function(g){F[g]=JSON.stringify(miFila(g));});     // la ficha es la misma en todos; la carrera, la de cada grupo
+  const faltan=M.grupos.filter(g=>E[g]!==F[g]);
   if(!faltan.length)return true;
   const tok=await mToken();
-  const cuerpo=JSON.stringify(Object.assign({},f,{u:{".sv":"timestamp"}}));
   let mal=0;
   for(const g of faltan){
-    const r=await mPide(mUrl(g+"/"+M.uid,tok),{method:"PUT",headers:{"Content-Type":"application/json"},body:cuerpo});
-    if(r.ok)E[g]=huella;else mal++;
+    const r=await mPide(mUrl(g+"/"+M.uid,tok),{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign(JSON.parse(F[g]),{u:{".sv":"timestamp"}}))});
+    if(r.ok)E[g]=F[g];else mal++;
   }
   mSave();
   if(mal)throw new Error("envio");
@@ -2718,6 +2762,160 @@ function mSync(){
   mEnviar().catch(function(){}).then(function(){mOcupado=false;});
 }
 
+/* ================= CARRERAS DENTRO DE UN GRUPO =================
+   Una carrera tiene salida y meta, y se corre con un grupo que ya existe: uno la propone
+   en el marcador, a los demás les sale la invitación y, el día de salida, todos los
+   apuntados empiezan de 0. Las millas son las de siempre: cada una cuenta en la vuelta
+   al mundo y, desde que uno sale, en la carrera. Gana el primero que llega.
+   Nada de esto vive en el servidor aparte: la carrera de un grupo es la que llevan las
+   fichas de sus miembros (x.ci, cuál; x.cd, día de salida; x.cm, millas; x.cf, día de llegada).
+   En este móvil, M.car[grupo]={i,d,j}: cuál, cuándo sale y cuándo me apunté. */
+const CARRERAS={
+  1:{n:"Sídney–Hobart",mi:628,de:"Sídney",a:"Hobart",dura:"un mes, más o menos",
+     p:[[-33.85,151.27,"Sídney"],[-34.1,151.6],[-36,150.8],[-37.6,150.4],[-39.5,149.6,"Estrecho de Bass"],[-41.5,148.9],[-43.3,148.1],[-43.25,147.6,"Storm Bay"],[-42.88,147.34,"Hobart"]],
+     dato:"Es una regata de verdad: 628 millas náuticas, y sale de Sídney cada 26 de diciembre. La primera, en 1945, iba a ser un crucero entre amigos: nueve barcos que acabaron echando una carrera.",
+     gana:"La primera la ganó el <i>Rani</i>, en 6 días y 14 horas."}
+};
+const C_DIAS=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],C_MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const cIso=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
+const cSuma=(d,n)=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+n);return cIso(x);};
+const cNum=d=>parseInt(d.replace(/-/g,""),10);
+/* De 20261228 a "2026-12-28"; cadena vacía si no es una fecha. */
+function cDia(n){
+  const s=String(Math.floor(n||0));if(!/^\d{8}$/.test(s))return "";
+  const d=s.slice(0,4)+"-"+s.slice(4,6)+"-"+s.slice(6);
+  return isNaN(mDia(d))||cIso(new Date(d+"T12:00:00"))!==d?"":d;
+}
+const cFecha=d=>{const x=new Date(d+"T12:00:00");return C_DIAS[x.getDay()]+" "+x.getDate()+" de "+C_MESES[x.getMonth()];};
+const cCorta=d=>{const x=new Date(d+"T12:00:00");return x.getDate()+" de "+C_MESES[x.getMonth()];};
+const cDias=(a,b)=>Math.round((mDia(b)-mDia(a))/864e5)+1;          // el día de salida es el día 1
+const cLunes=()=>{const x=new Date(today()+"T12:00:00");return cSuma(today(),((8-x.getDay())%7)||7);};
+/* Millas ganadas desde un día, ese día incluido: lo aprendido y lo que empujó el viento. */
+function millasDesde(d){
+  let p=0;Object.keys(S.hist||{}).forEach(function(k){if(k>=d)p+=S.hist[k].p||0;});
+  return Math.max(0,p+millasViento(d));
+}
+/* Mi carrera en un grupo: desde cuándo cuento, cuántas millas llevo y, si llegué, qué día. */
+let cMemo={};
+function cMia(g){
+  const c=(M.car||{})[g];if(!c||!CARRERAS[c.i]||!c.d)return null;
+  const K=CARRERAS[c.i],ini=c.j>c.d?c.j:c.d,hoy=today(),clave=g+c.i+c.d+c.j+hoy+millas();
+  if(cMemo.k===clave)return cMemo.v;
+  let m=0,f=0;
+  if(hoy>=ini){
+    m=millasDesde(ini);
+    if(m>=K.mi){                                  // el día en que crucé la meta
+      let d=ini;
+      for(let n=0;n<4000&&d<=hoy;n++){const sig=cSuma(d,1);if(m-millasDesde(sig)>=K.mi){f=cNum(d);break;}d=sig;}
+      if(!f)f=cNum(hoy);
+    }
+  }
+  cMemo={k:clave,v:{i:c.i,d:c.d,j:c.j,ini:ini,m:m,f:f}};
+  return cMemo.v;
+}
+/* La ficha que va a un grupo: la de siempre y, si en él corro una carrera, sus cuatro cifras. */
+function miFila(g){
+  const f=miFila0(),c=mDentro()?cMia(g||M.grupo):null;
+  Object.assign(f.x,{ci:c?c.i:0,cd:c?cNum(c.d):0,cm:c?Math.min(c.m,999999):0,cf:c?c.f:0,vf:vueltaDia()});     // siempre las mismas cifras; a cero si no hay carrera
+  return f;
+}
+/* La carrera de un grupo, leída de sus fichas (las del marcador, con la mía). Si hubiera más
+   de una, vale la que sale más tarde. Devuelve también la clasificación: primero los que han
+   llegado, por orden de llegada; después, los que más millas llevan. */
+function cGrupo(L){
+  let k=null;
+  (L||[]).forEach(function(p){const x=p.x;if(!x||!x.ci||!CARRERAS[x.ci]||!cDia(x.cd))return;if(!k||x.cd>k.cd||(x.cd===k.cd&&x.ci<k.ci))k={ci:x.ci,cd:x.cd};});
+  if(!k)return null;
+  const K=CARRERAS[k.ci],P=L.filter(p=>p.x&&p.x.ci===k.ci&&p.x.cd===k.cd).map(p=>({n:p.n,yo:!!p.yo,m:Math.min(p.x.cm,K.mi),f:cDia(p.x.cf)?p.x.cf:0,k:p.k}));
+  P.sort((a,b)=>(a.f&&b.f?a.f-b.f:a.f?-1:b.f?1:b.m-a.m)||a.n.localeCompare(b.n,"es"));
+  return {i:k.ci,d:cDia(k.cd),K:K,P:P,fin:P.every(p=>p.f>0),clave:k.ci+"-"+k.cd};
+}
+const cDentro=G=>{const c=(M.car||{})[M.grupo];return !!G&&!!c&&c.i===G.i&&c.d===G.d;};
+/* En el marcador: la invitación, si hay una carrera y no estoy; si no, una línea que lleva a ella. */
+function cLinea(L){
+  const G=cGrupo(L);if(!G)return "";
+  const dentro=cDentro(G),hoy=today();
+  if(!dentro&&!G.fin&&(M.carNo||{})[M.grupo]!==G.clave){
+    const o=G.P.filter(p=>!p.yo),uno=o.length<2,quien=o.length?esc(o[0].n)+(uno?"":" y "+(o.length-1)+" más"):"Alguien";
+    return '<div class="card cinv"><p class="lvltxt">Carrera en el grupo</p><p><b>'+quien+'</b> '+(hoy<G.d?(uno?"propone":"van a correr")+' la <b>'+G.K.n+'</b>, de '+G.K.mi+' millas. Sale el '+cFecha(G.d)+'.':(uno?"corre":"corren")+' la <b>'+G.K.n+'</b>, de '+G.K.mi+' millas. Salió el '+cFecha(G.d)+'.')+
+      '</p><p class="hint">Empiezas de 0'+(hoy<G.d?", como todos":" el día que te apuntes")+'. Tus millas de siempre siguen contando igual.</p><div class="row"><button class="primary" id="capu" onclick="carreraApuntar()">Apuntarme</button><button class="ghost" id="cno" onclick="carreraNo()">Ahora no</button></div></div>';
+  }
+  const yo=G.P.findIndex(p=>p.yo),gan=G.P[0]&&G.P[0].f?G.P[0]:null;
+  const est=G.fin?"terminada"+(gan?" · ganó "+esc(gan.n):""):hoy<G.d?"sale el "+cFecha(G.d):"día "+cDias(G.d,hoy)+(dentro&&yo>=0?" · vas "+(yo+1)+".º de "+G.P.length:"");
+  return '<div class="ccar" id="ccar" onclick="carreraView()" role="button"><span><b>🏁 '+G.K.n+'</b><i>'+est+(dentro?"":" · no estás apuntado")+'</i></span><span class="q">›</span></div>';
+}
+const cBoton=L=>{const G=cGrupo(L);return !G||G.fin?'<button class="ghost" id="mcar" style="margin-top:6px" onclick="carreraHoja()">Proponer una carrera</button>':"";};
+/* Proponer: qué carrera y qué día sale. */
+let cSel={i:1,c:"l"};
+function carreraHoja(){
+  const K=CARRERAS[cSel.i],op=[["m","Mañana",cSuma(today(),1)],["3","En 3 días",cSuma(today(),3)],["l","El lunes",cLunes()]];
+  const d=(op.find(o=>o[0]===cSel.c)||op[2])[2];
+  hoja('<p class="lvltxt">Proponer una carrera</p><div class="cop"><b>🏁 '+K.n+'</b><i>'+K.mi+' millas · '+K.dura+'</i><span>De '+K.de+' a '+K.a+'. Gana el primero que llega.</span></div>'+
+    '<p style="margin-top:14px">¿Cuándo sale?</p><div class="gsel">'+op.map(o=>'<button class="'+(o[0]===cSel.c?"on":"")+'" onclick="cSel.c=\''+o[0]+'\';carreraHoja()">'+o[1]+'</button>').join("")+'</div>'+
+    '<p class="hint" style="margin-top:12px">Saldría el <b style="color:var(--ivory)">'+cFecha(d)+'</b>. Ese día todos los apuntados empiezan de 0. Tus millas de siempre siguen contando igual.</p>'+
+    '<button class="primary" id="cprop" onclick="carreraProponer(\''+d+'\')">Proponer al grupo</button><button class="ghost" style="margin-top:8px" onclick="cierraHoja()">Ahora no</button>');
+}
+function cPon(i,d){(M.car||(M.car={}))[M.grupo]={i:i,d:d,j:today()};if(M.carNo)delete M.carNo[M.grupo];cMemo={};mSave();}
+function carreraProponer(d){if(!cierraHoja())return;cPon(cSel.i,d);boardView();}
+function carreraApuntar(){const G=cGrupo(bL);if(!G)return;cPon(G.i,G.d);boardView();}
+function carreraNo(){const G=cGrupo(bL);if(!G)return;(M.carNo||(M.carNo={}))[M.grupo]=G.clave;mSave();boardPaint(bEstado);}
+let cDeja=0;
+function carreraDejar(b){
+  if(Date.now()-cDeja>4000){cDeja=Date.now();b.textContent="Toca otra vez para dejar la carrera";return;}
+  const G=cGrupo(bL);cDeja=0;if(M.car)delete M.car[M.grupo];if(G)(M.carNo||(M.carNo={}))[M.grupo]=G.clave;cMemo={};mSave();boardView();
+}
+/* La pantalla de la carrera: el mapa con cada barco y la clasificación. */
+function carreraView(){
+  const G=cGrupo(bL);if(!G){boardView();return;}
+  const K=G.K,dentro=cDentro(G),hoy=today(),antes=hoy<G.d,mia=(M.car||{})[M.grupo],yo=G.P.find(p=>p.yo)||null,gan=G.P[0]&&G.P[0].f?G.P[0]:null;
+  const falta=cDias(hoy,G.d)-1;
+  const est=G.fin?"Terminada.":antes?"Sale el "+cFecha(G.d)+". "+(falta===1?"Falta 1 día.":"Faltan "+falta+" días."):"Día "+cDias(G.d,hoy)+"."+(dentro&&mia.j>G.d?" Tú saliste el "+cCorta(mia.j)+".":"");
+  const fila=function(p,i){
+    const X=(2+316*p.m/K.mi).toFixed(1),col=p.yo?"#C9A063":"#8fb3cf";
+    return '<div class="fila'+(p.yo?" yo":"")+(p.k>1?" old":"")+'" style="cursor:default"><div class="a"><span class="p">'+(antes?"":i+1)+'</span><span class="n"><b>'+esc(p.n)+(p.yo?" · tú":"")+'</b><i>'+
+      (antes?"apuntado":p.f?"llegó el "+cCorta(cDia(p.f))+(p.yo?", en "+cDias(yo&&mia?(mia.j>G.d?mia.j:G.d):G.d,cDia(p.f))+" días":""):"le faltan "+(K.mi-p.m))+(p.k>1?" · hace "+p.k+" días":"")+'</i></span><span class="v">'+
+      (antes?"":p.f?"🏁":p.m+'<small>'+(p.m===1?"milla":"millas")+'</small>')+'</span></div>'+
+      (antes?"":'<svg class="via" viewBox="0 0 330 16" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M2 8H328" stroke="#41627e" stroke-width="2" stroke-dasharray="1.5 7"/><path d="M2 8H'+X+'" stroke="'+col+'" stroke-width="2.6"/><circle cx="'+X+'" cy="8" r="4.2" fill="'+col+'"/></svg>')+'</div>';
+  };
+  app.innerHTML='<button class="back" style="padding:10px 0 4px" onclick="boardView()">‹ Volver al marcador</button><p class="lvltxt" style="margin-top:6px">Carrera del grupo</p>'+
+    '<h2 style="margin-top:4px">'+K.n+'</h2><p class="sub">'+K.mi+' millas · gana el primero que llega</p><p class="cest" id="cest">'+est+'</p>'+
+    (gan?'<p class="cgan">🏆 <b>'+esc(gan.n)+'</b> '+(gan.yo?"has":"ha")+' ganado la carrera. '+K.gana+'</p>':"")+
+    '<div id="gbox"><canvas id="globo" aria-label="Mapa de la carrera con cada barco. Se gira con un dedo y se acerca con dos."></canvas>'+
+      '<button class="gb" id="gmas" onclick="globoZoom(1.8)" aria-label="Acercar"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button>'+
+      '<button class="gb" id="gmen" onclick="globoZoom(1/1.8)" aria-label="Alejar"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 10h12"/></svg></button>'+
+      '<button class="gb" id="gyo" onclick="globoCentra()" aria-label="Volver a ver la carrera entera"><svg viewBox="-12 -21 24 25" fill="currentColor" aria-hidden="true">'+BARCO.map(d=>'<path d="'+d+'"/>').join("")+'</svg></button></div>'+
+    '<div id="cbd" style="margin-top:10px">'+G.P.map(fila).join("")+'</div>'+
+    '<div class="card" style="margin-top:14px"><p>'+K.dato+(gan?"":" "+K.gana)+'</p></div>'+
+    (dentro?'<button class="helplink" id="cdej" onclick="carreraDejar(this)">Dejar la carrera</button>'
+      :G.fin?"":'<button class="primary" id="capu2" style="margin-top:14px" onclick="carreraApuntar()">Apuntarme</button>')+
+    '<button class="back" onclick="boardView()">‹ Volver al marcador</button>';
+  /* el mapa: el recorrido entero encuadrado, mi barco y los de los demás */
+  const Rt=K.r||(K.r=rutaDe(K.p,K.mi)),m=[0,0,0];
+  K.p.forEach(function(q){const u=vec(q[0],q[1]);m[0]+=u[0];m[1]+=u[1];m[2]+=u[2];});
+  const h=Math.hypot(m[0],m[1],m[2])||1,cu=[m[0]/h,m[1]/h,m[2]/h];
+  let ab=0;K.p.forEach(function(q){const u=vec(q[0],q[1]);ab=Math.max(ab,Math.acos(Math.max(-1,Math.min(1,u[0]*cu[0]+u[1]*cu[1]+u[2]*cu[2]))));});
+  const la=Math.asin(cu[2])*180/Math.PI,lo=Math.atan2(cu[1],cu[0])*180/Math.PI,z=Math.max(1,Math.min(12,.72/(ab||1)));
+  GL={mi:dentro&&yo&&!antes?yo.m:0,la:la,lo:lo,z:z,r:Rt,zx:14,casa:{la:la,lo:lo,z:z},sinBarco:!dentro,
+      otros:G.P.filter(p=>!p.yo).map(p=>({n:p.n,mi:antes?0:p.m})).reverse()};
+  pintaGlobo();globoDedo();window.scrollTo(0,0);
+}
+/* La vuelta al mundo se corre a récord: no hay salida común, cada uno sale el día que
+   empieza y cuenta en cuántos días la da. El día en que completé la primera (x.vf) se
+   busca una vez en el historial, por mitades. */
+let vMemo={};
+function vueltaDia(){
+  const t=millas();if(t<VUELTA)return 0;
+  const hoy=today(),k=hoy+t;if(vMemo.k===k)return vMemo.v;
+  const dias=Object.keys(S.hist||{}).sort(),d0=dias[0]||hoy;let a=0,b=cDias(d0,hoy)-1;
+  while(a<b){const m=(a+b)>>1;if(t-millasDesde(cSuma(d0,m+1))>=VUELTA)b=m;else a=m+1;}
+  vMemo={k:k,v:cNum(cSuma(d0,a))};return vMemo.v;
+}
+const cDiaVuelta=x=>{const X=x.x,d=X&&cDia(X.ad);if(!d)return "";const f=cDia(X.vf);return f&&f>=d?" · la 1.ª, en "+cDias(d,f)+" días":" · día "+cDias(d,x.f);};
+function cRecord(L){
+  let m=null;
+  L.forEach(function(p){const X=p.x,d=X&&cDia(X.ad),f=X&&cDia(X.vf);if(d&&f&&f>=d){const n=cDias(d,f);if(!m||n<m.n)m={n:n,p:p};}});
+  return m?'<p class="hint" id="vrec" style="margin:8px 0 0">Récord del grupo: <b style="color:var(--ivory)">'+esc(m.p.n)+'</b>, la vuelta en '+m.n+' días.</p>':"";
+}
 function boardView(){
   if(!mActivo()){home();return;}
   if(!mDentro()){
@@ -2725,7 +2923,7 @@ function boardView(){
   <p class="sub">El viento de cada uno, y por dónde va en la vuelta al mundo.</p>
   <div class="man"><div class="card" style="margin-top:14px"><p class="lvltxt">Ahora está apagado</p>
     <p style="margin-top:8px">Si te unes, este móvil enviará a un servidor (Firebase, de Google), cuando estudies y haya conexión:</p>
-    <ul><li>tu apodo,</li><li>qué días has estudiado, tu racha y tu porcentaje de días,</li><li>cuántas tarjetas ves y tu acierto en los repasos,</li><li>tu viento de los últimos 14 días: lo que has trabajado cada día, en nudos,</li><li>tus millas,</li><li>tu travesía: cuántas fichas tienes en cada fase, no cuáles,</li><li>la fecha del envío.</li></ul>
+    <ul><li>tu apodo,</li><li>qué días has estudiado, tu racha y tu porcentaje de días,</li><li>cuántas tarjetas ves y tu acierto en los repasos,</li><li>tu viento de los últimos 14 días: lo que has trabajado cada día, en nudos,</li><li>tus millas y el día en que das la vuelta al mundo,</li><li>si corres una carrera con el grupo: cuál, tus millas en ella y el día en que llegas,</li><li>tu travesía: cuántas fichas tienes en cada fase, no cuáles,</li><li>la fecha del envío.</li></ul>
     <p>Nada más: ni qué palabras estudias ni qué contestas. Lo ve quien tenga el código del grupo. Puedes dejarlo cuando quieras y tu fila se borra.</p></div></div>
   <label class="namefield"><span class="lvltxt">Tu apodo</span>
     <input type="text" id="nom" maxlength="24" autocomplete="off" autocapitalize="words" enterkeyhint="next" placeholder="Como te verán los demás" value="${esc(S.nombre||"")}" oninput="setName(this.value)" onchange="save();if(!this.value.trim())this.value=S.nombre||''"></label>
@@ -2758,7 +2956,7 @@ function boardFila(x,i,tab){
   const cab=(c,p,pie,v)=>'<div class="fila'+c+(x.yo?" yo":"")+(x.k>1?" old":"")+'" onclick="boardPerson('+i+')"><div class="a">'+(p==null?"":'<span class="p">'+p+'</span>')+'<span class="n"><b>'+esc(x.n)+(x.yo?" · tú":"")+'</b><i>'+pie+'</i></span><span class="v">'+v+'</span></div>';
   if(tab==="t"){
     const X=(2+316*(x.mi%VUELTA)/VUELTA).toFixed(1);
-    return cab(" tr",null,zona+(ago?" · "+ago:""),x.mi+'<small>'+(x.mi===1?"milla":"millas")+'</small>'+(x.yo&&millasViento()?'<i>'+millasViento()+' las puso el viento</i>':""))+
+    return cab(" tr",null,zona+cDiaVuelta(x)+(ago?" · "+ago:""),x.mi+'<small>'+(x.mi===1?"milla":"millas")+'</small>'+(x.yo&&millasViento()?'<i>'+millasViento()+' las puso el viento</i>':""))+
       '<svg class="via" viewBox="0 0 330 16" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M2 8H328" stroke="#41627e" stroke-width="2" stroke-dasharray="1.5 7"/><path d="M2 8H'+X+'" stroke="'+(x.yo?"#C9A063":"#8fb3cf")+'" stroke-width="2.6"/><circle cx="'+X+'" cy="8" r="4.6" fill="#EFE7D6"/></svg></div>';
   }
   if(tab==="m"){
@@ -2779,19 +2977,21 @@ function boardPaint(estado){
     :(V?"Sin conexión: esto es lo último que bajé, "+mHace(V.t)+".":"Sin conexión: aún no he podido bajar el marcador."))+
     (R.viejas?" "+R.viejas+(R.viejas===1?" persona lleva":" personas llevan")+" más de un mes sin dar señales y no "+(R.viejas===1?"sale":"salen")+".":"");
   /* Si no ha cambiado nada, no se repinta: el viento sigue soplando donde estaba. */
-  const firma=bTab+M.grupo+JSON.stringify(R)+M.grupos.join(),mb=document.getElementById("mbd");
+  const firma=bTab+M.grupo+JSON.stringify(R)+M.grupos.join()+JSON.stringify(M.carNo||0),mb=document.getElementById("mbd");
   if(mb&&mb.isConnected&&firma===bFirma){document.getElementById("mst").textContent=st;return;}
   bFirma=firma;
   const tab=(t,n)=>'<button class="'+(bTab===t?"primary":"ghost")+'" onclick="boardTab(\''+t+'\')">'+n+'</button>';
   app.innerHTML=topBack()+`<h2 style="margin-top:6px">Marcador del grupo</h2>
   <p class="sub"><b style="color:var(--ivory)">${esc(grupoNombre(M.grupo))}</b> · ${R.L.length} ${R.L.length===1?"persona":"personas"}</p>
   ${M.grupos.length>1?'<div class="gsel">'+M.grupos.map(g=>'<button class="'+(g===M.grupo?"on":"")+'" onclick="boardGo(\''+g+'\')">'+esc(grupoNombre(g).replace(/^Grupo /,""))+'</button>').join("")+'</div>':""}
+  ${cLinea(R.L)}
   <div class="tabs3">${tab("v","Viento")}${tab("m","De media")}${tab("t","Travesía")}</div>
   ${bTab==="m"||!R.L.length?"":'<div id="mapa" role="img" aria-label="'+(bTab==="v"?"El viento de cada uno: abajo la calma, arriba el mejor":"Por dónde va cada uno en la vuelta al mundo")+'"></div>'}
-  <div id="mbd">${R.L.length?R.L.map((x,i)=>boardFila(x,i,bTab)).join(""):'<div class="empty">Todavía no hay nadie.</div>'}</div>
+  ${bTab==="t"?cRecord(R.L):""}<div id="mbd">${R.L.length?R.L.map((x,i)=>boardFila(x,i,bTab)).join(""):'<div class="empty">Todavía no hay nadie.</div>'}</div>
   <p class="hint" id="mst" style="margin:10px 0 14px">${st}</p>
   <div class="row"><button class="ghost" onclick="boardView()">Actualizar</button><button class="ghost" id="minv" onclick="boardInvite()">Invitar</button></div>
-  <p class="hint">${bTab==="v"?"El viento es lo que ha estudiado cada uno en sus últimos 7 días. La estela de cada barco es esa semana. ":bTab==="m"?"Cuenta desde el primer día de cada uno. ":"Por dónde va cada uno en la ruta de Elcano. "}Toca a una persona para ver su ficha. Tu fila se envía sola cuando estudias con conexión.</p>
+  <p class="hint">${bTab==="v"?"El viento es lo que ha estudiado cada uno en sus últimos 7 días. La estela de cada barco es esa semana. ":bTab==="m"?"Cuenta desde el primer día de cada uno. ":"Por dónde va cada uno en la ruta de Elcano y cuántos días lleva. Aquí no hay salida común: se corre a récord. "}Toca a una persona para ver su ficha. Tu fila se envía sola cuando estudias con conexión.</p>
+  ${cBoton(R.L)}
   <button class="ghost" id="medit" style="margin-top:6px" onclick="boardEdit()">Mis grupos y mi apodo</button>
   <button class="helplink" id="mleave" onclick="boardLeave()">Dejar de compartir</button>`+backBtn();
   bDibuja();
