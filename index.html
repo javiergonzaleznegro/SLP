@@ -3912,7 +3912,7 @@ function activity(){
   const todas=Object.keys(S.hist||{}).sort();
   if(!todas.length&&!S.actFrom)return null;
   const first=(S.actFrom&&(!todas.length||S.actFrom>todas[0]))?S.actFrom:todas[0];
-  const keys=todas.filter(k=>k>=first);
+  const keys=todas.filter(k=>k>=first&&k<=today());        // un día apuntado «mañana» (al volar al oeste) no cuenta todavía
   const ini=new Date(first+"T12:00:00");
   const hoy=new Date(); hoy.setHours(12,0,0,0);
   const activos=keys.length;
