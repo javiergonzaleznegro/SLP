@@ -1014,7 +1014,7 @@ const KEY="bitacora-slp-v1";
    service worker sube en la misma entrega.
    Nota: hasta la 3.9 la app llevó solo dos números, saltándose esta norma. El
    tercero arranca aquí; los números ya publicados no se reescriben. */
-const VERSION="3.14.2";
+const VERSION="3.14.3";
 /* Marcador del grupo. Los dos datos salen del proyecto de Firebase de quien
    publica la app (no son secretos: van en cualquier web que use Firebase).
    VACÍOS = el marcador no existe: ni botón ni una sola petición a internet. */
@@ -1722,6 +1722,8 @@ function rachaRota(){
    vez no ve ninguna: S.ver nace ya con la versión puesta (ver load).
    Al publicar algo que se note, una entrada arriba del todo, con pocas líneas. */
 const NOVEDADES=[
+  {v:"3.14.3",l:[
+    ["📦","Dos <b>paquetes</b> nuevos, de 60 palabras cada uno: Inglés B2 y Francés B1."]]},
   {v:"3.14.2",l:[
     ["🏁","Las <b>carreras</b> salen a los 5 o 7 días de proponerlas. Si te invitan, lo verás en la portada."],
     ["🏆","En cuanto alguien gana, ya se puede proponer <b>la siguiente</b>."],
@@ -4203,7 +4205,9 @@ const PACKS=[
   {nombre:"Inglés · SLP 2",corto:"Funcional",id:"en-slp2",lang:"en",slp:2,n:60,v:1,ico:"📗",sub:"rutina de trabajo, averías y noticias",nota:"Para el nivel 2 del SLP: el trabajo de cada día, las averías y las noticias."},
   {nombre:"Francés A2 · Salir de apuros",corto:"Salir de apuros",id:"fr-a2",lang:"fr",nivel:"A2",n:60,v:1,ico:"🧳",sub:"viajes, compras, médico y casa",nota:"Para arreglárselas: viajes, compras, el médico, la casa y las citas."},
   {nombre:"Inglés · SLP 4",corto:"Experto",id:"en-slp4",lang:"en",slp:4,n:60,v:2,ico:"📙",sub:"negociar, doctrina y doble sentido",nota:"Para el nivel 4 del SLP: negociar, hablar de doctrina y no perderse los dobles sentidos."},
-  {nombre:"Inglés C1 · Sonar natural",corto:"Sonar natural",id:"en-c1",lang:"en",nivel:"C1",n:60,v:2,ico:"🎻",sub:"registro formal e ideas abstractas",nota:"Para sonar natural: registro formal, matices e ideas abstractas."}
+  {nombre:"Inglés C1 · Sonar natural",corto:"Sonar natural",id:"en-c1",lang:"en",nivel:"C1",n:60,v:2,ico:"🎻",sub:"registro formal e ideas abstractas",nota:"Para sonar natural: registro formal, matices e ideas abstractas."},
+  {nombre:"Inglés B2 · Matizar",corto:"Matizar",id:"en-b2",lang:"en",nivel:"B2",n:60,v:1,ico:"🎯",sub:"debates, noticias y falsos amigos",nota:"Para matizar: debates, noticias, carácter y falsos amigos."},
+  {nombre:"Francés B1 · Hablar con soltura",corto:"Hablar con soltura",id:"fr-b1",lang:"fr",nivel:"B1",n:60,v:1,ico:"💬",sub:"opinar, trabajo y sentimientos",nota:"Para opinar, hablar del trabajo y decir cómo te sientes."}
 ];
 const packOf=c=>c.pk||PACKS[0].id;
 const lenguaDe=c=>(PACKS.find(k=>k.id===packOf(c))||PACKS[0]).lang;
