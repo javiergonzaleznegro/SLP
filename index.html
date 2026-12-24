@@ -71,6 +71,8 @@ h2{font-family:var(--disp);font-weight:500;letter-spacing:.14em;text-transform:u
 .tile .top span{font-size:13px;color:var(--faded)}
 .tile .cap{font-family:var(--disp);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faded)}
 .tile .cap.go{color:var(--brass);display:flex;align-items:center;gap:6px}
+.tile .cap.inv{letter-spacing:.03em;white-space:nowrap}
+@media(max-width:345px){.tile .cap.inv{font-size:9px;letter-spacing:0}}
 .mini{display:block;height:6px;background:var(--ink);border:1px solid var(--line);border-radius:4px;overflow:hidden}
 .mini i{display:block;height:100%;background:var(--brass)}
 /* Últimos 7 días: hoy a la derecha. Lleno = día con estudio. */
@@ -245,7 +247,7 @@ input[type=search]{-webkit-appearance:none;appearance:none}
 .amn:last-child{margin-bottom:0}
 .amn span{display:block;font-family:var(--disp);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);margin-bottom:3px}
 .amn b{color:var(--brass);font-weight:700}
-/* primer nivel: los dibujos y el resumen */
+/* arriba, los dibujos y el resumen */
 .dib{text-align:center;font-size:clamp(34px,11.6vw,46px);line-height:1.2;letter-spacing:.12em;text-indent:.12em;white-space:nowrap;margin:0 0 9px}
 .dib.d4{font-size:clamp(27px,8.8vw,36px)}      /* la propia puede llevar cuatro */
 .anclas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 4px}
@@ -253,8 +255,7 @@ input[type=search]{-webkit-appearance:none;appearance:none}
 .anclas b,.cuento b{color:var(--brass);font-weight:700}
 .cuento{font-size:16px;line-height:1.5;color:var(--ivory);margin:0 0 4px}
 .cuento i{font-style:normal;color:var(--brass);letter-spacing:.1em}
-.asmas{display:block;margin:4px auto -6px;padding:0 18px;min-height:44px;background:transparent;color:var(--brass);font-size:15px}
-/* segundo nivel: entera */
+/* y debajo, entera */
 .entera{border-top:1px dashed var(--line);margin-top:10px;padding-top:14px}
 .entera>.lvltxt{margin:0 0 10px}
 .entera>.anclas{margin-bottom:14px}
@@ -266,6 +267,7 @@ input[type=search]{-webkit-appearance:none;appearance:none}
 #pista .dib.d4{font-size:clamp(34px,10.6vw,44px)}
 #pista .cuento{margin-top:14px}
 #controls,#tctrl,.assoc{scroll-margin-bottom:calc(18px + env(safe-area-inset-bottom))}
+.assoc{scroll-margin-top:calc(62px + env(safe-area-inset-top))}
 #controls .row .primary,#tctrl .row .primary{flex:1.5;width:auto}
 #controls .row .ghost,#tctrl .row .ghost{flex:1;width:auto}
 #cctrl{position:sticky;bottom:0;z-index:2;margin:0 -16px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(12,27,42,0),var(--ink) 14px)}
@@ -435,6 +437,7 @@ input[type=search]{-webkit-appearance:none;appearance:none}
 .ccar b{display:block;font-weight:400;font-size:17px}.ccar i{display:block;font-style:normal;font-size:14.5px;line-height:1.35;color:var(--faded);margin-top:2px}.ccar .q{color:var(--brass);font-size:24px;line-height:1}
 .cinv{margin-top:12px;border-color:var(--brass)}.cinv p{margin-top:8px}.cinv .row{margin-top:12px}
 .cop{padding:12px 14px;border:1px solid var(--brass);border-radius:14px;margin-top:10px}.cop b{display:block;font-size:18px;font-weight:400}.cop i{display:block;font-style:normal;color:var(--brass);font-size:14.5px;margin-top:2px}.cop span{display:block;color:var(--faded);font-size:15px;margin-top:6px}
+.ctr{margin:14px 0 10px;font-size:15px;line-height:1.4;color:var(--faded)}.ctr b{color:var(--ivory);font-weight:600}
 .cest{margin-top:8px}.cgan{margin-top:10px;padding:12px 14px;border-radius:14px;background:rgba(201,160,99,.12);border:1px solid var(--brass);line-height:1.4}
 #mapa{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#0b1b2c;touch-action:pan-y}
 #mapa canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -1011,7 +1014,7 @@ const KEY="bitacora-slp-v1";
    service worker sube en la misma entrega.
    Nota: hasta la 3.9 la app llevó solo dos números, saltándose esta norma. El
    tercero arranca aquí; los números ya publicados no se reescriben. */
-const VERSION="3.14.1";
+const VERSION="3.14.2";
 /* Marcador del grupo. Los dos datos salen del proyecto de Firebase de quien
    publica la app (no son secretos: van en cualquier web que use Firebase).
    VACÍOS = el marcador no existe: ni botón ni una sola petición a internet. */
@@ -1161,7 +1164,7 @@ function streakCount(){
   return n;
 }
 /* Tarjetas vistas: una por cada respuesta que cuenta (ver cuenta()), en Entrenar o en
-   Repasar hoy, se supiera o no. Va en su propio registro (S.vis), aparte del
+   Repasar hoy, se supiera o no; y una por cada asociación leída (ver asocLee()). Va en su propio registro (S.vis), aparte del
    historial, para no cambiar qué cuenta como día de estudio ni la racha. */
 function logView(){
   if(!S.vis)S.vis={};
@@ -1224,6 +1227,8 @@ const byId=id=>S.cards.find(c=>c.id===id);
 const AJUSTE={
   vez:[3,1,1],          // una palabra, la 1.ª, la 2.ª y la 3.ª vez del día; desde la 4.ª, nada
   espera:2000,          // milisegundos que hay que tenerla delante antes de mirar la respuesta
+  leer:12,              // segundos con la asociación abierta para que cuente: la escena más larga, a ritmo normal, pide 11; leerla toda, 18 de media
+  asocia:1,             // puntos por leerla, los mismos que una segunda vez
   reto:20,              // tarjetas al día mientras nadie elija otra cosa
   premioReto:.25,       // cumplir el reto suma esta parte de su número: el de 20, 5
   racha:.02,            // el primer día seguido suma 1 y cada día un 2 % más…
@@ -1302,15 +1307,39 @@ function cuenta(c){
   yaContada=null;
   if(Date.now()-tFrente<AJUSTE.espera){seguidas++;if(seguidas%3===0)aviso("rapida");return "muy rápida: no suma";}
   seguidas=0;
-  const h=deHoy(),n=h.v[c.id]||0,t=today();
+  const h=deHoy(),n=h.v[c.id]||0;
   if(n>=AJUSTE.vez.length){aviso("cuarta");return "hoy ya no suma";}
   h.v[c.id]=n+1;
+  suma(AJUSTE.vez[n]);
+  return "";
+}
+/* Una tarjeta más para hoy, con sus puntos. */
+function suma(p){
   if(!S.esf)S.esf={};
-  const e=S.esf[t]||(S.esf[t]=[0,0,0]),r=retoHoy(),antes=e[1]>=r;
-  e[0]+=AJUSTE.vez[n];e[1]++;apuntaReto(e);
+  const t=today(),e=S.esf[t]||(S.esf[t]=[0,0,0]),r=retoHoy(),antes=e[1]>=r;
+  e[0]+=p;e[1]++;apuntaReto(e);
   logView();
   if(!antes&&e[1]>=r)toast("Reto cumplido: "+r+" tarjetas");
-  return "";
+}
+/* Leer la asociación de una palabra también cuenta, como una tarjeta más: una vez al día por
+   palabra y aparte de sus tres. Los segundos corren solo mientras se puede leer: con la app
+   delante, sin una hoja encima y con la caja a la vista. Si se abre otra, la que se lee es la
+   última; si se cierra antes de tiempo, la próxima vez empieza de cero. */
+let leyendo=0;
+function asocLee(id){
+  clearInterval(leyendo);
+  const leida=()=>!!(S.hoy&&S.hoy.d===today()&&S.hoy.a&&S.hoy.a[id]);
+  if(leida())return;
+  let s=0;
+  leyendo=setInterval(function(){
+    const e=document.getElementById("as-"+id);
+    if(!e||e.classList.contains("hidden")||leida()){clearInterval(leyendo);return;}
+    const r=e.getBoundingClientRect();
+    if(document.hidden||document.getElementById("hoja").innerHTML||r.bottom<60||r.top>innerHeight-60||++s<AJUSTE.leer)return;
+    clearInterval(leyendo);
+    const h=deHoy();(h.a||(h.a={}))[id]=1;
+    touchStreak();suma(AJUSTE.asocia);save();
+  },1000);
 }
 const pastilla=t=>t?'<p class="nosuma"><span>'+t+'</span></p>':"";
 /* ---------- comodín ----------
@@ -1374,10 +1403,9 @@ const app=document.getElementById("app");
 const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");     // lo que no sea texto (una ficha importada con un número) se pinta como texto
 /* ---------- LAS ASOCIACIONES ----------
    Van detrás de su botón, para que la ficha quede limpia y uno intente recordar primero.
-   Tienen dos niveles: al abrirla salen los dibujos y el resumen (de qué trozo de la palabra
-   se agarra cada cosa); «Más ayuda» la cuenta entera: la escena, el toque absurdo, qué
-   recordar y por qué funciona. Ahí dentro se puede escribir otra propia o mandarla como
-   postal. Los textos van en cada ficha (assoc) y los dibujos y el resumen, en ESCENAS o,
+   Al abrirla sale entera: los dibujos y el resumen (de qué trozo de la palabra se agarra cada
+   cosa) y, debajo, la escena, el toque absurdo, qué recordar y por qué funciona. Ahí mismo se
+   puede escribir otra propia o mandarla como postal. La pista del repaso enseña solo lo primero. Los textos van en cada ficha (assoc) y los dibujos y el resumen, en ESCENAS o,
    en las fichas de los paquetes que se descargan, en su campo esc. */
 const llano=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’‘]/g,"'").replace(/œ/g,"oe").replace(/æ/g,"ae");
 const largas=t=>llano(t).split(/[^a-z]+/).filter(w=>w.length>3);
@@ -1417,13 +1445,13 @@ const miaTexto=t=>t.replace(EMOJI,"").replace(/[\u200D\uFE0F]/g,"").replace(/\s+
 const deLaFicha=(w,t)=>w.length>2&&(llano(t).split(/[^a-z]+/).includes(llano(w))||delata(w,t));
 const miaTrozos=c=>miaTexto(c.mia).split(/(\p{L}+)/u).map((w,i)=>[w,i%2===1&&(deLaFicha(w,c.en)||deLaFicha(w,c.es))]);
 const ancla=h=>'<span>'+h+'</span>', anclas=L=>L.length?'<div class="anclas">'+L.map(ancla).join("")+'</div>':"";
-const ASOC=["🧠 Asociación","🧠 Ocultar asociación"], ASMAS=["Más ayuda ▾","Menos ▴"];
+const ASOC=["🧠 Asociación","🧠 Ocultar asociación"];
 function assocBlock(c){
   if(!c.assoc&&!c.mia)return "";
   return '<button class="assocbtn" onclick="asocAbre(\''+c.id+'\',this)">'+ASOC[0]+'</button>'+
     '<div id="as-'+c.id+'" class="assoc hidden">'+asocHtml(c)+'</div>';
 }
-function asocHtml(c,entera){
+function asocHtml(c){
   const a=c.assoc||{},e=escena(c),mia=!!c.mia;
   const dibujos=d=>d?'<div class="dib'+d4(d)+'">'+esc(d)+'</div>':"";      // esc: una ficha restaurada o importada no es de fiar
   const L=e.anc.map(x=>"<b>"+esc(x.en)+"</b> "+(x.igual?"≈":"·")+" "+esc(x.es));
@@ -1431,8 +1459,7 @@ function asocHtml(c,entera){
   const parte=(t,h)=>h?'<p class="amn"><span>'+t+'</span>'+h+'</p>':"";
   return (mia?dibujos(miaDib(c.mia))+'<p class="cuento">'+miaTrozos(c).map(x=>x[1]?"<b>"+esc(x[0])+"</b>":esc(x[0])).join("")+'</p>'
              :dibujos(e.dib)+an)+
-    '<button class="asmas" onclick="asocMas(this)">'+ASMAS[entera?1:0]+'</button>'+
-    '<div class="entera'+(entera?"":" hidden")+'">'+
+    '<div class="entera">'+
       (mia&&c.assoc?'<p class="lvltxt">La de TAVI</p>'+dibujos(e.dib)+an:"")+
       parte("🎬 La escena",realza(a.scene||"",e.real))+parte("😂 El toque absurdo",esc(a.funny||""))+
       parte("🧠 Qué recordar",realza(a.recall||""))+parte("💡 Por qué funciona",esc(a.why||""))+
@@ -1444,9 +1471,8 @@ function asocAbre(id,b){
   e.classList.toggle("hidden");b.textContent=ASOC[abre?1:0];
   if(!abre)return;
   const p=document.getElementById("pista");if(p)p.innerHTML="";      // los dibujos de la pista son estos mismos
-  aviso("asocia");e.scrollIntoView({block:"nearest"});
+  aviso("asocia");e.scrollIntoView({block:"nearest"});asocLee(id);
 }
-function asocMas(b){const e=b.nextElementSibling;e.classList.toggle("hidden");b.textContent=ASMAS[e.classList.contains("hidden")?0:1];}
 function asocPinta(c){const e=document.getElementById("as-"+c.id);if(e)e.innerHTML=asocHtml(c);}
 
 /* --- La pista: los dibujos y el resumen, sin la respuesta. No cuesta nada pedirla. --- */
@@ -1473,7 +1499,7 @@ function pista(id,dir){
 /* Con la pista puesta la ficha es más alta: al mirar, los botones de contestar quedan a la vista. */
 function conPista(id){if(document.getElementById("pista").innerHTML)document.getElementById(id).scrollIntoView({block:"nearest"});}
 
-/* --- Tu propia asociación. Se escribe cuando se quiera, en «Más ayuda».
+/* --- Tu propia asociación. Se escribe cuando se quiera, al pie de la de TAVI.
    En Aprendiendo puede haber varias abiertas a la vez: cada una lee el texto de su propia caja. --- */
 const MIA_LARGO=240, RESISTE=3;
 function miaAbre(id){
@@ -1499,9 +1525,9 @@ function resiste(c){
   app.innerHTML='<button class="back" onclick="home()">‹ Salir del repaso</button><div class="card">'+
     '<div class="word">'+esc(c.en)+'</div><div class="ipa">'+esc(c.ipa)+'</div><p class="sig">'+esc(c.es)+'</p>'+
     '<p class="q">Esta se te resiste: <b>'+c.ko+' fallos</b>. Párate un momento con su asociación, o escribe la tuya.</p>'+
-    '<div id="as-'+c.id+'" class="assoc">'+asocHtml(c,true)+'</div></div>'+
+    '<div id="as-'+c.id+'" class="assoc">'+asocHtml(c)+'</div></div>'+
     '<div class="menu"><button class="primary" onclick="question()">Seguir</button></div>';
-  window.scrollTo(0,0);
+  window.scrollTo(0,0);asocLee(c.id);
   return true;
 }
 
@@ -1649,7 +1675,7 @@ const AVISOS={
     pq:'<p>En seis experimentos, quienes probaban a contestar y fallaban recordaban más después que quienes leían la respuesta directamente.</p>',f:"Kornell, Hays y Bjork, 2009"},
   semana:{c:"Una palabra pasa a «1 semana»",ic:"⏳",t:"Cuanto más cuesta, más se fija",x:"Esta ya no vuelve hasta dentro de una semana. Te costará más, y eso es lo bueno.",
     pq:'<p>Aprendiendo parejas de palabras, cuanto más costaba acertar en la práctica, más se recordaba al final. Por eso TAVI va separando los repasos.</p>',f:"Pyc y Rawson, 2009"},
-  asocia:{c:"Las asociaciones",ic:"🧠",t:"Imagínatela",x:"No la mires de pasada: para un momento e imagina la escena. Así se recordó el doble.",
+  asocia:{c:"Las asociaciones",ic:"🧠",t:"Imagínatela",x:"No la mires de pasada: para un momento e imagina la escena. Así se recordó el doble. Con "+AJUSTE.leer+" segundos cuenta como una tarjeta más.",
     pq:'<p>De 20 palabras de inglés recordaban <b>9</b> con una asociación, y <b>5</b> sin ella. Quienes se la inventaban, <b>11</b>.</p>',f:"Qu y otros, 2024"},
   rompe:{c:"Perder la racha",ic:"🔥",t:"Un día suelto no estropea el hábito",x:"La racha vuelve a empezar, pero tus millas y lo aprendido siguen donde estaban.",
     pq:'<p>Siguieron a 96 personas con un hábito nuevo. Fallar un día apenas se notó; fallar a menudo, sí.</p>',f:"Lally y otros, 2010"},
@@ -1696,13 +1722,17 @@ function rachaRota(){
    vez no ve ninguna: S.ver nace ya con la versión puesta (ver load).
    Al publicar algo que se note, una entrada arriba del todo, con pocas líneas. */
 const NOVEDADES=[
+  {v:"3.14.2",l:[
+    ["🏁","Las <b>carreras</b> salen a los 5 o 7 días de proponerlas. Si te invitan, lo verás en la portada."],
+    ["🏆","En cuanto alguien gana, ya se puede proponer <b>la siguiente</b>."],
+    ["🧠","La <b>asociación</b> se abre entera, y leerla cuenta: con "+AJUSTE.leer+" segundos suma como una tarjeta más."]]},
   {v:"3.14.0",l:[
     ["🏁","<b>Carreras</b> con tu grupo: en su marcador, «Proponer una carrera». Todos empiezan de 0 y gana el primero que llega. La primera, la Sídney–Hobart."],
     ["⏱️","La vuelta al mundo se corre <b>a récord</b>: en Travesía sale cuántos días lleva cada uno."]]},
   {v:"3.13.1",l:[
     ["🌍","El <b>globo</b> de la vuelta al mundo ya se gira con un dedo, hacia donde quieras, y se acerca con dos."]]},
   {v:"3.13.0",l:[
-    ["🧠","Todas las palabras tienen ya <b>asociación</b>: dibujos y un resumen. Con «Más ayuda» sale entera, y puedes escribir la tuya."],
+    ["🧠","Todas las palabras tienen ya <b>asociación</b>: dibujos y una historia. Y puedes escribir la tuya."],
     ["💡","¿No te sale una en el repaso? Pide una <b>pista</b>. No dice la respuesta ni resta nada."],
     ["📦","Los <b>paquetes</b> se eligen ahora en un catálogo, por idioma, nivel o tema. Los tuyos siguen donde estaban."],
     ["🇫🇷","Seis paquetes nuevos de 60 palabras: <b>Inglés B1</b> y <b>C1</b>, <b>SLP 2</b> y <b>SLP 4</b>, <b>Francés A1</b> y <b>A2</b>."]]}
@@ -1865,7 +1895,7 @@ function home(){
   /* El peldaño encendido es lo que toca ahora: repasar si hay repasos; si no,
      estudiar lo que está en curso; si no hay nada en curso, añadir palabras. */
   const now=due?3:learning?2:pending||mas?1:0;
-  const nav=navidad(), algo=hayAlgo(), mi=millas(), kn=vientoAhora(), hechas=hechasHoy(), reto=retoHoy();
+  const nav=navidad(), algo=hayAlgo(), mi=millas(), kn=vientoAhora(), hechas=hechasHoy(), reto=retoHoy(), avisa=cAviso();
   const pregunta=COPIA_EN_NUBE&&mActivo()&&algo&&!C.on&&!C.no&&(empezadas(S)>=5||Object.keys(S.hist||{}).length>1);
   app.innerHTML=`${pregunta?`
   <div class="card" id="cpreg" style="margin:16px 0 0"><p class="lvltxt">Que no se pierda lo que llevas</p>
@@ -1883,10 +1913,10 @@ function home(){
       <span class="mini"><i style="width:${a?a.pct:0}%"></i></span>
       <span class="cap">${a?a.activos+" de "+a.total+(a.total===1?" día":" días"):"aún sin datos"}</span>
     </button>
-    <button class="tile" onclick="${mActivo()?"boardView()":"weekView()"}">
+    <button class="tile" onclick="${mActivo()?"mVe()":"weekView()"}">
       <span class="top"><b>${S.streak}</b><span>${S.streak===1?"día de racha":"días de racha"}</span></span>
       <span class="week">${w.dias.map(d=>'<i class="'+(d.on?"on":"")+(d.hoy?" hoy":"")+'"></i>').join("")}</span>
-      <span class="cap go">${ICO.enviar}${mActivo()?"Grupo":"Compartir"}</span>${comodin().n?(S.streak>99?FLOTADOR.replace('"cmd"','"cmd baja"'):FLOTADOR):""}
+      ${mActivo()?'<span class="cap go'+(avisa?" inv":"")+'" id="capg">'+cRot(avisa)+'</span>':'<span class="cap go">'+ICO.enviar+'Compartir</span>'}${comodin().n?(S.streak>99?FLOTADOR.replace('"cmd"','"cmd baja"'):FLOTADOR):""}
     </button>
   </div>
   <fieldset class="voyage" onclick="rutaView()"><legend>En travesía</legend>
@@ -2249,7 +2279,7 @@ function rutaView(){
     <button class="gb" id="gmen" onclick="globoZoom(1/1.8)" aria-label="Alejar"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 10h12"/></svg></button>
     <button class="gb" id="gyo" onclick="globoCentra()" aria-label="Volver a mi barco"><svg viewBox="-12 -21 24 25" fill="currentColor" aria-hidden="true">${BARCO.map(d=>'<path d="'+d+'"/>').join("")}</svg></button></div>
   <p class="hint" style="text-align:center;margin:8px 0 14px">Gira con un dedo · acerca con dos</p>
-  <div class="card"><div class="actrow"><span><b>${v.total}</b> <span style="color:var(--faded);font-size:16px">${v.total===1?"milla":"millas"}</span></span><span style="color:var(--faded);font-size:15px">${v.pct} % de la vuelta</span></div>
+  <div class="card"><div class="actrow"><span><b>${v.total}</b> <span style="color:var(--faded);font-size:16px">${v.total===1?"milla":"millas"}</span></span><span style="color:var(--faded);font-size:15px">${v.pct} %${cDiaVuelta({f:today(),x:Object.assign(miFila0().x,{vf:vueltaDia()})})||" de la vuelta"}</span></div>
     <div class="barwrap"><i style="width:${v.r/VUELTA*100}%"></i></div>
     <p style="margin:14px 0 0;font-size:16.5px">Próxima escala: <b style="color:var(--brass)">${esc(v.sig.n)}</b>, a ${v.falta} ${v.falta===1?"milla":"millas"}.</p></div>
   <div class="card qm"><div>Una palabra pasa 1 día<span>1 milla</span></div><div>Pasa 1 semana<span>3 millas</span></div><div>Pasa 1 mes<span>10 millas</span></div><div>El viento, cada día<span>2 por cada 5 nudos</span></div>${mv?'<div>Las que ha puesto el viento<span><b>'+mv+'</b> de '+v.total+'</span></div>':""}</div>
@@ -2470,7 +2500,7 @@ function helpView(){
   <div class="card"><p class="lvltxt">Paso 2</p><h3>Tarjetero · Aprendiendo</h3>
     <p>Aquí están las fichas que estás estudiando ahora.</p>
     <ul><li><b>Entrenar</b> te las pregunta en orden aleatorio, las veces que quieras. No da millas, pero sí viento.</li>
-    <li><b>🧠 Asociación</b> te da unos dibujos y un resumen para que se te quede. Si no te basta, <b>Más ayuda</b> la cuenta entera. Ahí también puedes escribir la tuya o mandarla.</li>
+    <li><b>🧠 Asociación</b> te da unos dibujos y una historia para que se te quede. Ahí también puedes escribir la tuya o mandarla.</li>
     <li><b>★</b> marca tus palabras del día: se quedan arriba y resaltadas.</li>
     <li>Cuando te la sepas, pulsa <b>Ya me la sé</b>. La ficha sale del tarjetero y empieza su travesía.</li></ul></div>
   <div class="card"><p class="lvltxt">Paso 3</p><h3>Repasar hoy</h3>
@@ -2492,11 +2522,12 @@ function helpView(){
   <div class="card"><p class="lvltxt">Esfuerzo</p><h3>Viento</h3>
     <p>Es lo que has trabajado en los últimos 7 días, en nudos. Con ${RETOS.map(x=>x[0]).join(", ").replace(/, (\d+)$/," y $1")} tarjetas al día tienes unos ${RETOS.map(x=>nudosReto(x[0])).join(", ").replace(/, (\d+)$/," y $1")} nudos.</p>
     <ul><li>Una tarjeta cuenta si la tienes <b>dos segundos</b> delante antes de mirar. Da igual contestar que la sabías o que no.</li>
+    <li>Leer su <b>asociación</b> cuenta como una tarjeta más, una vez al día, si la tienes abierta <b>${AJUSTE.leer} segundos</b>.</li>
     <li>La primera vez que ves una palabra en el día es la que más suma. Desde la cuarta, nada: mejor dejarla para otro día.</li>
     <li>Cumplir tu <b>reto</b> suma un poco. Lo eliges tocando el aro: subirlo vale al momento; bajarlo, desde mañana.</li>
     <li>Los días seguidos suman, cada uno algo más que el anterior.</li></ul></div>
   <div class="card"><p class="lvltxt">Constancia</p><h3>Racha y actividad</h3>
-    <ul><li><b>Racha</b>: días seguidos en los que has estudiado algo, sea repasar, entrenar o añadir palabras.</li>
+    <ul><li><b>Racha</b>: días seguidos en los que has estudiado algo, sea repasar, entrenar, leer una asociación o añadir palabras.</li>
     <li><b>Comodín</b>: a los ${AJUSTE.comodin} días seguidos ganas uno, el flotador que sale en la casilla de la racha. Si un día fallas, se gasta solo y la racha sigue. Solo se guarda uno.</li>
     <li><b>% de los días</b>: qué parte de los días estudias. En Progreso puedes ponerlo a cero con «Contar desde hoy».</li>
     ${mActivo()?"<li><b>Grupo</b>: opcional. Toca la casilla de la racha, únete al Grupo TAVI o a otro con su código, y veis el viento y la travesía de cada uno. Puedes estar en varios grupos a la vez, invitar a más gente y cambiar tu apodo.</li>":""}</ul></div>
@@ -2597,7 +2628,7 @@ function copyWeek(){
 const MK="tavi-marcador-v1";
 /* Lo que se envía al grupo, dicho una sola vez: sale en la pantalla de unirse y en «Cómo
    funciona». Si miFila cambia, esto cambia con ella. */
-const M_ENVIA=["tu apodo","qué días has estudiado, tu racha (la de ahora y la más larga), tu porcentaje de días y desde qué día cuentan","cuántas tarjetas ves, cuántos repasos tienes pendientes y tu acierto en los repasos","tu viento de los últimos 14 días: lo que has trabajado cada día, en nudos","tus millas, el día en que empezaste y el día en que das la vuelta al mundo","si corres una carrera con el grupo: cuál, tus millas en ella y el día en que llegas","tu travesía: cuántas fichas tienes en cada fase, no cuáles","la fecha del envío"];
+const M_ENVIA=["tu apodo","qué días has estudiado, tu racha (la de ahora y la más larga), tu porcentaje de días y desde qué día cuentan","cuántas tarjetas ves, cuántos repasos tienes pendientes y tu acierto en los repasos","tu viento de los últimos 14 días: lo que has trabajado cada día, en nudos","tus millas, el día en que empezaste y el día en que das la vuelta al mundo","si corres carreras con el grupo: cuál, tus millas en ella, el día en que llegas, la última que terminaste y si te has apuntado a la siguiente","tu travesía: cuántas fichas tienes en cada fase, no cuáles","la fecha del envío"];
 /* El grupo general: su código viene puesto en la casilla para que nadie tenga
    que preguntarlo. Al ir dentro de la app no es privado: lo ve cualquiera que
    la use. Quien quiera un grupo reservado escribe otro código. */
@@ -2657,14 +2688,14 @@ const mDia=f=>new Date(f+"T12:00:00").getTime();
 const filaValida=x=>!!x&&typeof x.n==="string"&&x.n.length>0&&x.n.length<=24&&/^[01]{7}$/.test(x.d)
   &&typeof x.f==="string"&&/^\d{4}-\d\d-\d\d$/.test(x.f)&&!isNaN(mDia(x.f))
   &&[x.r,x.t,x.m,x.v].every(z=>Number.isFinite(z)&&z>=0);
-const X_CLAVES=["ap","t1","t7","t30","tr","dm","pe","ps","vh","du","ac","at","ad","rm","ok","ko","vt","vd","wd","wm","ci","cd","cm","cf","vf"].concat(Array.from({length:V_DIAS},(_,i)=>"h"+i));
+const X_CLAVES=["ap","t1","t7","t30","tr","dm","pe","ps","vh","du","ac","at","ad","rm","ok","ko","vt","vd","wd","wm","ci","cd","cm","cf","vf","ni","nd","ui","ud","uf"].concat(Array.from({length:V_DIAS},(_,i)=>"h"+i));
 /* De la ficha ajena solo se aceptan las cifras conocidas, enteras y posibles; lo demás se tira.
    El viento va en décimas de nudo y ningún día puede pasar del tope. */
 const mEntero=(z,max)=>Number.isFinite(z)&&z>0?Math.min(Math.floor(z),max):0;
 function xLimpio(x){
   if(!x||typeof x!=="object")return null;
   const o={};
-  X_CLAVES.forEach(function(k){o[k]=mEntero(x[k],/^h\d|^wm$/.test(k)?AJUSTE.tope*10:/^(ad|cd|cf|vf)$/.test(k)?99999999:999999);});
+  X_CLAVES.forEach(function(k){o[k]=mEntero(x[k],/^h\d|^wm$/.test(k)?AJUSTE.tope*10:/^(ad|cd|cf|vf|nd|ud|uf)$/.test(k)?99999999:999999);});
   return o;
 }
 /* Cada fila cuenta SUS últimos 7 días, hasta el día en que se envió. Para comparar
@@ -2802,17 +2833,28 @@ async function mLimpia0(){
   }
   if(!mFresco())mSave();
 }
-async function mLeer(){
+/* Baja las filas de un grupo y las guarda como las suyas. El grupo se fija al empezar: antes se
+   miraba al acabar, y si entretanto se tocaba otro, la gente del primero quedaba guardada en él. */
+async function mLeer(grupo){
+  const g=grupo||M.grupo;
+  if(!mDentro()||!M.grupos.includes(g))throw new Error("fuera");        // ya no se está: ni identidad nueva ni bajada
   const tok=await mToken();
-  const r=await mPide(mUrl(M.grupo,tok));
+  const r=await mPide(mUrl(g,tok));
   if(!r.ok)throw new Error("lectura");
   const o=r.data||{},filas=[];
   Object.keys(o).forEach(function(uid){
     const x=o[uid];
     if(filaValida(x))filas.push({yo:uid===M.uid,n:x.n,d:x.d,f:x.f,r:x.r,t:x.t,m:x.m,v:x.v,x:xLimpio(x.x)});   // los identificadores ajenos no se guardan
   });
-  (M.vistos||(M.vistos={}))[M.grupo]={t:Date.now(),filas:filas};mSave();
+  mFresco();
+  if(!mDentro()||!M.grupos.includes(g))return filas;                    // mientras bajaba, se ha salido de ese grupo: no se guarda
+  (M.vistos||(M.vistos={}))[g]={t:Date.now(),filas:filas};mSave();
   return filas;
+}
+/* Las filas de un grupo según se bajaron la última vez, con la mía de ahora mismo. */
+function mTodas(g){
+  const V=(M.vistos||{})[g],mia=Object.assign(miFila(g),{yo:true});
+  return boardRows(((V&&V.filas)||[]).filter(f=>!f.yo).concat(mia.n?[mia]:[]),today()).T;
 }
 /* Envío callado al volver al panel: si no hay nada nuevo, no toca la red. */
 let mOcupado=false;
@@ -2821,8 +2863,42 @@ function mSync(){
   mLimpia();
   if(!mDentro()||mOcupado)return;
   mOcupado=true;
-  mEnviar().catch(function(){}).then(function(){mOcupado=false;});
+  mEnviar().catch(function(){}).then(function(){mOcupado=false;mMira();});
 }
+/* Para que la portada se entere de una invitación sin tener que entrar en el marcador, al volver
+   al panel se bajan también las filas de mis grupos: cada una, dos veces al día como mucho, que
+   el plan gratuito del servidor tiene un tope de descarga. Si falla, no se insiste en 5 minutos. */
+const M_CADA=12*36e5;
+let mMirando=false,mIntento=0;
+async function mMira(){
+  const hace=t=>{const d=Date.now()-t;return d<0?1/0:d;};                       // un reloj atrasado no lo deja sin bajar
+  if(mMirando||!mDentro()||navigator.onLine===false||hace(mIntento)<3e5)return;
+  const F=M.grupos.filter(g=>{const V=(M.vistos||{})[g];return !V||hace(V.t)>=M_CADA;});
+  if(!F.length)return;
+  mMirando=true;mIntento=Date.now();
+  /* Entre una bajada y la siguiente se puede haber dejado de compartir, o salido de un grupo: se
+     mira cada vez. Sin esto, tras «Dejar de compartir» se creaba otra identidad para seguir bajando. */
+  try{for(const g of F){if(!mDentro())break;if(M.grupos.includes(g))await mLeer(g);}}catch(e){}
+  mMirando=false;
+  cRotulo();
+}
+/* El grupo en el que me espera una invitación sin contestar, si lo hay; primero, el que tengo a la
+   vista. La portada no puede fallar por lo que traiga una fila ajena: ante cualquier cosa rara, no avisa. */
+function cAviso(){
+  try{
+    if(!mDentro())return "";
+    const hoy=today(),luego=n=>{const d=cDia(n);return !!d&&d>hoy;};
+    return [M.grupo].concat(M.grupos).find(function(g){
+      const V=(M.vistos||{})[g];
+      if(!V||!V.filas.some(f=>f.x&&(f.x.ci&&luego(f.x.cd)||f.x.ni&&luego(f.x.nd))))return false;      // sin ninguna por salir no hay nada que mirar
+      return cPide(cCarreras(mTodas(g),g).B,g);
+    })||"";
+  }catch(e){return "";}
+}
+const cRot=a=>a?"🏁 Carrera: apúntate":ICO.enviar+"Grupo";
+function cRotulo(){const e=document.getElementById("capg");if(e){const a=cAviso();e.classList.toggle("inv",!!a);e.innerHTML=cRot(a);}}
+/* La casilla del grupo lleva al marcador; con una invitación, al del grupo que invita. */
+function mVe(){const g=cAviso();if(g&&g!==M.grupo){M.grupo=g;mSave();}boardView();}
 
 /* ================= CARRERAS DENTRO DE UN GRUPO =================
    Una carrera tiene salida y meta, y se corre con un grupo que ya existe: uno la propone
@@ -2831,7 +2907,13 @@ function mSync(){
    al mundo y, desde que uno sale, en la carrera. Gana el primero que llega.
    Nada de esto vive en el servidor aparte: la carrera de un grupo es la que llevan las
    fichas de sus miembros (x.ci, cuál; x.cd, día de salida; x.cm, millas; x.cf, día de llegada).
-   En este móvil, M.car[grupo]={i,d,j}: cuál, cuándo sale y cuándo me apunté. */
+   En cuanto alguien gana ya se puede proponer la siguiente, que sale a los 5 o 7 días. Hasta
+   ese día conviven las dos y quien no ha llegado aún puede llegar; al salir la nueva, la otra
+   se cierra. Por eso la ficha lleva también x.ni y x.nd, la siguiente a la que me he apuntado,
+   y x.ui, x.ud y x.uf, la última que terminé: así quien ganó sigue constando como ganador
+   aunque ya esté corriendo otra.
+   En este móvil, M.car[grupo]={i,d,j}: cuál, cuándo sale y cuándo me apunté (y f, el día en que
+   llegué). M.sig[grupo], lo mismo de la siguiente. M.ult[grupo]={i,d,f}, la última terminada. */
 const CARRERAS={
   1:{n:"Sídney–Hobart",mi:628,de:"Sídney",a:"Hobart",dura:"un mes, más o menos",
      p:[[-33.85,151.27,"Sídney"],[-34.1,151.6],[-36,150.8],[-37.6,150.4],[-39.5,149.6,"Estrecho de Bass"],[-41.5,148.9],[-43.3,148.1],[-43.25,147.6,"Storm Bay"],[-42.88,147.34,"Hobart"]],
@@ -2851,7 +2933,6 @@ function cDia(n){
 const cFecha=d=>{const x=new Date(d+"T12:00:00");return C_DIAS[x.getDay()]+" "+x.getDate()+" de "+C_MESES[x.getMonth()];};
 const cCorta=d=>{const x=new Date(d+"T12:00:00");return x.getDate()+" de "+C_MESES[x.getMonth()];};
 const cDias=(a,b)=>Math.round((mDia(b)-mDia(a))/864e5)+1;          // el día de salida es el día 1
-const cLunes=()=>{const x=new Date(today()+"T12:00:00");return cSuma(today(),((8-x.getDay())%7)||7);};
 /* Millas ganadas desde un día, ese día incluido: lo aprendido y lo que empujó el viento. */
 function millasDesde(d){
   let p=0;Object.keys(S.hist||{}).forEach(function(k){if(k>=d)p+=S.hist[k].p||0;});
@@ -2859,8 +2940,20 @@ function millasDesde(d){
 }
 /* Mi carrera en un grupo: desde cuándo cuento, cuántas millas llevo y, si llegué, qué día. */
 let cMemo={};
+/* Empiezo otra: si la que tenía la había terminado, queda como la última terminada. */
+function cCambia(g,q){
+  const v=(M.car||{})[g];
+  if(v&&v.f)(M.ult||(M.ult={}))[g]={i:v.i,d:v.d,f:v.f};
+  (M.car||(M.car={}))[g]=q;cMemo={};
+}
+/* La que corro. Si me había apuntado a la siguiente y ya es su día, desde hoy es esa. */
+function cTurno(g){
+  const s=(M.sig||{})[g];
+  if(s&&CARRERAS[s.i]&&s.d&&s.d<=today()){delete M.sig[g];cCambia(g,s);mSave();}
+  return (M.car||{})[g]||null;
+}
 function cMia(g){
-  const c=(M.car||{})[g];if(!c||!CARRERAS[c.i]||!c.d)return null;
+  const c=cTurno(g);if(!c||!CARRERAS[c.i]||!c.d)return null;
   const K=CARRERAS[c.i],ini=c.j>c.d?c.j:c.d,hoy=today(),clave=g+c.i+c.d+c.j+hoy+millas()+"·"+(c.f||0);
   if(cMemo.k===clave)return cMemo.v;
   let m=0,f=0;
@@ -2877,96 +2970,154 @@ function cMia(g){
   cMemo={k:clave,v:{i:c.i,d:c.d,j:c.j,ini:ini,m:m,f:f}};
   return cMemo.v;
 }
-/* La ficha que va a un grupo: la de siempre y, si en él corro una carrera, sus cuatro cifras. */
+/* La ficha que va a un grupo: la de siempre y, si en él corro carreras, sus cifras. */
 function miFila(g){
-  const f=miFila0(),c=mDentro()?cMia(g||M.grupo):null;
-  Object.assign(f.x,{ci:c?c.i:0,cd:c?cNum(c.d):0,cm:c?Math.min(c.m,999999):0,cf:c?c.f:0,vf:vueltaDia()});     // siempre las mismas cifras; a cero si no hay carrera
+  g=g||M.grupo;
+  const f=miFila0(),d=mDentro(),c=d?cMia(g):null,s=d?(M.sig||{})[g]:null,u=d?(M.ult||{})[g]:null;      // cMia, la primera: el día de la salida cambia las otras dos
+  Object.assign(f.x,{ci:c?c.i:0,cd:c?cNum(c.d):0,cm:c?Math.min(c.m,999999):0,cf:c?c.f:0,vf:vueltaDia(),
+    ni:s?s.i:0,nd:s?cNum(s.d):0,ui:u?u.i:0,ud:u?cNum(u.d):0,uf:u?u.f:0});     // siempre las mismas cifras; a cero si no hay carrera
   return f;
 }
-/* La carrera de un grupo, leída de sus fichas (todas las válidas, con la mía). Si hubiera más
-   de una, vale la que sale más tarde; pero mi carrera, si ya ha salido y no ha terminado, es
-   la que vale para mí. Devuelve también la clasificación: primero los que han llegado, por
-   orden de llegada; después, los que más millas llevan. */
+/* Las carreras de un grupo, leídas de sus fichas (todas las válidas, con la mía). Como mucho, dos:
+   · A, la que ya ha salido. Si hubiera varias, la última; pero la mía no me la tapa otra
+     mientras siga abierta. Una carrera se cierra cuando ya ha salido otra y alguien la había
+     ganado: a ella o a una posterior, que quien ganó solo recuerda la última que terminó.
+   · B, la siguiente, que aún no ha salido. Solo se puede proponer sin ninguna en marcha o con la
+     de ahora ya ganada (cLibre); una vez propuesta sigue en pie, aunque quien ganó se vaya.
+     Si hubiera varias, aquella en la que estoy; si no, la de más gente.
+   El día en que sale B, B pasa a ser A y la otra se cierra. Cada una trae su clasificación:
+   primero los que han llegado, por orden de llegada; después, los que más millas llevan. */
 const C_MARGEN=7;                                   // nadie puede proponer una salida a más días vista
-function cGrupo(L){
-  L=L||[];
-  /* La salida que trae una ficha, si es de una carrera conocida y una fecha posible. Una salida
-     más lejana que el margen, contada desde su último envío, es un reloj mal puesto o una fila
-     rara: no puede tapar la carrera de los demás. */
-  const sal=function(p){const x=p.x;if(!x||!x.ci||!CARRERAS[x.ci])return "";const d=cDia(x.cd);return d&&d<=cSuma(p.f,C_MARGEN)?d:"";};
-  const arma=function(ci,cd){
-    const K=CARRERAS[ci],d=cDia(cd);
-    const P=L.filter(p=>p.x&&p.x.ci===ci&&p.x.cd===cd&&sal(p)).map(function(p){
-      /* una llegada vale si es de la salida en adelante, no es posterior a su envío y trae las millas de la meta */
-      const fd=cDia(p.x.cf),f=fd&&fd>=d&&fd<=p.f&&p.x.cm>=K.mi?p.x.cf:0;
-      return {n:p.n,yo:!!p.yo,m:Math.min(p.x.cm,K.mi),f:f,k:p.k};
-    }).filter(p=>p.k<30||p.f);                      // quien lleva un mes sin dar señales sale de la carrera, salvo que ya hubiera llegado
-    P.sort((a,b)=>(a.f&&b.f?a.f-b.f:a.f?-1:b.f?1:b.m-a.m)||a.n.localeCompare(b.n,"es"));
-    return {i:ci,d:d,K:K,P:P,fin:P.length>0&&P.every(p=>p.f>0),clave:ci+"-"+cd};
+const cGana=G=>G&&G.P[0]&&G.P[0].f?G.P[0]:null;     // quien va ganando la carrera ya terminada para él, o nadie
+/* Lo que yo tengo apuntado de una carrera: la que corro o la siguiente. */
+const cApunte=(G,g)=>[(M.car||{})[g||M.grupo],(M.sig||{})[g||M.grupo]].find(q=>!!q&&!!G&&q.i===G.i&&q.d===G.d)||null;
+const cDentro=(G,g)=>!!cApunte(G,g);
+function cCarreras(L,g){
+  g=g||M.grupo;L=L||[];
+  const hoy=today(),V=[];
+  /* Una salida vale si es de una carrera conocida y en una fecha posible. Más lejos que el
+     margen, contado desde su último envío, es un reloj mal puesto o una fila rara: no puede
+     tapar la carrera de los demás. */
+  const sal=function(p,i,n){if(!i||!CARRERAS[i])return "";const d=cDia(n);return d&&d<=cSuma(p.f,C_MARGEN)?d:"";};
+  /* Una llegada vale si es de la salida en adelante, no es posterior a su envío y, en la que se
+     está corriendo, trae las millas de la meta. */
+  const llega=function(p,i,n){
+    const x=p.x,d=cDia(n),n8=x.ci===i&&x.cd===n?x.cm>=CARRERAS[i].mi?x.cf:0:x.ui===i&&x.ud===n?x.uf:0,f=cDia(n8);
+    return f&&f>=d&&f<=p.f?n8:0;
   };
-  let k=null;
-  L.forEach(function(p){if(p.k>=30||!sal(p))return;const x=p.x;if(!k||x.cd>k.cd||(x.cd===k.cd&&x.ci<k.ci))k={ci:x.ci,cd:x.cd};});
-  const mia=(M.car||{})[M.grupo];
-  if(mia&&CARRERAS[mia.i]&&mia.d&&mia.d<=today()&&!(k&&k.ci===mia.i&&k.cd===cNum(mia.d))){
+  const cerrada=d=>L.some(p=>!!p.x&&[[p.x.ci,p.x.cd],[p.x.ui,p.x.ud]].some(function(q){const s=sal(p,q[0],q[1]);return !!s&&s>=d&&llega(p,q[0],q[1])>0;}));
+  const arma=function(i,n){
+    const K=CARRERAS[i],d=cDia(n),P=[];
+    L.forEach(function(p){
+      const x=p.x;if(!x||!sal(p,i,n))return;
+      const corre=x.ci===i&&x.cd===n,fue=!corre&&x.ui===i&&x.ud===n;
+      if(!corre&&!fue&&!(x.ni===i&&x.nd===n))return;
+      const f=llega(p,i,n);
+      if(fue&&!f)return;
+      if(p.k<30||f)P.push({n:p.n,yo:!!p.yo,m:corre?Math.min(x.cm,K.mi):fue?K.mi:0,f:f,k:p.k});      // quien lleva un mes sin dar señales sale de la carrera, salvo que ya hubiera llegado
+    });
+    P.sort((a,b)=>(a.f&&b.f?a.f-b.f:a.f?-1:b.f?1:b.m-a.m)||a.n.localeCompare(b.n,"es"));
+    return {i:i,d:d,K:K,P:P,fin:P.length>0&&P.every(p=>p.f>0),clave:i+"-"+n};
+  };
+  L.forEach(function(p){
+    const x=p.x;if(!x||p.k>=30)return;
+    [[x.ci,x.cd],[x.ni,x.nd]].forEach(function(q){
+      const d=sal(p,q[0],q[1]);
+      if(d&&!V.some(v=>v.i===q[0]&&v.n===q[1]))V.push({i:q[0],n:q[1],d:d});
+    });
+  });
+  const mia=cTurno(g),a=V.filter(v=>v.d<=hoy).sort((x,y)=>y.n-x.n||x.i-y.i)[0];
+  let A=a?arma(a.i,a.n):null;
+  if(mia&&CARRERAS[mia.i]&&mia.d&&mia.d<=hoy&&!(A&&A.i===mia.i&&A.d===mia.d)){
     const G=arma(mia.i,cNum(mia.d));
-    if(G.P.some(p=>p.yo)&&!G.fin)return G;
+    if(G.P.some(p=>p.yo)&&!cerrada(mia.d))A=G;
   }
-  return k?arma(k.ci,k.cd):null;
+  let B=V.filter(v=>v.d>hoy).map(v=>arma(v.i,v.n)).sort((x,y)=>cDentro(y,g)-cDentro(x,g)||y.P.length-x.P.length||(x.d<y.d?-1:x.d>y.d?1:x.i-y.i))[0]||null;
+  return {A:A,B:B};
 }
-const cDentro=G=>{const c=(M.car||{})[M.grupo];return !!G&&!!c&&c.i===G.i&&c.d===G.d;};
-/* En el marcador: la invitación, si hay una carrera y no estoy; si no, una línea que lleva a ella. */
+const cGrupo=(L,g)=>{const c=cCarreras(L,g);return c.A||c.B;};
+const cDe=n=>{const c=cCarreras(bT);return n?c.B:c.A||c.B;};                    // la de una pantalla: con n, la siguiente
+const cLibre=c=>!c.B&&(!c.A||!!cGana(c.A));                                     // ¿se puede proponer otra?
+const cPide=(B,g)=>!!B&&!cDentro(B,g)&&(M.carNo||{})[g||M.grupo]!==B.clave;     // ¿es una invitación sin contestar?
+/* En el marcador: una línea por carrera, que lleva a ella; y la invitación, si la que aún no ha salido no la he contestado. */
 function cLinea(L){
-  const G=cGrupo(L);if(!G)return "";
-  const dentro=cDentro(G),hoy=today();
-  if(!dentro&&!G.fin&&(M.carNo||{})[M.grupo]!==G.clave){
-    const o=G.P.filter(p=>!p.yo),uno=o.length<2,quien=o.length?esc(o[0].n)+(uno?"":" y "+(o.length-1)+" más"):"Alguien";
-    return '<div class="card cinv"><p class="lvltxt">Carrera en el grupo</p><p><b>'+quien+'</b> '+(hoy<G.d?(uno?"propone":"van a correr")+' la <b>'+G.K.n+'</b>, de '+G.K.mi+' millas. Sale el '+cFecha(G.d)+'.':(uno?"corre":"corren")+' la <b>'+G.K.n+'</b>, de '+G.K.mi+' millas. Salió el '+cFecha(G.d)+'.')+
-      '</p><p class="hint">Empiezas de 0'+(hoy<G.d?", como todos":" el día que te apuntes")+'. Tus millas de siempre siguen contando igual.</p><div class="row"><button class="primary" id="capu" onclick="carreraApuntar()">Apuntarme</button><button class="ghost" id="cno" onclick="carreraNo()">Ahora no</button></div></div>';
-  }
-  const yo=G.P.findIndex(p=>p.yo),gan=G.P[0]&&G.P[0].f?G.P[0]:null;
-  const est=G.fin?"terminada"+(gan?" · ganó "+esc(gan.n):""):hoy<G.d?"sale el "+cFecha(G.d):"día "+cDias(G.d,hoy)+(dentro&&yo>=0?" · vas "+(yo+1)+".º de "+G.P.length:"");
-  return '<div class="ccar" id="ccar" onclick="carreraView()" role="button"><span><b>🏁 '+G.K.n+'</b><i>'+est+(dentro?"":" · no estás apuntado")+'</i></span><span class="q">›</span></div>';
+  const c=cCarreras(L);
+  return (c.A?cRaya(c.A,0,""):"")+(!c.B?"":cPide(c.B)?cInvita(c.B,c.A):cRaya(c.B,1,c.A?"La siguiente":""));
+}
+function cInvita(G,A){
+  const o=G.P.filter(p=>!p.yo),uno=o.length<2,quien=o.length?esc(o[0].n)+(uno?"":" y "+(o.length-1)+" más"):"Alguien",q=cDias(today(),G.d)-1;
+  const corro=!!A&&cDentro(A)&&!(A.P.find(p=>p.yo)||{}).f;
+  return '<div class="card cinv"><p class="lvltxt">'+(A?"La siguiente carrera":"Carrera del grupo")+'</p><p><b>'+quien+'</b> '+(uno?"propone":"van a correr")+' la <b>'+G.K.n+'</b>, de '+G.K.mi+' millas. Sale el '+cFecha(G.d)+': '+(q===1?"queda 1 día":"quedan "+q+" días")+' para apuntarse.'+
+    '</p><p class="hint">Ese día todos empiezan de 0'+(corro?" y se cierra la que corres ahora":"")+'. Tus millas de siempre siguen contando igual.</p><div class="row"><button class="primary" id="capu" onclick="carreraApuntar(1)">Apuntarme</button><button class="ghost" id="cno" onclick="carreraNo()">Ahora no</button></div></div>';
+}
+function cRaya(G,n,rot){
+  const hoy=today(),dentro=cDentro(G),yo=G.P.findIndex(p=>p.yo),gan=cGana(G),gano=gan?(gan.yo?"has ganado":"ganó "+esc(gan.n)):"";
+  const est=G.fin?"terminada · "+gano
+    :hoy<G.d?"sale el "+cFecha(G.d)+(G.P.length>1?" · "+G.P.length+" apuntados":"")
+    :(gano||"día "+cDias(G.d,hoy))+(dentro&&yo>=0&&!(gan&&gan.yo)?G.P[yo].f?" · llegaste "+(yo+1)+".º":" · vas "+(yo+1)+".º de "+G.P.length:"");
+  return '<div class="ccar" id="ccar'+(rot?"2":"")+'" onclick="carreraView('+n+')" role="button"><span><b>🏁 '+G.K.n+'</b><i>'+(rot||"Carrera del grupo")+' · '+est+(dentro||gan?"":" · no estás apuntado")+'</i></span><span class="q">›</span></div>';
 }
 /* Proponer, solo con el marcador recién bajado: mientras carga o sin conexión no se sabe si ya hay una en marcha. */
-const cBoton=L=>{const G=cGrupo(L);return bEstado==="ok"&&(!G||G.fin)?'<button class="ghost" id="mcar" style="margin-top:6px" onclick="carreraHoja()">Proponer una carrera</button>':"";};
+const cBoton=L=>bEstado==="ok"&&cLibre(cCarreras(L))?'<button class="ghost" id="mcar" style="margin-top:6px" onclick="carreraHoja()">Proponer una carrera</button>':"";
 /* Proponer: qué carrera y qué día sale. */
-let cSel={i:1,c:"l"};
+let cSel={i:1,c:5};                                   // cuál y dentro de cuántos días
 function carreraHoja(){
-  const K=CARRERAS[cSel.i],op=[["m","Mañana",cSuma(today(),1)],["3","En 3 días",cSuma(today(),3)],["l","El lunes",cLunes()]];
-  const d=(op.find(o=>o[0]===cSel.c)||op[2])[2];
+  const K=CARRERAS[cSel.i],d=cSuma(today(),cSel.c),A=cCarreras(bT).A,abierta=!!A&&!A.fin;
   hoja('<p class="lvltxt">Proponer una carrera</p><div class="cop"><b>🏁 '+K.n+'</b><i>'+K.mi+' millas · '+K.dura+'</i><span>De '+K.de+' a '+K.a+'. Gana el primero que llega.</span></div>'+
-    '<p style="margin-top:14px">¿Cuándo sale?</p><div class="gsel">'+op.map(o=>'<button class="'+(o[0]===cSel.c?"on":"")+'" onclick="cSel.c=\''+o[0]+'\';carreraHoja()">'+o[1]+'</button>').join("")+'</div>'+
-    '<p class="hint" style="margin-top:12px">Saldría el <b style="color:var(--ivory)">'+cFecha(d)+'</b>. Ese día todos los apuntados empiezan de 0. Tus millas de siempre siguen contando igual.</p>'+
+    '<p style="margin-top:14px">¿Cuándo sale?</p><div class="gsel">'+[5,7].map(n=>'<button class="'+(n===cSel.c?"on":"")+'" onclick="cSel.c='+n+';carreraHoja()">En '+n+' días</button>').join("")+'</div>'+
+    '<p class="hint" style="margin:12px 0 16px">Saldría el <b style="color:var(--ivory)">'+cFecha(d)+'</b>. Ese día todos empiezan de 0'+(abierta?' y se cierra la de ahora':'')+'. Hasta entonces se apunta quien quiera: a los demás les sale en la portada.</p>'+
     '<button class="primary" id="cprop" onclick="carreraProponer(\''+d+'\')">Proponer al grupo</button><button class="ghost" style="margin-top:8px" onclick="cierraHoja()">Ahora no</button>');
 }
-/* Si no se puede guardar (memoria llena, modo privado) no se apunta a medias: se deshace y se dice. */
+/* Me apunto. Si corro otra que sigue abierta (o la he terminado y los demás aún no), esta espera
+   a su día. Si no se puede guardar (memoria llena, modo privado) no se apunta a medias: se
+   deshace y se dice. */
 function cPon(i,d){
-  const a=JSON.stringify(M.car||{}),n=JSON.stringify(M.carNo||{});
-  (M.car||(M.car={}))[M.grupo]={i:i,d:d,j:today()};if(M.carNo)delete M.carNo[M.grupo];cMemo={};
+  const g=M.grupo,antes=JSON.stringify([M.car,M.sig,M.ult,M.carNo].map(x=>x||{})),A=cCarreras(bT).A,q={i:i,d:d,j:today()};
+  if(d>q.j&&A&&cDentro(A))(M.sig||(M.sig={}))[g]=q;
+  else{cCambia(g,q);if(M.sig)delete M.sig[g];}
+  if(M.carNo)delete M.carNo[g];cMemo={};
   if(mSave())return true;
-  M.car=JSON.parse(a);M.carNo=JSON.parse(n);
+  const a=JSON.parse(antes);M.car=a[0];M.sig=a[1];M.ult=a[2];M.carNo=a[3];cMemo={};
   toast("No se pudo guardar (¿modo privado?)");
   return false;
 }
-function carreraProponer(d){
-  if(!cierraHoja())return;
-  const G=cGrupo(bT);
-  if(G&&!G.fin){toast("Ya hay una carrera en el grupo");boardPaint(bEstado);return;}       // llegó con la hoja abierta
-  if(cPon(cSel.i,d))boardView();
+/* Al confirmar se vuelve a bajar el grupo: otra persona puede haber propuesto una mientras yo
+   elegía. Y sin conexión no se propone, porque a los demás les llegaría tarde. */
+async function carreraProponer(d){
+  if(Date.now()-hojaT<500)return;
+  const b=document.getElementById("cprop"),g=M.grupo;
+  if(b){b.disabled=true;b.textContent="Proponiendo…";}
+  const fuera=()=>!!b&&!b.isConnected;                                           // ha cerrado la hoja mientras tanto
+  const cierra=()=>{if(!fuera())document.getElementById("hoja").innerHTML="";};
+  try{if(navigator.onLine===false)throw new Error("red");await mLeer(g);}
+  catch(e){if(!fuera()){cierra();toast("No he podido conectar. Prueba otra vez.");}return;}
+  if(fuera()||!mDentro()||M.grupo!==g)return;
+  cierra();
+  const enM=!!document.getElementById("mbd");
+  bT=mTodas(g);
+  if(!cLibre(cCarreras(bT))){toast("Ya hay una carrera propuesta en el grupo");if(enM)boardPaint("ok");return;}
+  if(cPon(cSel.i,d)){if(enM)boardView();else mSync();}
 }
-function carreraApuntar(){const G=cGrupo(bT);if(!G)return;if(cPon(G.i,G.d))boardView();}
-function carreraNo(){const G=cGrupo(bT);if(!G)return;(M.carNo||(M.carNo={}))[M.grupo]=G.clave;mSave();boardPaint(bEstado);}
+function carreraApuntar(n){const G=cDe(n);if(!G||cGana(G)){boardView();return;}if(cPon(G.i,G.d))boardView();}
+function carreraNo(){const B=cCarreras(bT).B;if(!B)return;(M.carNo||(M.carNo={}))[M.grupo]=B.clave;mSave();boardPaint(bEstado);}
 let cDeja=0;
-function carreraDejar(b){
+function carreraDejar(b,n){
   if(Date.now()-cDeja>4000){cDeja=Date.now();b.textContent="Toca otra vez para dejar la carrera";return;}
-  const G=cGrupo(bT);cDeja=0;if(M.car)delete M.car[M.grupo];if(G)(M.carNo||(M.carNo={}))[M.grupo]=G.clave;cMemo={};mSave();boardView();
+  const G=cDe(n),g=M.grupo;cDeja=0;
+  if(G){
+    ["car","sig"].forEach(function(k){const q=(M[k]||{})[g];if(q&&q.i===G.i&&q.d===G.d)delete M[k][g];});
+    if(G.d>today())(M.carNo||(M.carNo={}))[g]=G.clave;                          // la que aún no ha salido no me vuelve a invitar
+  }
+  cMemo={};mSave();boardView();
 }
 /* La pantalla de la carrera: el mapa con cada barco y la clasificación. */
-function carreraView(){
-  const G=cGrupo(bT);if(!G){boardView();return;}
-  const K=G.K,dentro=cDentro(G),hoy=today(),antes=hoy<G.d,mia=(M.car||{})[M.grupo],yo=G.P.find(p=>p.yo)||null,gan=G.P[0]&&G.P[0].f?G.P[0]:null;
+function carreraView(n){
+  const Q=cCarreras(bT),G=n?Q.B:Q.A||Q.B;if(!G){boardView();return;}
+  const K=G.K,dentro=cDentro(G),hoy=today(),antes=hoy<G.d,mia=cApunte(G),yo=G.P.find(p=>p.yo)||null,gan=cGana(G),sig=antes&&!!Q.A,s1=sig?1:0;
+  cDeja=0;
   const falta=cDias(hoy,G.d)-1;
-  const est=G.fin?"Terminada.":antes?"Sale el "+cFecha(G.d)+". "+(falta===1?"Falta 1 día.":"Faltan "+falta+" días."):"Día "+cDias(G.d,hoy)+"."+(dentro&&mia.j>G.d?" Tú saliste el "+cCorta(mia.j)+".":"");
+  const est=G.fin?"Terminada.":antes?"Sale el "+cFecha(G.d)+". "+(falta===1?"Falta 1 día.":"Faltan "+falta+" días."):"Día "+cDias(G.d,hoy)+"."+(dentro&&mia.j>G.d?" Tú saliste el "+cCorta(mia.j)+".":"")+
+    (gan?Q.B?" Se cierra el "+cFecha(Q.B.d)+", al salir la siguiente.":" Sigue abierta hasta que salga otra.":"");
   const fila=function(p,i){
     const X=(2+316*p.m/K.mi).toFixed(1),col=p.yo?"#C9A063":"#8fb3cf";
     return '<div class="fila'+(p.yo?" yo":"")+(p.k>1?" old":"")+'" style="cursor:default"><div class="a"><span class="p">'+(antes?"":i+1)+'</span><span class="n"><b>'+esc(p.n)+(p.yo?" · tú":"")+'</b><i>'+
@@ -2974,7 +3125,7 @@ function carreraView(){
       (antes?"":p.f?"🏁":p.m+'<small>'+(p.m===1?"milla":"millas")+'</small>')+'</span></div>'+
       (antes?"":'<svg class="via" viewBox="0 0 330 16" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M2 8H328" stroke="#41627e" stroke-width="2" stroke-dasharray="1.5 7"/><path d="M2 8H'+X+'" stroke="'+col+'" stroke-width="2.6"/><circle cx="'+X+'" cy="8" r="4.2" fill="'+col+'"/></svg>')+'</div>';
   };
-  app.innerHTML='<button class="back" style="padding:10px 0 4px" onclick="boardView()">‹ Volver al marcador</button><p class="lvltxt" style="margin-top:6px">Carrera del grupo</p>'+
+  app.innerHTML='<button class="back" style="padding:10px 0 4px" onclick="boardView()">‹ Volver al marcador</button><p class="lvltxt" style="margin-top:6px">'+(sig?"La siguiente carrera":"Carrera del grupo")+'</p>'+
     '<h2 style="margin-top:4px">'+K.n+'</h2><p class="sub">'+K.mi+' millas · gana el primero que llega</p><p class="cest" id="cest">'+est+'</p>'+
     (gan?'<p class="cgan">🏆 <b>'+esc(gan.n)+'</b> '+(gan.yo?"has":"ha")+' ganado la carrera. '+K.gana+'</p>':"")+
     '<div id="gbox"><canvas id="globo" aria-label="Mapa de la carrera con cada barco. Se gira con un dedo y se acerca con dos."></canvas>'+
@@ -2983,8 +3134,9 @@ function carreraView(){
       '<button class="gb" id="gyo" onclick="globoCentra()" aria-label="Volver a ver la carrera entera"><svg viewBox="-12 -21 24 25" fill="currentColor" aria-hidden="true">'+BARCO.map(d=>'<path d="'+d+'"/>').join("")+'</svg></button></div>'+
     '<div id="cbd" style="margin-top:10px">'+G.P.map(fila).join("")+'</div>'+
     '<div class="card" style="margin-top:14px"><p>'+K.dato+(gan?"":" "+K.gana)+'</p></div>'+
-    (dentro?'<button class="helplink" id="cdej" onclick="carreraDejar(this)">Dejar la carrera</button>'
-      :G.fin?"":'<button class="primary" id="capu2" style="margin-top:14px" onclick="carreraApuntar()">Apuntarme</button>')+
+    (dentro?'<button class="helplink" id="cdej" onclick="carreraDejar(this,'+s1+')">Dejar la carrera</button>'
+      :gan||G.fin?"":antes?'<button class="primary" id="capu2" style="margin-top:14px" onclick="carreraApuntar('+s1+')">Apuntarme</button>'
+      :'<p class="hint" id="ctar" style="margin-top:14px">Ya ha salido. Si entras ahora, empiezas de 0'+(G.P[0]&&G.P[0].m?": "+esc(G.P[0].n)+" te lleva "+nMillas(G.P[0].m):"")+'.</p><button class="ghost" id="capu2" style="margin-top:8px" onclick="carreraApuntar()">Entrar desde 0</button>')+
     '<button class="back" onclick="boardView()">‹ Volver al marcador</button>';
   /* el mapa: el recorrido entero encuadrado, mi barco y los de los demás */
   const Rt=K.r||(K.r=rutaDe(K.p,K.mi)),m=[0,0,0];
@@ -3041,9 +3193,8 @@ function boardView(){
   boardPaint("cargando");
   window.scrollTo(0,0);
   if(navigator.onLine===false){boardPaint("sinred");return;}
-  mEnviar().catch(function(){}).then(mLeer).then(
-    function(){if(document.getElementById("mbd"))boardPaint("ok");},
-    function(){if(document.getElementById("mbd"))boardPaint("sinred");});
+  const g=M.grupo,pinta=e=>function(){if(document.getElementById("mbd")&&M.grupo===g)boardPaint(e);};      // si ya se está viendo otro grupo, lo suyo lo pinta su bajada
+  mEnviar().catch(function(){}).then(function(){return mLeer(g);}).then(pinta("ok"),pinta("sinred"));
 }
 const mHace=t=>{const m=Math.round((Date.now()-t)/60000);
   return m<1?"ahora mismo":m<60?"hace "+m+" min":m<1440?"hace "+Math.round(m/60)+" h":(m=>"hace "+m+(m===1?" día":" días"))(Math.round(m/1440));};
@@ -3090,11 +3241,12 @@ function boardPaint(estado){
   ${M.grupos.length>1?'<div class="gsel">'+M.grupos.map(g=>'<button class="'+(g===M.grupo?"on":"")+'" onclick="boardGo(\''+g+'\')">'+esc(grupoNombre(g).replace(/^Grupo /,""))+'</button>').join("")+'</div>':""}
   ${cLinea(R.T)}
   <div class="tabs3">${tab("v","Viento")}${tab("m","De media")}${tab("t","Travesía")}</div>
+  ${bTab==="t"?'<p class="ctr"><b>La vuelta al mundo</b>, a contrarreloj</p>':""}
   ${bTab==="m"||!R.L.length?"":'<div id="mapa" role="img" aria-label="'+(bTab==="v"?"El viento de cada uno: abajo la calma, arriba el mejor":"Por dónde va cada uno en la vuelta al mundo")+'"></div>'}
   ${bTab==="t"?cRecord(R.T):""}<div id="mbd">${R.L.length?R.L.map((x,i)=>boardFila(x,i,bTab)).join(""):'<div class="empty">Todavía no hay nadie.</div>'}</div>
   <p class="hint" id="mst" style="margin:10px 0 14px">${st}</p>
   <div class="row"><button class="ghost" onclick="boardView()">Actualizar</button><button class="ghost" id="minv" onclick="boardInvite()">Invitar</button></div>
-  <p class="hint">${bTab==="v"?"El viento es lo que ha estudiado cada uno en sus últimos 7 días. La estela de cada barco es esa semana. ":bTab==="m"?"Cuenta desde el primer día de cada uno. ":"Por dónde va cada uno en la ruta de Elcano y cuántos días lleva. Aquí no hay salida común: se corre a récord. "}Toca a una persona para ver su ficha. Tu fila se envía sola al abrir la app con conexión.</p>
+  <p class="hint">${bTab==="v"?"El viento es lo que ha estudiado cada uno en sus últimos 7 días. La estela de cada barco es esa semana. ":bTab==="m"?"Cuenta desde el primer día de cada uno. ":""}Toca a una persona para ver su ficha. Tu fila se envía sola al abrir la app con conexión.</p>
   ${cBoton(R.T)}
   <button class="ghost" id="medit" style="margin-top:6px" onclick="boardEdit()">Mis grupos y mi apodo</button>
   <button class="helplink" id="mleave" onclick="boardLeave()">Dejar de compartir</button>`+backBtn();
@@ -3166,6 +3318,7 @@ function boardInvite(){
 /* Mis grupos y mi apodo. Se puede estar en varios grupos a la vez (hasta
    MAX_GRUPOS): la misma fila se envía a todos. Salir de uno borra la fila solo
    de ese; si el servidor no contesta, no se cambia nada. */
+const cOlvida=g=>["car","sig","ult","carNo"].forEach(k=>{if(M[k])delete M[k][g];});
 function boardGo(g){if(M.grupos.includes(g)){M.grupo=g;mSave();boardView();}}
 function boardEdit(){
   if(!mDentro()){boardView();return;}
@@ -3202,7 +3355,7 @@ async function boardAdd(){
   await mLimpia();                                                     // que un borrado pendiente no llegue después del alta
   M.grupos.push(g);
   if(M.enviados)delete M.enviados[g];
-  if(M.car)delete M.car[g]; if(M.carNo)delete M.carNo[g];              // nada de una carrera de otra época
+  cOlvida(g);                                                          // nada de una carrera de otra época
   try{await mEnviar();}catch(e){}
   if(!(M.enviados||{})[g]){
     /* No consta que la fila haya llegado. Puede que sí, si se perdió la respuesta: se apunta para borrarla. */
@@ -3227,7 +3380,7 @@ async function boardQuit(g,b){
     if(!r.ok)throw new Error("baja");
     M.grupos=M.grupos.filter(x=>x!==g);
     if(M.enviados)delete M.enviados[g]; if(M.vistos)delete M.vistos[g];
-    if(M.car)delete M.car[g]; if(M.carNo)delete M.carNo[g];            // su carrera se va con el grupo: al volver no revive
+    cOlvida(g);                                                        // su carrera se va con el grupo: al volver no revive
     if(M.grupo===g)M.grupo=M.grupos[0];
     cMemo={};mSave();toast("Has salido de "+grupoNombre(g));boardEdit();
   }catch(e){toast("Sin conexión no puedo sacarte del grupo");b.disabled=false;delete b.dataset.c;b.textContent="Salir";b.style.color="";}
@@ -3243,7 +3396,7 @@ async function boardJoin(){
   try{
     await mLimpia();                                                   // que un borrado pendiente no llegue después del alta
     M.grupo=g;M.grupos=[g];M.vistos={};M.enviados={};
-    if(M.car)delete M.car[g]; if(M.carNo)delete M.carNo[g];
+    cOlvida(g);
     await mToken();
     M.on=true;mSave();intento=true;
     await mEnviar();
@@ -3508,7 +3661,7 @@ function undoLast(){
   if(!S.hist)S.hist={};
   const dia=lastAct.dia;
   if(lastAct.hist)S.hist[dia]=lastAct.hist;
-  else if(dia===today())delete S.hist[dia]; else S.hist[dia]={p:0,d:0};      // si ya es otro día, ayer sí se estudió
+  else if(dia===today()&&!(S.hoy&&S.hoy.d===dia&&S.hoy.a))delete S.hist[dia]; else S.hist[dia]={p:0,d:0};      // si ya es otro día, ayer sí se estudió; y leer una asociación también es estudiar
   S.streak=streakCount();
   sesOk=lastAct.ok;sesKo=lastAct.ko;
   if(ses)ses.av.length=Math.min(ses.av.length,lastAct.av);
@@ -3850,7 +4003,7 @@ function progressView(tab){
   <div class="card" id="vcard">
     <p class="lvltxt" style="margin-bottom:12px">Tarjetas vistas por ${per}</p>
     ${bars(vd,vl,vd.map(()=>0))}
-    <p class="hint">Hoy: <b style="color:var(--ivory)">${vistasDe(today())}</b> · media de los últimos 7 días: <b style="color:var(--ivory)">${vMedia}</b> al día. Cuentan las que has tenido delante dos segundos o más, hasta tres veces por palabra y día, en Entrenar o en Repasar hoy.</p>
+    <p class="hint">Hoy: <b style="color:var(--ivory)">${vistasDe(today())}</b> · media de los últimos 7 días: <b style="color:var(--ivory)">${vMedia}</b> al día. Cuentan las que has tenido delante dos segundos o más, hasta tres veces por palabra y día, en Entrenar o en Repasar hoy. Y las asociaciones que has tenido abiertas ${AJUSTE.leer} segundos, una vez al día cada una.</p>
   </div>
   <h2>Actividad</h2>
   ${(()=>{const a=activity();
