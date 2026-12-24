@@ -80,6 +80,7 @@ h2{font-family:var(--disp);font-weight:500;letter-spacing:.14em;text-transform:u
 .week i{flex:0 1 15px;min-width:0;aspect-ratio:1/1;border-radius:4px;border:1px solid #33536f}
 .week i.on{background:var(--brass);border-color:var(--brass)}
 .week i.hoy:not(.on){border-color:var(--faded)}
+.week i.frio,.weekbig i.frio{background:#3b6284;border-color:#8fb3cf}
 /* ---------- portada: en travesía ---------- */
 .voyage{min-width:0;border:1px dashed var(--line);border-radius:12px;margin:14px 0 0;padding:6px 14px 11px;
   display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 6px;font-size:13px;color:var(--faded)}
@@ -145,6 +146,19 @@ h2{font-family:var(--disp);font-weight:500;letter-spacing:.14em;text-transform:u
 .man ul{margin:0 0 10px 18px}
 .man li{margin-bottom:7px}
 .man b{color:var(--brass);font-weight:600}
+.pasos{padding:6px 18px!important}
+.paso{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
+.paso:first-child{border-top:0}
+.man .paso p{margin:0;font-size:16.5px;line-height:1.42}
+.tema{background:var(--panel);border:1px solid var(--line);border-radius:15px;margin:0 0 10px}
+.tema summary{display:grid;grid-template-columns:34px minmax(0,1fr) 16px;align-items:center;gap:12px;min-height:58px;padding:8px 16px;font-size:17px;font-weight:600;line-height:1.3;cursor:pointer;list-style:none;
+  touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.tema summary::-webkit-details-marker{display:none}
+.tema summary .e{font-size:24px;line-height:1;text-align:center}
+.tema summary i{font-style:normal;font-weight:400;font-size:20px;line-height:1;color:var(--brass);text-align:center;transition:transform .2s}
+.tema[open] summary i{transform:rotate(90deg)}
+.tema .d{padding:14px 18px 6px;border-top:1px solid var(--line)}
+.tema .consejo:first-child{border-top:0}
 .helplink{display:block;width:100%;margin:14px 0 0;min-height:48px;background:transparent;color:var(--faded);
   font-family:var(--disp);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 /* ---------- marcador del grupo: ficha de cada uno ---------- */
@@ -216,6 +230,7 @@ button{font-family:var(--body);cursor:pointer;border:none;border-radius:14px;fon
 .sense{display:inline-block;font-size:12px;color:var(--faded);border:1px solid var(--line);border-radius:20px;padding:2px 10px;margin-top:8px}
 .phrase{font-family:var(--serif);font-size:17px;line-height:1.5;margin-top:12px}
 .phrase.es{color:var(--faded)}
+.phrase mark{background:none;color:var(--brass);font-weight:700}
 .speak{background:transparent;border:1px solid var(--brass);color:var(--brass);border-radius:24px;
   padding:7px 16px;font-size:14px;margin-top:12px}
 .divider{border-top:1px dashed var(--line);margin:16px 0}
@@ -238,6 +253,13 @@ input[type=search]{-webkit-appearance:none;appearance:none}
 .chip.on{background:var(--brass);border-color:var(--brass);color:var(--ink);font-weight:600}
 .hitrow i{margin-left:auto;font-family:var(--disp);font-size:10px;letter-spacing:.1em;color:var(--brass);text-transform:uppercase;font-style:normal;white-space:nowrap}
 .hidden{display:none}
+/* ---------- la tarjeta se da la vuelta ---------- */
+#app{position:relative}
+.card.cara{position:absolute;z-index:1;margin:0;overflow:hidden;pointer-events:none;backface-visibility:hidden;-webkit-backface-visibility:hidden;animation:cara .19s ease-in both}
+.card.dorso{animation:dorso .23s .19s ease-out both}
+@keyframes cara{to{transform:perspective(1100px) rotateY(90deg)}}
+@keyframes dorso{from{transform:perspective(1100px) rotateY(-90deg)}}
+@media(prefers-reduced-motion:reduce){.card.cara{display:none}.card.dorso{animation:none}}
 /* ---------- la asociación: su botón y su caja ---------- */
 .assocbtn{background:transparent;border:1px dashed var(--brass);color:var(--brass);border-radius:24px;
   padding:8px 16px;font-size:14px;margin-top:12px;width:100%}
@@ -363,6 +385,34 @@ input[type=search]{-webkit-appearance:none;appearance:none}
 .otra button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--ink);color:var(--brass);font-size:24px;line-height:1}
 .hint.retoh{font-size:15px;color:var(--ivory);margin:14px 2px}
 .retoh b{color:var(--brass);white-space:nowrap}
+.big .n.tan{font-size:16px;white-space:nowrap}
+@media(max-width:345px){.big .n.tan{font-size:13px}}
+/* ---------- un momento fijo al día ---------- */
+.mom{display:grid;grid-template-columns:34px minmax(0,1fr) 20px;align-items:center;gap:12px;width:100%;min-height:58px;margin:0 0 10px;padding:8px 16px;
+  background:var(--panel);border:1px solid var(--line);border-radius:15px;color:var(--ivory);text-align:left;font-size:16.5px}
+.mom .e{font-size:24px;line-height:1;text-align:center}
+.mom i{font-style:normal;font-size:18px;color:var(--brass);text-align:right}
+.mom.on{border-color:var(--brass);background:#1b3149}
+.mom:active{background:#1a3350}
+#rrut{margin:18px 0 0}
+.moms{margin-top:16px}
+.plan{margin-top:16px}
+.plan p{font-size:18px;line-height:1.45;margin:0 0 16px}
+.plan b{color:var(--brass);font-weight:600}
+a.enl{flex:1;width:auto;display:flex;align-items:center;justify-content:center;text-decoration:none;border-radius:14px;font-size:16px}
+.cuantos.hora b{font-size:46px;min-width:136px;text-align:center}
+/* ---------- me voy unos días ---------- */
+.viaje{text-align:center}
+.viaje .gsel{justify-content:center;margin-top:12px}
+.viaje .gsel button{min-width:54px}
+.viaje .vv{font-size:18px;line-height:1.4;margin:18px 0 0}
+.viaje .vv b{color:var(--brass);font-weight:600}
+.viaje .hint{font-size:14.5px}
+.viaje .primary{margin:16px 0 4px}
+.viaje .copo{font-size:44px;line-height:1.1}
+.cuantos{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:16px}
+.cuantos b{font-family:var(--disp);font-size:58px;font-weight:600;line-height:1;min-width:76px}
+.cuantos button{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:var(--ink);color:var(--brass);font-size:27px;line-height:1}
 /* ---------- tu viento ---------- */
 .vgr{display:flex;align-items:baseline;gap:8px}
 .vgr b{font-family:var(--disp);font-weight:600;font-size:44px;line-height:1;color:var(--brass)}
@@ -1014,7 +1064,7 @@ const KEY="bitacora-slp-v1";
    service worker sube en la misma entrega.
    Nota: hasta la 3.9 la app llevó solo dos números, saltándose esta norma. El
    tercero arranca aquí; los números ya publicados no se reescriben. */
-const VERSION="3.14.3";
+const VERSION="3.15.0";
 /* Marcador del grupo. Los dos datos salen del proyecto de Firebase de quien
    publica la app (no son secretos: van en cualquier web que use Firebase).
    VACÍOS = el marcador no existe: ni botón ni una sola petición a internet. */
@@ -1151,17 +1201,31 @@ function addDays(n){
   const d=new Date();d.setDate(d.getDate()+n);
   return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 }
+/* ---------- ME VOY UNOS DÍAS ----------
+   Congela la racha mientras uno está de viaje. Se dice antes cuántos días, 30 al año como mucho, y
+   no se alarga. Esos días ni suman ni cortan la racha, no gastan el comodín y no entran en el % de
+   los días. Tampoco dan nada: el viento amaina como siempre. Un día congelado en el que se estudia
+   es un día normal, y no se gasta de los 30. S.via=[{d: primer día, n: cuántos}].
+   Al grupo no se le dice nada: sería contar a quien tenga el código que uno está fuera de casa. */
+const VIAJE_MAX=30;
+const viajes=()=>(Array.isArray(S.via)?S.via:[]).filter(v=>v&&/^\d{4}-\d\d-\d\d$/.test(v.d)&&v.n>0&&v.n<=VIAJE_MAX);
+/* Los días congelados en los que no se ha estudiado: {día:1}. */
+function helados(){
+  const o={},h=S.hist||{};
+  viajes().forEach(function(v){for(let i=0;i<v.n;i++){const k=cSuma(v.d,i);if(!h[k])o[k]=1;}});
+  return o;
+}
 /* La racha se DEDUCE de los días con actividad registrados en el historial,
    así sobrevive a restaurar una copia de seguridad. */
 function dayKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function streakCount(){
   if(!S.hist)return 0;
-  const u=(S.com&&S.com.u)||{},d=new Date();
+  const u=(S.com&&S.com.u)||{},f=helados(),d=new Date();
   if(!S.hist[dayKey(d)])d.setDate(d.getDate()-1); // si hoy aún no hay actividad, cuenta desde ayer
   let n=0;
-  for(;;){                                        // el día que salvó un comodín ni suma ni corta
+  for(;;){                                        // el día que salvó un comodín, o congelado por un viaje, ni suma ni corta
     const k=dayKey(d);
-    if(S.hist[k])n++; else if(!u[k])break;
+    if(S.hist[k])n++; else if(!u[k]&&!f[k])break;
     d.setDate(d.getDate()-1);
   }
   return n;
@@ -1198,11 +1262,11 @@ function acierto30(){
 }
 /* La racha más larga que ha habido, deducida del historial igual que la actual. */
 function rachaRecord(){
-  const ks=Object.keys(S.hist||{}).sort(),u=(S.com&&S.com.u)||{};
+  const ks=Object.keys(S.hist||{}).sort(),u=(S.com&&S.com.u)||{},f=helados();
   let mejor=0,n=0,sig="";
   ks.forEach(function(k){
     const d=new Date(k+"T12:00:00");
-    while(sig&&sig<k&&u[sig]){const e=new Date(sig+"T12:00:00");e.setDate(e.getDate()+1);sig=dayKey(e);}
+    while(sig&&sig<k&&(u[sig]||f[sig])){const e=new Date(sig+"T12:00:00");e.setDate(e.getDate()+1);sig=dayKey(e);}
     n=sig===k?n+1:1;
     if(n>mejor)mejor=n;
     d.setDate(d.getDate()+1);sig=dayKey(d);
@@ -1241,7 +1305,9 @@ const AJUSTE={
   nudosPorMilla:2.5,    // el viento empuja 2 millas al día por cada 5 nudos
   porTarjeta:2.45,      // puntos que deja una tarjeta, de media: solo para estimar
   comodin:7,            // días seguidos para ganar un comodín
-  avisaNuevas:15        // a partir de aquí, avisa de los repasos que traen
+  avisaNuevas:15,       // a partir de aquí, avisa de los repasos que traen
+  atasco:100,           // con más repasos pendientes que estos, van por tandas…
+  tanda:20              // …de este tamaño, hasta ponerse al día
 };
 const premioRacha=n=>n<1?0:n<=AJUSTE.rachaTope?Math.pow(1+AJUSTE.racha,n-1):Math.pow(1+AJUSTE.racha,AJUSTE.rachaTope-1)+.01*(n-AJUSTE.rachaTope);
 const vientoDia=p=>p>0?AJUSTE.tope*Math.tanh(p/AJUSTE.escala):0;
@@ -1262,11 +1328,11 @@ function apuntaReto(e){const r=retoHoy();if(!e[2]||e[1]<e[2]||(r>e[2]&&e[1]>=r))
 /* El viento de cada día desde el primero, con la racha que se llevaba entonces. */
 function serieDias(){
   const ks=Object.keys(S.hist||{}).sort(),L=[]; if(!ks.length)return L;
-  const hoy=today(),u=(S.com&&S.com.u)||{},d=new Date(ks[0]+"T12:00:00");
+  const hoy=today(),u=(S.com&&S.com.u)||{},f=helados(),d=new Date(ks[0]+"T12:00:00");
   let n=0;
   for(let i=0;i<9000;i++){
     const k=dayKey(d); if(k>hoy)break;
-    if(S.hist[k])n++; else if(!u[k]&&k!==hoy)n=0;          // el día que salva el comodín no corta la racha
+    if(S.hist[k])n++; else if(!u[k]&&!f[k]&&k!==hoy)n=0;          // ni el día que salva el comodín ni los congelados cortan la racha
     const e=esfDe(k);
     L.push({k:k,v:e&&e[0]>0?vientoDia(e[0]+(e[2]&&e[1]>=e[2]?e[2]*AJUSTE.premioReto:0)+premioRacha(n)):0});
     d.setDate(d.getDate()+1);
@@ -1356,9 +1422,11 @@ function comodinSuma(){
   c.p++; if(c.p>=AJUSTE.comodin){c.n=1;c.p=0;setTimeout(function(){toast("Comodín ganado: te perdona un día");},1900);}
 }
 function comodinMira(){
-  const c=comodin(),h=S.hist||{},ay=addDays(-1),an=addDays(-2);
-  if(!c.n||h[ay]||c.u[ay]||!(h[an]||c.u[an]))return false;
-  c.n=0;c.p=0;c.u[ay]=1;save();
+  const c=comodin(),h=S.hist||{},f=helados(),ay=addDays(-1),an=addDays(-2);
+  if(!c.n||h[ay]||c.u[ay]||f[ay]||!(h[an]||c.u[an]||f[an]))return false;
+  c.u[ay]=1;
+  if(!streakCount()){delete c.u[ay];return false;}         // al volver de un viaje al que se fue sin racha no hay nada que salvar
+  c.n=0;c.p=0;save();
   return true;
 }
 /* Al estrenar esto, lo ya estudiado cuenta: de cada día se sabe cuántas tarjetas se
@@ -1659,6 +1727,85 @@ const GORRO=(function(){
 })();
 const NIEVE='<div class="nieve" aria-hidden="true">'+[[6,3,9,0,30],[15,4,12,5,70],[24,2.5,10,2,55],[33,3,13,8,20],[44,2.5,11,4,82],[55,3.5,12.5,1,40],[66,2.5,9.5,6,12],[75,4,11.5,3,64],[85,3,10.5,7.5,34],[94,2.5,12,.5,76]]
   .map(f=>'<i style="left:'+f[0]+'%;width:'+f[1]+'px;height:'+f[1]+'px;animation-duration:'+f[2]+'s;animation-delay:-'+f[3]+'s;--q:'+f[4]+'%"></i>').join("")+'</div>';
+/* ---------- LA PALABRA, EN SU FRASE ----------
+   En cada ejemplo va resaltada la palabra que se estudia, y en su traducción, la suya, aunque
+   estén conjugadas o lleven algo en medio («takes … into account»). Se busca al pintarla: así
+   vale también para las fichas añadidas a mano. Lo que no se halla solo, o se hallaría mal, va
+   escrito en RESALTE: el trozo de la frase y, tras la barra, el de la traducción (con «…» si
+   son dos trozos; vacío, el que se halla solo). */
+const RESALTE={
+  "underway-nav":"|se hizo a la mar","even-though":"|Aun","look-forward":"|a la espera de","put-off":"|aplaces","set-out-goal":"|Me propuse",
+  insight:"|comprensión",advocate:"|defienden",preclude:"|impide de antemano",contingency:"|previsión",backlash:"|rechazo",plight:"|penosa situación",
+  curtail:"|redujeron",pervasive:"|se generalizó","nau-dead-reckoning":"|por estima","nau-switchboard":"|cuadro principal","nau-station-keeping":"|mantener la posición",
+  "eb1-embarrassed":"|Me dio vergüenza","eb1-warn":"|advirtió","eb1-waste":"|pierdas","eb1-stare":"|quedarse mirando","eb1-worth":"|merece","eb1-eager":"|estaban deseando","eb1-afford":"|nos podemos permitir",
+  "eb2-regret":"|Me arrepiento de","eb2-starve":"|Me muero de hambre","eb2-compromise":"|acuerdo en el que todos cedían","eb2-moody":"|humor muy cambiante","eb2-soar":"|se ha disparado",
+  "ec1-plummet":"|cayeron en picado","ec1-smug":"|de suficiencia","ec1-wary":"|desconfiar","ec1-loom":"|se cierne","ec1-resent":"|Le sienta mal",
+  "es2-overdue":"|de retraso","es4-fathom":"|comprender","es4-table":"|ha presentado","es4-acquiesce":"|aceptó","es4-equivocate":"|respondió con evasivas","es4-at-odds-with":"|no concuerda con","es4-stopgap":"|medida provisional",
+  "es4-brinkmanship":"|política … al borde del abismo","es4-hammer-out":"|cerraron … tras mucho negociar",
+  "fa1-trouver":"|encuentro","fa1-coucher":"|se acuestan","fa2-casser":"|roto","fa2-montre":"|reloj","fa2-environ":"|unas","fa2-conge":"|de vacaciones","fa2-bruler":"|se quema","fa2-ailleurs":"|a otra parte","fa2-taire":"Tais-toi|",
+  "fb1-empecher":"|impide","fb1-debrouiller":"|me las apaño","fb1-emprunter":"|coger prestada"
+};
+const VACIAS={en:/^(sb|sth|someone|something|one|s|oneself|the|a|an|to)$/,fr:/^(le|la|les|l|un|une|se|s|d|de|du|des)$/,es:/^(el|la|los|las|lo|un|una|unos|unas|se|a|de|del|al|que|en|con|por|para|sin)$/};
+const IRREG={en:{be:"am is are was were been being",have:"has had",do:"does did done",go:"goes went gone",take:"took taken",make:"made",break:"broke broken",run:"ran",come:"came",keep:"kept",stand:"stood",draw:"drew drawn",get:"got gotten",bear:"bore borne",give:"gave given",fall:"fell fallen",hold:"held",pay:"paid",think:"thought",bring:"brought",catch:"caught",find:"found",lead:"led",lose:"lost",meet:"met",rise:"rose risen",say:"said",see:"saw seen",sell:"sold",send:"sent",shrink:"shrank shrunk",sink:"sank sunk",speak:"spoke spoken",spend:"spent",steal:"stole stolen",stick:"stuck",swear:"swore sworn",teach:"taught",tell:"told",throw:"threw thrown",wear:"wore worn",win:"won",write:"wrote written",choose:"chose chosen",drive:"drove driven",fly:"flew flown",forget:"forgot forgotten",grow:"grew grown",hide:"hid hidden",know:"knew known",lie:"lay lain lying",shake:"shook shaken",wake:"woke woken",undergo:"underwent undergone",undertake:"undertook undertaken",overcome:"overcame",withdraw:"withdrew withdrawn",strike:"struck",build:"built",buy:"bought",deal:"dealt",feel:"felt",leave:"left",light:"lit",sleep:"slept",understand:"understood",uphold:"upheld",bend:"bent",flee:"fled",can:"could"},
+  fr:{avoir:"ai as a avons avez ont avait avais eu aura aie",etre:"suis es est sommes etes sont etait ete sera",faire:"fais fait faisons faites font fera",aller:"vais vas va allons allez vont ira",prendre:"pris prends prenons prenez prennent",mettre:"mis mets met",pouvoir:"peux peut pouvons pouvez peuvent pu",vouloir:"veux veut voulons voulez veulent",savoir:"sais sait savons savez savent su",venir:"viens vient venons venez viennent venu",devoir:"dois doit devons devez doivent",se:"me m te t s nous vous",s:"me m te t se nous vous",de:"du d des"},
+  es:{tener:"tengo tienes tiene tenemos teneis tienen tuve tuvo ten tenga",hacer:"hago haces hace hacen hice hizo hecho haz haga",ir:"voy vas va vamos vais van fue fui iba",volver:"vuelvo vuelves vuelve vuelven vuelto vuelta",poder:"puedo puedes puede pueden pudo podria",dar:"doy das da dan di dio de",decir:"digo dices dice dicen dijo dicho di",poner:"pongo pone puso puesto pon",querer:"quiero quieres quiere quieren quiso",venir:"vengo vienes viene vienen vino ven",estar:"estoy estas esta estan estuvo estaba estaban",ser:"soy eres es son fue era eran",oir:"oigo oyes oye oyen",traer:"traigo trae trajo",saber:"se sabes sabe supo",de:"del",a:"al",el:"la los las",un:"una unos unas",se:"me te nos os"}};
+/* ¿Es b, llana, una forma de a? 3, la misma; 2, conjugada o en plural; 1, se le parece mucho. */
+function esForma(a,b,l){
+  if(a===b)return 3;
+  const irr=(IRREG[l]||{})[a]||(l==="es"&&/se$/.test(a)?IRREG.es[a.slice(0,-2)]:"");
+  if(irr&&irr.split(" ").includes(b))return 2;
+  if(a.length<3||(VACIAS[l]||/^$/).test(a))return 0;
+  if(l==="en"){
+    const r=a.replace(/[ey]$/,"");
+    if(!b.startsWith(r))return 0;
+    const m=/^(.??)(?:s|es|ed|ing|er|est|ies|ied|ier|iest|ily|ly|en|d|e|y)?$/.exec(b.slice(r.length));
+    return m&&(!m[1]||m[1]===r.slice(-1)||m[1]===a.slice(-1))?2:0;
+  }
+  let p=0;while(p<a.length&&p<b.length&&a[p]===b[p])p++;
+  const r=l==="es"?a.replace(/(ar|er|ir)(se)?$/,"").replace(/(es|s|a|o|e)$/,""):a.replace(/(er|ir|oir|re|e|s|x)$/,"");
+  if(r.length>=2&&p>=r.length&&b.length-p<=(a.length>5?6:5)&&(r.length>=3||b.length<=a.length+3))return 2;
+  return a.length>=5&&p>=Math.max(4,Math.ceil(a.length*.6))&&b.length-p<=5?1:0;
+}
+/* Dónde está: una lista de [desde, hasta]; vacía si no aparece. */
+function halla(frase,clave,l){
+  const F=Array.from(String(frase||"").matchAll(/[\p{L}\p{N}]+/gu),m=>({n:llano(m[0]),i:m.index,j:m.index+m[0].length})),V=VACIAS[l]||/^$/;
+  let mejor=null;
+  String(clave||"").replace(/\([^)]*\)/g," ").split(/[,;/]/).forEach(function(alt,nalt){
+    const K=(alt.match(/[\p{L}\p{N}]+/gu)||[]).map(llano),N=K.filter(k=>!V.test(k)).length;
+    if(!K.length)return;
+    for(let s=0;s<F.length;s++){
+      const M=[];let u=s-1,pts=0,q=0,plenas=0;
+      K.forEach(function(k){
+        const vac=V.test(k)&&N>0,tope=M.length?u+(vac?1:4):s;              // una palabra suelta de enlace, solo pegada; las demás, con algo en medio
+        for(let x=u+1;x<=tope&&x<F.length;x++){const v=esForma(k,F[x].n,l);if(v){M.push(x);u=x;pts+=v;q++;if(!vac)plenas++;break;}}
+      });
+      if(!M.length||M[0]!==s||(N?plenas/N<=.5&&plenas<N:false)||(!N&&q<K.length))continue;
+      const nota=(N?plenas/N:1)*100+q*4+pts/q-(u-s+1-M.length)*3-nalt*.1;
+      if(!mejor||nota>mejor.nota)mejor={nota:nota,M:M,K:K};
+    }
+  });
+  if(!mejor)return [];
+  /* el pronombre va con su verbo: «se negó», «me débrouille» */
+  const a=mejor.M[0],k0=mejor.K[0];
+  if(a>0&&(l==="es"&&/[aei]rse$/.test(k0)?/^(me|te|se|nos|os)$/:l==="fr"&&/^s[e']?$/.test(k0)?/^(me|te|se|m|t|s|nous|vous)$/:/^$/).test(F[a-1].n)&&!mejor.M.includes(a-1))mejor.M.unshift(a-1);
+  const T=[];let ult=-9;
+  mejor.M.forEach(function(x){
+    if(x===ult+1||(x===ult+2&&V.test(F[x-1].n)))T[T.length-1][1]=F[x].j;else T.push([F[x].i,F[x].j]);
+    ult=x;
+  });
+  return T;
+}
+/* La frase de una ficha, ya lista para pintarla: la suya o, con es, su traducción. */
+function frase(c,es){
+  const t=String((es?c.fes:c.fen)||""),x=(typeof c.id==="string"&&Object.prototype.hasOwnProperty.call(RESALTE,c.id)?RESALTE[c.id].split("|")[es?1:0]:"");
+  let T=[],u=0;
+  if(x)for(const p of x.split(" … ")){const i=t.indexOf(p,u);if(i<0){T=[];break;}u=i+p.length;T.push([i,u]);}
+  if(!T.length)T=halla(t,es?c.es:c.en,es?"es":lenguaDe(c));
+  let h="",n=0;
+  T.forEach(function(q){h+=esc(t.slice(n,q[0]))+"<mark>"+esc(t.slice(q[0],q[1]))+"</mark>";n=q[1];});
+  return h+esc(t.slice(n));
+}
+
 /* ---------- HOJAS Y AVISOS ----------
    Una hoja sube desde abajo y se queda hasta que se cierra. Los avisos enseñan a
    estudiar en el momento en que viene a cuento: cada uno sale entero una vez, y
@@ -1684,6 +1831,8 @@ const AVISOS={
     pq:'<p>Siguieron a 96 personas con un hábito nuevo. Fallar un día apenas se notó; fallar a menudo, sí.</p>',f:"Lally y otros, 2010"},
   habito:{c:"66 días de racha",ic:"🏅",t:"66 días: lo que tarda un hábito",x:"De media, a estas alturas ya sale solo. Has llegado.",
     pq:'<p>La media fue de 66 días, pero hubo de todo: de 18 a 254, según la persona y el hábito.</p>',f:"Lally y otros, 2010"},
+  rutina:{c:"Un momento fijo al día",ic:"⏰",t:"Engánchalo a algo que ya haces",x:"Con el café, después de cenar… Decidir de antemano el momento ayuda a cumplirlo. Lo eliges en tu reto, tocando el aro.",
+    pq:'<p>En 94 estudios, decidir antes cuándo y dónde hacer algo ayudó de forma clara a hacerlo. Y engancharlo a otra costumbre creó más hábito que depender solo de un aviso.</p>',f:"Gollwitzer y Sheeran, 2006 · Stawarz y otros, 2015"},
   nuevas:{c:"Muchas palabras nuevas en un día",ic:"📚",t:"Cada una trae seis repasos más",x:"Llevas más de 15 nuevas hoy: son unos 90 repasos en los próximos dos meses y medio. Mejor unas pocas cada día.",
     pq:'<p>Cada palabra vuelve a los 2, 4, 11, 18, 48 y 78 días. Todas las que empiezas hoy vuelven los mismos días.</p>',f:"Las cuentas de TAVI"}
 };
@@ -1710,11 +1859,12 @@ function portadaMira(salvada){
   if(salvada){toast("El comodín ha salvado tu racha");return;}
   const b=retoFlojo(); if(b){retoOfrece(b);return;}
   if(S.streak>=66&&aviso("habito"))return;
-  if(!S.streak&&rachaRota()>2)aviso("rompe");
+  if(!S.streak&&rachaRota()>2&&aviso("rompe"))return;
+  rutinaPregunta();
 }
 /* De cuántos días era la racha que se acaba de perder por fallar ayer, y solo ayer. */
 function rachaRota(){
-  const h=S.hist||{},u=(S.com&&S.com.u)||{},hay=k=>h[k]||u[k]; let n=0;
+  const h=S.hist||{},u=(S.com&&S.com.u)||{},f=helados(),hay=k=>h[k]||u[k]||f[k]; let n=0;
   if(hay(addDays(-1))||!hay(addDays(-2)))return 0;
   for(let i=2;hay(addDays(-i));i++)if(h[addDays(-i)])n++;
   return n;
@@ -1725,6 +1875,11 @@ function rachaRota(){
    vez no ve ninguna: S.ver nace ya con la versión puesta (ver load).
    Al publicar algo que se note, una entrada arriba del todo, con pocas líneas. */
 const NOVEDADES=[
+  {v:"3.15.0",l:[
+    ["❄️","¿Te vas de viaje? En Progreso, <b>«Me voy unos días»</b> congela tu racha hasta que vuelvas."],
+    ["⏰","Elige <b>tu momento</b>: después de cenar, con el café… Está en tu reto, tocando el aro."],
+    ["🔁","Si se te juntan más de "+AJUSTE.atasco+" repasos, van <b>de "+AJUSTE.tanda+" en "+AJUSTE.tanda+"</b>."],
+    ["🏆","En las carreras, si llegan dos el mismo día, <b>ganan los dos</b>."]]},
   {v:"3.14.3",l:[
     ["📦","Dos <b>paquetes</b> nuevos, de 60 palabras cada uno: Inglés B2 y Francés B1."],
     ["📅","El día de hoy ya no baja tu <b>% de los días</b>: entra en la cuenta cuando has estudiado."]]},
@@ -1753,7 +1908,7 @@ function novedades(){
     '</div><button class="primary" onclick="novedadesVistas()">Entendido</button>');
   return true;
 }
-function novedadesVistas(){if(cierraHoja()){S.ver=VERSION;save();}}
+function novedadesVistas(){if(cierraHoja()){S.ver=VERSION;S.avd=today();save();}}
 /* ---------- EL RETO ----------
    Tarjetas al día, las que cada uno elija. Se abre tocando el aro. */
 const RETOS=[[10,"Un rato","1 palabra nueva al día"],[20,"Buen ritmo","2 o 3 nuevas"],[30,"A fondo","4 nuevas"],[50,"A toda vela","8 nuevas"]];
@@ -1778,7 +1933,8 @@ function retoView(n){
   <div class="otra${otra?" on":""}"><span>${otra?'<b>'+rSel+'</b> al día · '+nNudos(nudosReto(rSel)):"Otra cantidad"}</span><span class="b"><button onclick="retoView(${Math.max(5,Math.ceil(rSel/5)*5-5)})" aria-label="Menos">−</button><button onclick="retoView(${Math.min(100,Math.floor(rSel/5)*5+5)})" aria-label="Más">+</button></span></div>
   <p class="hint retoh">Con ${rSel} al día das la vuelta al mundo en unos <b>${mesesVuelta(rSel)}</b>.</p>
   <button class="primary" id="rok" onclick="ponReto(${rSel})">Me comprometo: ${rSel} al día</button>
-  <p class="hint">${baja?"Bajarlo vale desde mañana: hoy sigue en "+hoy+".":"Cuentan las de Repasar hoy y las de Entrenar. Al cumplirlo ganas algo de viento, y el barco completa el aro."}</p>`+backBtn();
+  <p class="hint">${baja?"Bajarlo vale desde mañana: hoy sigue en "+hoy+".":"Cuentan las de Repasar hoy y las de Entrenar. Al cumplirlo ganas algo de viento, y el barco completa el aro."}</p>
+  <button class="mom" id="rrut" onclick="rutinaView()"><span class="e">⏰</span><span>${rutina()?"Mi momento: "+MOMENTOS[rutina().m].cuando:"Elegir un momento fijo"}</span><i>›</i></button>`+backBtn();
   if(!n)window.scrollTo(0,0);
 }
 function ponReto(n){
@@ -1792,10 +1948,10 @@ function ponReto(n){
 /* Cuatro días seguidos sin llegar, estudiando en alguno: se propone el escalón de abajo.
    Si se dice que no, no se vuelve a preguntar en dos semanas. */
 function retoFlojo(){
-  const n=retoHoy(),r=S.reto,desde=(r&&r.t)||S.v312,h=esfDe(today()); let hay=0;
+  const n=retoHoy(),r=S.reto,desde=(r&&r.t)||S.v312,h=esfDe(today()),f=helados(); let hay=0;
   if(h&&h[2]&&h[1]>=h[2])return 0;
   if(n<=10||(r&&r.b)||!desde||(S.retoNo&&S.retoNo>addDays(-14)))return 0;
-  for(let i=1;i<5;i++){const k=addDays(-i),e=esfDe(k);if(k<desde)return 0;if(e){if(e[2]&&e[1]>=e[2])return 0;hay++;}}
+  for(let i=1;i<5;i++){const k=addDays(-i),e=esfDe(k);if(k<desde||f[k])return 0;if(e){if(e[2]&&e[1]>=e[2])return 0;hay++;}}
   return hay>1?[50,30,20,10].find(x=>x<n):0;
 }
 function retoOfrece(b){
@@ -1804,6 +1960,57 @@ function retoOfrece(b){
 }
 function retoSigue(){if(cierraHoja()){S.retoNo=today();save();}}
 function retoBaja(b){if(cierraHoja())ponReto(b);}
+
+/* ---------- UN MOMENTO FIJO AL DÍA ----------
+   Cuándo se estudia, enganchado a algo que ya se hace. Se pregunta una vez, al segundo día de estudio,
+   y se cambia desde «Tu reto». S.rut={m: cuál, h: hora del aviso, t: día en que se eligió}, o {no: día}
+   si no quiso. TAVI no puede avisar estando cerrada, así que el aviso lo pone el móvil: en iPhone por
+   Siri, que lo apunta en Recordatorios (una app instalada no puede abrir allí un fichero de calendario:
+   sale la página en blanco), y en los demás, en Google Calendar. */
+const MOMENTOS={
+  cafe:{ic:"☕",t:"Con el café de la mañana",plan:"Cuando me tome el <b>café</b> de la mañana",cuando:"con el café",h:"08:00"},
+  comer:{ic:"🍽️",t:"Después de comer",plan:"Cuando termine de <b>comer</b>",cuando:"después de comer",h:"15:30"},
+  cenar:{ic:"🛋️",t:"Después de cenar",plan:"Cuando termine de <b>cenar</b>",cuando:"después de cenar",h:"22:00"},
+  cama:{ic:"🌙",t:"En la cama, antes de dormir",plan:"Cuando me meta en la <b>cama</b>",cuando:"antes de dormir",h:"23:30"}
+};
+const rutina=()=>{const r=S.rut;return r&&typeof r.m==="string"&&Object.keys(MOMENTOS).includes(r.m)&&/^([01]\d|2[0-3]):[0-5]\d$/.test(r.h)?r:null;};
+const momentosBtn=(sel,fn)=>Object.keys(MOMENTOS).map(k=>'<button class="mom'+(k===sel?" on":"")+'" onclick="'+fn+'(\''+k+'\')" aria-pressed="'+(k===sel)+'"><span class="e">'+MOMENTOS[k].ic+'</span><span>'+MOMENTOS[k].t+'</span><i>'+(k===sel?"✓":"")+'</i></button>').join("");
+function rutinaView(m){
+  if(MOMENTOS[m]&&(!rutina()||S.rut.m!==m)){S.rut={m:m,h:MOMENTOS[m].h,t:today()};save();}
+  const r=rutina(),n=(S.reto&&S.reto.b)||retoHoy();
+  app.innerHTML='<button class="back" style="padding:10px 0 4px" onclick="retoView()">‹ Volver a tu reto</button><h2 style="margin-top:6px">¿Cuándo te viene bien?</h2>'+
+    '<p class="sub retop">Engánchalo a algo que ya haces todos los días.</p>'+momentosBtn(r&&r.m,"rutinaView")+
+    (r?'<div class="card plan"><p>«'+MOMENTOS[r.m].plan+', hago mis <b>'+n+' tarjetas</b>.»</p><button class="ghost" id="ravi" onclick="avisaHoja()">🔔 Avísame a las '+r.h+'</button></div>':"")+backBtn();
+  if(!m)window.scrollTo(0,0);
+}
+const EN_IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+/* La plantilla de Google Calendar: diez minutos cada día a esa hora, sin marcar el rato como ocupado. */
+function avisaEnlace(h){
+  const d=addDays(h>new Date().toTimeString().slice(0,5)?0:1).replace(/-/g,""),i=h.replace(":",""),m=+h.slice(0,2)*60+ +h.slice(3)+10,x=m%1440;
+  const f=(m>=1440?addDays(h>new Date().toTimeString().slice(0,5)?1:2).replace(/-/g,""):d)+"T"+String(Math.floor(x/60)).padStart(2,"0")+String(x%60).padStart(2,"0")+"00";
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("TAVI: mis tarjetas")+"&dates="+d+"T"+i+"00/"+f+"&recur="+encodeURIComponent("RRULE:FREQ=DAILY")+"&details="+encodeURIComponent(WEB)+"&trp=false";
+}
+function avisaHoja(d){
+  const r=rutina();if(!r)return;
+  if(d){const m=(+r.h.slice(0,2)*60+ +r.h.slice(3)+d+1440)%1440;S.rut.h=String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");save();const b=document.getElementById("ravi");if(b)b.textContent="🔔 Avísame a las "+S.rut.h;}
+  const h=S.rut.h,frase="«Recuérdame todos los días a las "+h+" abrir TAVI»",cal='<a class="'+(EN_IOS?"ghost":"primary")+' enl" href="'+esc(avisaEnlace(h))+'" target="_blank" rel="noopener">Google Calendar</a>';
+  hoja('<div class="h"><span class="ic emo">🔔</span><span class="t">Avísame cada día</span></div>'+
+    '<div class="cuantos hora"><button onclick="avisaHoja(-15)" aria-label="Quince minutos antes">−</button><b>'+h+'</b><button onclick="avisaHoja(15)" aria-label="Quince minutos después">+</button></div>'+
+    (EN_IOS?'<p>Dile a Siri:<br><b>'+frase+'</b></p><p class="fte">Se queda en Recordatorios. Si prefieres el calendario, ábrelo aquí:</p>'
+      :'<p>Ponlo en tu calendario. O díselo a tu móvil:<br><b>'+frase+'</b></p>')+
+    '<div class="row">'+(EN_IOS?cal:'')+'<button class="'+(EN_IOS?"primary":"ghost")+'" onclick="cierraHoja()">Hecho</button>'+(EN_IOS?'':cal)+'</div>');
+}
+/* Se pregunta una vez, el día en que ya se ha estudiado y sin juntarse con otro aviso. */
+function rutinaPregunta(){
+  const t=today(),h=S.hist||{};
+  if(S.rut||S.avd===t||!h[t]||Object.keys(h).length<2||viajeEn())return false;
+  S.avd=t;save();
+  hoja('<div class="h"><span class="ic emo">⏰</span><span class="t">¿Cuándo te viene bien estudiar?</span></div><p>Engánchalo a algo que ya haces todos los días.</p><div class="moms">'+momentosBtn("","rutinaElige")+'</div>'+
+    '<button class="ghost" style="margin-top:4px" onclick="rutinaNo()">Ahora no</button>');
+  return true;
+}
+function rutinaElige(m){if(cierraHoja())rutinaView(m);}
+function rutinaNo(){if(cierraHoja()){S.rut={no:today()};save();toast("Lo tienes en tu reto, tocando el aro");}}
 
 /* ---------- TU VIENTO ----------
    Se abre tocando la línea del viento: qué es y de dónde sale. */
@@ -1871,18 +2078,20 @@ const nomFicha=c=>c.en+(S.cards.some(x=>x!==c&&x.en===c.en)?" ("+c.es.split(/[,;
 const sesEmpieza=()=>{ses={w:Math.round(vientoAhora()),p:S.pts,av:[]};};
 function cierre(){
   const n=hechasHoy(),r=retoHoy(),ok=n>=r,w=Math.round(vientoAhora()),p=S.pts-ses.p,m=Math.round(empuje(vientoAhora()));
+  const que=dueCards().length,rt=rutina();enTandas(que);
   const apr=S.cards.some(c=>c.st==="learning"),pend=porAnadir()>0||quedanPacks(),man=S.cards.filter(c=>(LV[c.st]||c.st==="done")&&c.due&&c.due<=addDays(1)).length;
   const A=ses.av.slice().reverse().sort((a,b)=>b.p-a.p),ver=A.length>3?A.slice(0,2):A,resto=A.slice(ver.length);
   const fila=(t,x)=>'<div class="kv"><span>'+t+'</span><b>+'+x+'</b></div>';
-  const irse='<button class="'+(ok||!(apr||pend)?"primary":"ghost")+'" onclick="home()">Por hoy está bien</button>',
-    seguir=apr?'<button class="'+(ok?"ghost":"primary")+'" onclick="learningList()">Seguir con el tarjetero</button>'
+  const irse='<button class="'+(ok||!(que||apr||pend)?"primary":"ghost")+'" onclick="home()">Por hoy está bien</button>',
+    seguir=que?'<button class="'+(ok?"ghost":"primary")+'" id="otra" onclick="review()">'+(que>AJUSTE.tanda?"Otra tanda de "+AJUSTE.tanda:que===1?"La última que queda":"Las "+que+" que quedan")+'</button>'
+      :apr?'<button class="'+(ok?"ghost":"primary")+'" onclick="learningList()">Seguir con el tarjetero</button>'
       :pend?'<button class="'+(ok?"ghost":"primary")+'" onclick="packsView()">Añadir palabras nuevas</button>':"";
   app.innerHTML=`<div class="fin"><p class="lvltxt">${ok?"Reto cumplido":"Repaso terminado"}</p>
     <p class="hint">${sesOk} ${sesOk===1?"acierto":"aciertos"} · ${sesKo} ${sesKo===1?"fallo":"fallos"}${ok?"":" · te "+(r-n===1?"falta 1 tarjeta":"faltan "+(r-n)+" tarjetas")+" para tu reto"}</p></div>
   <div class="dosc"><div><b style="color:var(--brass)">${w}</b><span>${w===1?"nudo":"nudos"}</span><small>${w>ses.w?(ses.w===1?"era 1":"eran "+ses.w):w?(w===1?"lo mantienes":"los mantienes"):"aún en calma"}</small></div>
     <div><b>${p>0?"+"+p:p<0?"−"+(-p):"0"}</b><span>${Math.abs(p)===1?"milla":"millas"}</span><small>${p<0?"por las que retroceden":"por lo aprendido"}</small></div></div>
   <div class="card" id="avz">${A.length?'<p class="lvltxt" style="margin-bottom:8px">Han avanzado</p>'+ver.map(x=>fila(esc(x.en)+' <i>· '+x.a+'</i>',x.p)).join("")+(resto.length?fila("y "+resto.length+" más",resto.reduce((s,x)=>s+x.p,0)):""):""}
-    <p class="hint">${m?"Con este viento avanzas "+nMillas(m)+" al día. ":""}${man?"Mañana te "+(man===1?"toca 1.":"tocan "+man+"."):"Mañana no te toca repasar ninguna."}</p></div>
+    <p class="hint">${m?"Con este viento avanzas "+nMillas(m)+" al día. ":""}${que?"Te "+(que===1?"queda 1":"quedan "+que)+" por repasar"+(que>AJUSTE.tanda?", de "+AJUSTE.tanda+" en "+AJUSTE.tanda:"")+".":man?"Mañana"+(rt?", "+MOMENTOS[rt.m].cuando+",":"")+" te "+(man===1?"toca 1.":"tocan "+man+"."):"Mañana no te toca repasar ninguna."}</p></div>
   <div class="menu" style="margin-bottom:0">${ok?irse+seguir:seguir+irse}</div>
   ${lastAct?'<button class="back" onclick="undoLast()">↩ Deshacer la última respuesta</button>':""}`;
   window.scrollTo(0,0);
@@ -1891,7 +2100,7 @@ function home(){
   if(window.speechSynthesis)speechSynthesis.cancel();
   if(ROTO){rescate();return;}
   if(S.nuevo){bienvenida();return;}
-  const salvada=comodinMira();
+  const salvada=comodinMira(), vuelta=viajeVuelta(), via=viajeEn(), fria=!!via&&!!helados()[today()];
   S.streak=streakCount();diaPortada=today();
   const due=dueCards().length;
   const learning=S.cards.filter(c=>c.st==="learning").length;
@@ -1920,9 +2129,9 @@ function home(){
       <span class="cap">${a&&a.total?a.activos+" de "+a.total+(a.total===1?" día":" días"):"aún sin datos"}</span>
     </button>
     <button class="tile" onclick="${mActivo()?"mVe()":"weekView()"}">
-      <span class="top"><b>${S.streak}</b><span>${S.streak===1?"día de racha":"días de racha"}</span></span>
-      <span class="week">${w.dias.map(d=>'<i class="'+(d.on?"on":"")+(d.hoy?" hoy":"")+'"></i>').join("")}</span>
-      ${mActivo()?'<span class="cap go'+(avisa?" inv":"")+'" id="capg">'+cRot(avisa)+'</span>':'<span class="cap go">'+ICO.enviar+'Compartir</span>'}${comodin().n?(S.streak>99?FLOTADOR.replace('"cmd"','"cmd baja"'):FLOTADOR):""}
+      <span class="top"><b>${S.streak}</b><span>${fria?"❄️ vuelves el "+parseInt(cSuma(via.d,via.n).slice(8),10):S.streak===1?"día de racha":"días de racha"}</span></span>
+      <span class="week">${w.dias.map(d=>'<i class="'+(d.on?"on":d.frio?"frio":"")+(d.hoy?" hoy":"")+'"></i>').join("")}</span>
+      ${mActivo()?'<span class="cap go'+(avisa?" inv":"")+'" id="capg">'+cRot(avisa)+'</span>':'<span class="cap go">'+ICO.enviar+'Compartir</span>'}${comodin().n?(S.streak>99||fria?FLOTADOR.replace('"cmd"','"cmd baja"'):FLOTADOR):""}
     </button>
   </div>
   <fieldset class="voyage" onclick="rutaView()"><legend>En travesía</legend>
@@ -1930,7 +2139,7 @@ function home(){
     ${rutaLinea(mi%VUELTA)}
   </fieldset>
   <div class="stairs">
-    <div class="stair s3"><button class="big${now===3?" now":""}" onclick="review()"><span>Repasar hoy</span><span class="n">${due}</span></button><i class="rise"></i></div>
+    <div class="stair s3"><button class="big${now===3?" now":""}" onclick="review()"><span>Repasar hoy</span><span class="n${enTandas(due)?" tan":""}">${S.tan?AJUSTE.tanda+" de "+due:due}</span></button><i class="rise"></i></div>
     <div class="stair s2"><button class="big${now===2?" now":""}" onclick="learningList()"><span>Tarjetero · Aprendiendo</span><span class="n">${learning}</span></button><i class="rise"></i></div>
     <div class="stair s1"><button class="big${now===1?" now":""}" onclick="packsView()"><span>Añadir palabras nuevas</span><span class="n">${pending||(mas?"＋":0)}</span></button></div>
   </div>
@@ -1943,6 +2152,7 @@ function home(){
   <button class="helplink" onclick="helpView()">Cómo funciona</button>
   <p class="version" style="margin-top:2px">Tarjetas para aprender vocabulario de idiomas<br>TAVI · <span>v${VERSION}</span></p>`;
   mSync();cSync();
+  if(vuelta&&!salvada&&S.streak)toast("Bienvenido: tu racha sigue en "+S.streak+(S.streak===1?" día":" días"));
   if(novedades()){if(salvada)toast("El comodín ha salvado tu racha");}
   else portadaMira(salvada);
 }
@@ -2496,60 +2706,69 @@ function helpView(){
   const pl=[ENTRY_GAP.d1,LV.d1.gap,LV.d2.gap,LV.w1.gap,LV.w2.gap,LV.m1.gap];      // 2,2,7,7,30,30
   const meses=Math.round(pl.reduce((a,b)=>a+b,0)/30*2)/2;                          // 2,5
   const p1=CREDIT.w1,p2=CREDIT.m1-CREDIT.w1,p3=CREDIT.done-CREDIT.m1;             // 1,3,10
+  const tema=(ic,t,h)=>'<details class="tema"><summary><span class="e">'+ic+'</span><span>'+t+'</span><i>›</i></summary><div class="d">'+h+'</div></details>';
+  const paso=(n,h)=>'<div class="paso"><span class="packn">'+n+'</span><p>'+h+'</p></div>', seguidos=L=>L.join(", ").replace(/, (\d+)$/," y $1");
   app.innerHTML=topBack()+`<div class="man">
   <h2 style="margin-top:6px">Cómo funciona</h2>
-  <p class="sub" style="margin-bottom:16px">TAVI te enseña vocabulario con fichas y te lo vuelve a preguntar justo cuando empiezas a olvidarlo. Cada ficha es un significado: una palabra con tres significados son tres fichas.</p>
-  <div class="card"><p class="lvltxt">Paso 1</p><h3>Añadir palabras nuevas</h3>
-    <p>En <b>Añadir paquetes</b> eliges los mazos que quieres estudiar, por idioma, nivel o tema. Después TAVI te va presentando sus fichas.</p>
-    <p>Te presenta una ficha: la palabra, su pronunciación (<b>▶ Escuchar</b> la dice en voz alta), una frase de ejemplo y la traducción.</p>
-    <p>Con <b>Empezar a estudiarla</b> pasa a tu tarjetero. Con <b>Más tarde</b> la dejas para otro día.</p></div>
-  <div class="card"><p class="lvltxt">Paso 2</p><h3>Tarjetero · Aprendiendo</h3>
+  <p class="sub" style="margin-bottom:14px">TAVI te enseña vocabulario con tarjetas y te lo vuelve a preguntar justo cuando empiezas a olvidarlo.</p>
+  <div class="card pasos">${paso(1,"<b>Añade</b> palabras: elige un paquete y TAVI te las va presentando.")}${paso(2,"<b>Apréndelas</b> en el tarjetero, con su asociación, hasta que te las sepas.")}${paso(3,"<b>Repásalas</b> cuando toque, cada vez más separadas, hasta que son tuyas.")}</div>
+  <p class="lvltxt" style="margin:20px 2px 10px">Toca lo que quieras saber</p>`+
+  tema("📦","Añadir palabras nuevas",`
+    <p>En <b>Añadir paquetes</b> eliges los que quieres estudiar, por idioma, nivel o tema.</p>
+    <p>TAVI te presenta cada ficha: la palabra, su pronunciación (<b>▶ Escuchar</b> la dice en voz alta), una frase de ejemplo y la traducción. Cada ficha es un significado: una palabra con tres significados son tres fichas.</p>
+    <p>Con <b>Empezar a estudiarla</b> pasa a tu tarjetero. Con <b>Más tarde</b> la dejas para otro día.</p>`)+
+  tema("🧠","Tarjetero · Aprendiendo",`
     <p>Aquí están las fichas que estás estudiando ahora.</p>
     <ul><li><b>Entrenar</b> te las pregunta en orden aleatorio, las veces que quieras. No da millas, pero sí viento.</li>
     <li><b>🧠 Asociación</b> te da unos dibujos y una historia para que se te quede. Ahí también puedes escribir la tuya o mandarla.</li>
     <li><b>★</b> marca tus palabras del día: se quedan arriba y resaltadas.</li>
-    <li>Cuando te la sepas, pulsa <b>Ya me la sé</b>. La ficha sale del tarjetero y empieza su travesía.</li></ul></div>
-  <div class="card"><p class="lvltxt">Paso 3</p><h3>Repasar hoy</h3>
+    <li>Cuando te la sepas, pulsa <b>Ya me la sé</b>. La ficha sale del tarjetero y empieza su travesía.</li></ul>`)+
+  tema("🔁","Repasar hoy",`
     <p>Cada ficha pasa seis comprobaciones, cada vez más separadas: a los ${pl[0]} días, ${pl[1]} días después, y luego a los ${pl[2]}, ${pl[3]}, ${pl[4]} y ${pl[5]} días. En total, unos ${String(meses).replace(".",",")} meses hasta dominarla.</p>
     <p>En cada nivel se pregunta primero qué significa, que es más fácil, y después cómo se dice.</p>
     <p>Piensa la respuesta. Si no te sale, <b>🧠 Pista</b> te enseña los dibujos sin decirla, y no resta nada. Después pulsa <b>Mostrar respuesta</b> y contesta con sinceridad:</p>
     <ul><li><b>La sabía</b>: la ficha sube de nivel.</li>
     <li><b>No la sabía</b>: eliges entre repetirla en el mismo nivel o retroceder para volver a estudiarla.</li>
     <li><b>Deshacer</b> corrige un toque equivocado.</li></ul>
-    <p>Entre una comprobación y la siguiente la ficha está <b>En travesía</b>: no se puede repasar antes de tiempo.</p></div>
-  <div class="card"><p class="lvltxt">Avance</p><h3>Millas</h3>
+    <p>Entre una comprobación y la siguiente la ficha está <b>En travesía</b>: no se puede repasar antes de tiempo.</p>
+    <p>Si se te juntan más de ${AJUSTE.atasco}, van de ${AJUSTE.tanda} en ${AJUSTE.tanda}, y primero las más avanzadas.</p>`)+
+  tema("🌍","Millas",`
     <p>Dicen por dónde vas en la vuelta al mundo. Las ganas cuando una palabra aguanta en el tiempo:</p>
     <ul><li><b>${nMillas(p1)}</b> al superar las dos comprobaciones de «1 día».</li>
     <li><b>${nMillas(p2)}</b> al superar las de «1 semana».</li>
     <li><b>${nMillas(p3)}</b> al superar las de «1 mes».</li></ul>
     <p>Son ${CREDIT.done} por ficha dominada, y esas ya no se pierden. Entre 6 y 12 meses después TAVI te la vuelve a preguntar: si la recuerdas, ${nMillas(REV_PTS)} más.</p>
     <p>El <b>viento</b> también empuja: 2 millas al día por cada 5 nudos.</p>
-    <p>Si retrocedes una ficha antes de dominarla, pierdes sus millas hasta que vuelvas a superarla.</p></div>
-  <div class="card"><p class="lvltxt">Esfuerzo</p><h3>Viento</h3>
-    <p>Es lo que has trabajado en los últimos 7 días, en nudos. Con ${RETOS.map(x=>x[0]).join(", ").replace(/, (\d+)$/," y $1")} tarjetas al día tienes unos ${RETOS.map(x=>nudosReto(x[0])).join(", ").replace(/, (\d+)$/," y $1")} nudos.</p>
+    <p>Si retrocedes una ficha antes de dominarla, pierdes sus millas hasta que vuelvas a superarla.</p>`)+
+  tema("💨","Viento",`
+    <p>Es lo que has trabajado en los últimos 7 días, en nudos. Con ${seguidos(RETOS.map(x=>x[0]))} tarjetas al día tienes unos ${seguidos(RETOS.map(x=>nudosReto(x[0])))} nudos.</p>
     <ul><li>Una tarjeta cuenta si la tienes <b>dos segundos</b> delante antes de mirar. Da igual contestar que la sabías o que no.</li>
     <li>Leer su <b>asociación</b> cuenta como una tarjeta más, una vez al día, si la tienes abierta <b>${AJUSTE.leer} segundos</b>.</li>
     <li>La primera vez que ves una palabra en el día es la que más suma. Desde la cuarta, nada: mejor dejarla para otro día.</li>
-    <li>Cumplir tu <b>reto</b> suma un poco. Lo eliges tocando el aro: subirlo vale al momento; bajarlo, desde mañana.</li>
-    <li>Los días seguidos suman, cada uno algo más que el anterior.</li></ul></div>
-  <div class="card"><p class="lvltxt">Constancia</p><h3>Racha y actividad</h3>
+    <li>Cumplir tu <b>reto</b> suma un poco, y los días seguidos también, cada uno algo más que el anterior.</li></ul>`)+
+  tema("🎯","Tu reto y tu momento",`
+    <p>Tocando el aro eliges cuántas tarjetas quieres hacer al día. Subirlo vale al momento; bajarlo, desde mañana.</p>
+    <p>Ahí mismo eliges <b>tu momento</b>: algo que ya haces todos los días, como cenar, para estudiar justo después. Con <b>Avísame</b>, tu móvil te lo recuerda a esa hora, porque TAVI no puede avisarte estando cerrada.</p>`)+
+  tema("🔥","Racha, comodín y viajes",`
     <ul><li><b>Racha</b>: días seguidos en los que has estudiado algo, sea repasar, entrenar, leer una asociación o añadir palabras.</li>
     <li><b>Comodín</b>: a los ${AJUSTE.comodin} días seguidos ganas uno, el flotador que sale en la casilla de la racha. Si un día fallas, se gasta solo y la racha sigue. Solo se guarda uno.</li>
-    <li><b>% de los días</b>: qué parte de los días estudias. El de hoy entra en la cuenta cuando ya has estudiado. En Progreso puedes ponerlo a cero con «Contar desde hoy».</li>
-    ${mActivo()?"<li><b>Grupo</b>: opcional. Toca la casilla de la racha, únete al Grupo TAVI o a otro con su código, y veis el viento y la travesía de cada uno. Puedes estar en varios grupos a la vez, invitar a más gente y cambiar tu apodo.</li>":""}</ul></div>
-  <div class="card"><p class="lvltxt">Lo que dicen los estudios</p><h3>Consejos</h3>
-    ${Object.keys(AVISOS).map(k=>'<button class="consejo" onclick="avisoHoja(\''+k+'\',1)"><span>'+AVISOS[k].c+'</span><i>›</i></button>').join("")}</div>
-  <div class="card"><p class="lvltxt">Importante</p><h3>Tus datos</h3>
+    <li><b>Me voy unos días</b>: congela la racha mientras estás fuera. Dices antes cuántos días, y esos ni suman ni la cortan. Hay ${VIAJE_MAX} al año y no se alargan; si vuelves antes, estudia y ya cuenta. Está en <b>Progreso</b>.</li>
+    <li><b>% de los días</b>: qué parte de los días estudias. El de hoy entra en la cuenta cuando ya has estudiado, y los congelados no entran. En Progreso puedes ponerlo a cero con «Contar desde hoy».</li></ul>`)+
+  (mActivo()?tema("👥","Grupo y carreras",`
+    <ul><li><b>Grupo</b>: opcional. Toca la casilla de la racha, únete al Grupo TAVI o a otro con su código, y veis el viento y la travesía de cada uno. Puedes estar en varios grupos a la vez, invitar a más gente y cambiar tu apodo.</li>
+    <li><b>Carreras</b>: las propone cualquiera, desde el marcador. Salen a los 5 o 7 días; ese día todos empiezan de 0 y gana el primero que llega. Si llegan varios el mismo día, ganan todos. En cuanto alguien gana, ya se puede proponer la siguiente.</li></ul>`):"")+
+  tema("🔬","Lo que dicen los estudios",Object.keys(AVISOS).map(k=>'<button class="consejo" onclick="avisoHoja(\''+k+'\',1)"><span>'+AVISOS[k].c+'</span><i>›</i></button>').join(""))+
+  tema("🔒","Tus datos",`
     ${COPIA_EN_NUBE&&mActivo()?`<p>Todo se guarda en tu móvil. Solo salen de él dos cosas, y las dos las decides tú:</p>
     <ul><li><b>Copia automática</b>: tus fichas, millas y días, para recuperarlos si borras la app o cambias de móvil. Solo se abre con tu código: guárdalo. Se activa en <b>Datos y copia</b>.</li>
     <li><b>Marcador del grupo</b>: ${M_ENVIA.join("; ")}. Nunca qué palabras son.</li></ul>
     <p>Sin la copia automática, borrar el icono borra también el progreso. Si no la usas, antes entra en <b>Datos y copia</b> y pulsa <b>Descargar copia</b>. Con <b>Restaurar copia completa</b> lo recuperas todo.</p>`:`<p>${mActivo()?"Todo se guarda en tu móvil y nadie más ve lo que estudias. La única excepción es el <b>marcador del grupo</b>, y solo si te unes: entonces se envían "+M_ENVIA.join("; ")+". Nunca qué palabras son.":"Todo se guarda en tu móvil. No hay cuentas ni servidor: nadie más ve lo que estudias."}</p>
-    <p>Por eso, antes de cambiar de móvil o de borrar la app, entra en <b>Datos y copia</b> y pulsa <b>Descargar copia</b>. Con <b>Restaurar copia completa</b> lo recuperas todo.</p>`}</div>
-  <div class="card"><p class="lvltxt">En el móvil</p><h3>Instalarla</h3>
+    <p>Por eso, antes de cambiar de móvil o de borrar la app, entra en <b>Datos y copia</b> y pulsa <b>Descargar copia</b>. Con <b>Restaurar copia completa</b> lo recuperas todo.</p>`}`)+
+  tema("📲","Instalarla en el móvil",`
     <ul><li><b>iPhone</b>: ábrela en Safari, pulsa Compartir y elige «Añadir a pantalla de inicio».</li>
     <li><b>Android</b>: ábrela en Chrome, abre el menú ⋮ y elige «Añadir a pantalla de inicio» y después «Instalar».</li></ul>
-    <p>Una vez instalada funciona sin conexión. Para recibir las mejoras, ábrela de vez en cuando con conexión.</p></div>
-  </div>`+backBtn();
+    <p>Una vez instalada funciona sin conexión. Para recibir las mejoras, ábrela de vez en cuando con conexión.</p>`)+
+  '</div>'+backBtn();
   window.scrollTo(0,0);
 }
 
@@ -2560,10 +2779,10 @@ function helpView(){
    solo para quien se une a propósito. */
 const DIAS="DLMXJVS";                       // getDay(): 0 = domingo
 function weekData(){
-  const dias=[];let act=0,p=0,d=0;
+  const dias=[],f=helados();let act=0,p=0,d=0;
   for(let i=6;i>=0;i--){
     const k=addDays(-i),h=(S.hist||{})[k];
-    dias.push({k,on:!!h,hoy:i===0,letra:DIAS[new Date(k+"T12:00:00").getDay()]});
+    dias.push({k,on:!!h,frio:!!f[k],hoy:i===0,letra:DIAS[new Date(k+"T12:00:00").getDay()]});
     if(h){act++;p+=h.p||0;d+=h.d||0;}
   }
   return {dias,act,p,d};
@@ -2573,7 +2792,7 @@ function weekText(){
   const mes=x=>MESES[parseInt(x[1],10)-1];
   const rango=parseInt(a[2],10)+(a[1]!==b[1]?" "+mes(a):"")+"–"+parseInt(b[2],10)+" "+mes(b);
   const L=["TAVI · "+(S.nombre?S.nombre+" · ":"")+rango,
-    w.dias.map(x=>x.on?"🟩":"⬜").join("")+" "+w.act+"/7 días",
+    w.dias.map(x=>x.on?"🟩":x.frio?"🟦":"⬜").join("")+" "+w.act+"/7 días",
     "🔥 Racha: "+S.streak+(S.streak===1?" día":" días"),
     "💨 Viento: "+nNudos(Math.round(vientoAhora())),
     "⛵ "+nMillas(w.p+millasViento(w.dias[0].k))+" esta semana · "+millas()+" en total"];
@@ -2588,7 +2807,7 @@ function weekView(){
   app.innerHTML=topBack()+`<h2 style="margin-top:6px">Mi semana</h2>
   <p class="sub">Tus últimos 7 días, listos para mandar al grupo.</p>
   <div class="card" style="margin-top:14px">
-    <div class="weekbig">${w.dias.map(d=>'<div class="'+(d.hoy?"hoy":"")+'"><i class="'+(d.on?"on":"")+'"></i>'+d.letra+'</div>').join("")}</div>
+    <div class="weekbig">${w.dias.map(d=>'<div class="'+(d.hoy?"hoy":"")+'"><i class="'+(d.on?"on":d.frio?"frio":"")+'"></i>'+d.letra+'</div>').join("")}</div>
     <div class="actrow" style="margin:18px 0 0"><b>${w.act}<span style="font-size:18px;color:var(--faded)"> de 7</span></b><span class="lvltxt">días con estudio</span></div>
   </div>
   <label class="namefield"><span class="lvltxt">Tu nombre (opcional)</span>
@@ -2994,7 +3213,17 @@ function miFila(g){
    El día en que sale B, B pasa a ser A y la otra se cierra. Cada una trae su clasificación:
    primero los que han llegado, por orden de llegada; después, los que más millas llevan. */
 const C_MARGEN=7;                                   // nadie puede proponer una salida a más días vista
-const cGana=G=>G&&G.P[0]&&G.P[0].f?G.P[0]:null;     // quien va ganando la carrera ya terminada para él, o nadie
+const cGana=G=>G&&G.P[0]&&G.P[0].f?G.P[0]:null;     // quien ha ganado la carrera, o nadie
+const cGanan=G=>{const g=cGana(G);return g?G.P.filter(p=>p.f===g.f):[];};      // si llegaron varios el mismo día, ganan todos
+/* El puesto: quienes llegaron el mismo día, o llevan las mismas millas, lo comparten. */
+const cPuesto=(G,i)=>1+G.P.findIndex(q=>q.f===G.P[i].f&&(q.f>0||q.m===G.P[i].m));
+/* «Ana y Luis»; «Ana, Luis y tú»; y si son más de cuatro, «Ana y 5 más». */
+function cNombres(L,neg){
+  const b=t=>neg?"<b>"+t+"</b>":t,yo=L.some(p=>p.yo),o=L.filter(p=>!p.yo).map(p=>b(esc(p.n)));
+  if(L.length>4)return (yo?b("tú"):o[0])+" y "+(L.length-1)+" más";
+  if(yo)o.push(b("tú"));
+  return o.length>1?o.slice(0,-1).join(", ")+" y "+o[o.length-1]:o[0]||"";
+}
 /* Lo que yo tengo apuntado de una carrera: la que corro o la siguiente. */
 const cApunte=(G,g)=>[(M.car||{})[g||M.grupo],(M.sig||{})[g||M.grupo]].find(q=>!!q&&!!G&&q.i===G.i&&q.d===G.d)||null;
 const cDentro=(G,g)=>!!cApunte(G,g);
@@ -3057,10 +3286,11 @@ function cInvita(G,A){
     '</p><p class="hint">Ese día todos empiezan de 0'+(corro?" y se cierra la que corres ahora":"")+'. Tus millas de siempre siguen contando igual.</p><div class="row"><button class="primary" id="capu" onclick="carreraApuntar(1)">Apuntarme</button><button class="ghost" id="cno" onclick="carreraNo()">Ahora no</button></div></div>';
 }
 function cRaya(G,n,rot){
-  const hoy=today(),dentro=cDentro(G),yo=G.P.findIndex(p=>p.yo),gan=cGana(G),gano=gan?(gan.yo?"has ganado":"ganó "+esc(gan.n)):"";
+  const hoy=today(),dentro=cDentro(G),yo=G.P.findIndex(p=>p.yo),gn=cGanan(G),gan=gn.find(p=>p.yo)||gn[0]||null,
+    gano=!gan?"":gn.length>1?(gan.yo?"habéis ganado ":"ganaron ")+cNombres(gn):gan.yo?"has ganado":"ganó "+esc(gan.n);
   const est=G.fin?"terminada · "+gano
     :hoy<G.d?"sale el "+cFecha(G.d)+(G.P.length>1?" · "+G.P.length+" apuntados":"")
-    :(gano||"día "+cDias(G.d,hoy))+(dentro&&yo>=0&&!(gan&&gan.yo)?G.P[yo].f?" · llegaste "+(yo+1)+".º":" · vas "+(yo+1)+".º de "+G.P.length:"");
+    :(gano||"día "+cDias(G.d,hoy))+(dentro&&yo>=0&&!(gan&&gan.yo)?G.P[yo].f?" · llegaste "+cPuesto(G,yo)+".º":" · vas "+cPuesto(G,yo)+".º de "+G.P.length:"");
   return '<div class="ccar" id="ccar'+(rot?"2":"")+'" onclick="carreraView('+n+')" role="button"><span><b>🏁 '+G.K.n+'</b><i>'+(rot||"Carrera del grupo")+' · '+est+(dentro||gan?"":" · no estás apuntado")+'</i></span><span class="q">›</span></div>';
 }
 /* Proponer, solo con el marcador recién bajado: mientras carga o sin conexión no se sabe si ya hay una en marcha. */
@@ -3119,21 +3349,22 @@ function carreraDejar(b,n){
 /* La pantalla de la carrera: el mapa con cada barco y la clasificación. */
 function carreraView(n){
   const Q=cCarreras(bT),G=n?Q.B:Q.A||Q.B;if(!G){boardView();return;}
-  const K=G.K,dentro=cDentro(G),hoy=today(),antes=hoy<G.d,mia=cApunte(G),yo=G.P.find(p=>p.yo)||null,gan=cGana(G),sig=antes&&!!Q.A,s1=sig?1:0;
+  const K=G.K,dentro=cDentro(G),hoy=today(),antes=hoy<G.d,mia=cApunte(G),yo=G.P.find(p=>p.yo)||null,gn=cGanan(G),gan=gn.find(p=>p.yo)||gn[0]||null,sig=antes&&!!Q.A,s1=sig?1:0;
   cDeja=0;
   const falta=cDias(hoy,G.d)-1;
   const est=G.fin?"Terminada.":antes?"Sale el "+cFecha(G.d)+". "+(falta===1?"Falta 1 día.":"Faltan "+falta+" días."):"Día "+cDias(G.d,hoy)+"."+(dentro&&mia.j>G.d?" Tú saliste el "+cCorta(mia.j)+".":"")+
     (gan?Q.B?" Se cierra el "+cFecha(Q.B.d)+", al salir la siguiente.":" Sigue abierta hasta que salga otra.":"");
   const fila=function(p,i){
     const X=(2+316*p.m/K.mi).toFixed(1),col=p.yo?"#C9A063":"#8fb3cf";
-    return '<div class="fila'+(p.yo?" yo":"")+(p.k>1?" old":"")+'" style="cursor:default"><div class="a"><span class="p">'+(antes?"":i+1)+'</span><span class="n"><b>'+esc(p.n)+(p.yo?" · tú":"")+'</b><i>'+
+    return '<div class="fila'+(p.yo?" yo":"")+(p.k>1?" old":"")+'" style="cursor:default"><div class="a"><span class="p">'+(antes?"":cPuesto(G,i))+'</span><span class="n"><b>'+esc(p.n)+(p.yo?" · tú":"")+'</b><i>'+
       (antes?"apuntado":p.f?"llegó el "+cCorta(cDia(p.f))+(p.yo?", en "+cDias(yo&&mia?(mia.j>G.d?mia.j:G.d):G.d,cDia(p.f))+" días":""):"le faltan "+(K.mi-p.m))+(p.k>1?" · hace "+p.k+" días":"")+'</i></span><span class="v">'+
       (antes?"":p.f?"🏁":p.m+'<small>'+(p.m===1?"milla":"millas")+'</small>')+'</span></div>'+
       (antes?"":'<svg class="via" viewBox="0 0 330 16" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M2 8H328" stroke="#41627e" stroke-width="2" stroke-dasharray="1.5 7"/><path d="M2 8H'+X+'" stroke="'+col+'" stroke-width="2.6"/><circle cx="'+X+'" cy="8" r="4.2" fill="'+col+'"/></svg>')+'</div>';
   };
   app.innerHTML='<button class="back" style="padding:10px 0 4px" onclick="boardView()">‹ Volver al marcador</button><p class="lvltxt" style="margin-top:6px">'+(sig?"La siguiente carrera":"Carrera del grupo")+'</p>'+
     '<h2 style="margin-top:4px">'+K.n+'</h2><p class="sub">'+K.mi+' millas · gana el primero que llega</p><p class="cest" id="cest">'+est+'</p>'+
-    (gan?'<p class="cgan">🏆 <b>'+esc(gan.n)+'</b> '+(gan.yo?"has":"ha")+' ganado la carrera. '+K.gana+'</p>':"")+
+    (!gan?"":'<p class="cgan">🏆 '+(gn.length>1?cNombres(gn,1)+(gan.yo?" habéis ganado la carrera: llegasteis":" han ganado la carrera: llegaron")+" el mismo día. "
+      :'<b>'+esc(gan.n)+'</b> '+(gan.yo?"has":"ha")+' ganado la carrera. ')+K.gana+'</p>')+
     '<div id="gbox"><canvas id="globo" aria-label="Mapa de la carrera con cada barco. Se gira con un dedo y se acerca con dos."></canvas>'+
       '<button class="gb" id="gmas" onclick="globoZoom(1.8)" aria-label="Acercar"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button>'+
       '<button class="gb" id="gmen" onclick="globoZoom(1/1.8)" aria-label="Alejar"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 10h12"/></svg></button>'+
@@ -3174,8 +3405,8 @@ const cSalio=p=>{const X=p.x;if(!X)return "";return X.wd>0&&X.wd<40000?cSuma(p.f
 const cDiaVuelta=x=>{const d=cSalio(x);if(!d)return "";const f=cDia(x.x.vf);return f&&f>=d&&f<=x.f?" · la 1.ª, en "+cDias(d,f)+" días":" · día "+cDias(d,x.f);};
 function cRecord(L){
   let m=null;
-  L.forEach(function(p){const d=cSalio(p),f=d&&cDia(p.x.vf);if(d&&f&&f>=d&&f<=p.f){const n=cDias(d,f);if(!m||n<m.n)m={n:n,p:p};}});
-  return m?'<p class="hint" id="vrec" style="margin:8px 0 0">Récord del grupo: <b style="color:var(--ivory)">'+esc(m.p.n)+'</b>, la vuelta en '+m.n+' días.</p>':"";
+  L.forEach(function(p){const d=cSalio(p),f=d&&cDia(p.x.vf);if(d&&f&&f>=d&&f<=p.f){const n=cDias(d,f);if(!m||n<m.n)m={n:n,p:[p]};else if(n===m.n)m.p.push(p);}});
+  return m?'<p class="hint" id="vrec" style="margin:8px 0 0">Récord del grupo: <b style="color:var(--ivory)">'+(m.p.length>1?cNombres(m.p):esc(m.p[0].n))+'</b>, la vuelta en '+m.n+' días.</p>':"";
 }
 function boardView(){
   if(!mActivo()){home();return;}
@@ -3511,7 +3742,7 @@ function rehacer(txt,mas){
   const o=Object.assign({},d,{cards:cards});delete o.v;delete o.pkv;
   (mas||[]).forEach(p=>{(o.pkv||(o.pkv={}))[p.k.id]=p.k.v;});
   if(!Number.isFinite(o.pts))o.pts=0;
-  ["hist","vis","rep","esf","hoy","com","reto","av"].forEach(k=>{if(o[k]!=null&&typeof o[k]!=="object")delete o[k];});
+  ["hist","vis","rep","esf","hoy","com","reto","av","via","rut"].forEach(k=>{if(o[k]!=null&&typeof o[k]!=="object")delete o[k];});
   if(o.nombre!=null)o.nombre=String(o.nombre).slice(0,24);
   return o;
 }
@@ -3643,6 +3874,22 @@ async function cApagar(b){
   cPinta();
 }
 
+/* La tarjeta se da la vuelta al enseñar la respuesta. Es un adorno y no retrasa nada: la respuesta
+   ya está puesta y se puede contestar sin esperar. Gira una copia de la cara, que luego se quita. */
+const QUIETO=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)");
+function cara(){
+  const e=app.querySelector(".card");if(!e||(QUIETO&&QUIETO.matches))return null;
+  const d=e.cloneNode(true),q=e.getBoundingClientRect(),z=app.getBoundingClientRect();
+  d.removeAttribute("id");d.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id"));
+  d.setAttribute("aria-hidden","true");d.classList.add("cara");
+  d.style.cssText="top:"+(q.top-z.top)+"px;left:"+(q.left-z.left)+"px;width:"+q.width+"px;height:"+q.height+"px";
+  return d;
+}
+function voltea(d){
+  const e=app.querySelector(".card");if(!d||!e)return;
+  e.classList.add("dorso");app.appendChild(d);
+  setTimeout(function(){d.remove();e.classList.remove("dorso");},460);
+}
 /* ---------- REPASO ---------- */
 let queue=[],qTotal=0,sesOk=0,sesKo=0;
 /* Deshacer: guarda la ficha y el marcador tal y como estaban antes de responder,
@@ -3678,8 +3925,17 @@ function undoLast(){
   save();toast("Respuesta deshecha");
   question();
 }
+/* Al volver con más de cien repasos, van por tandas hasta que quepan en una sola. Primero las
+   palabras más avanzadas, que son las que más se pierden por esperar y las que mejor se recuerdan
+   todavía; las dominadas, al final: su próxima cita era a meses vista. */
+const ORDEN_TANDA=["m2","m1","w2","w1","d2","d1","done"];
+function enTandas(n){
+  if(n>AJUSTE.atasco)S.tan=1; else if(n<=AJUSTE.tanda)delete S.tan;
+  return !!S.tan;
+}
 function review(){
   const due=dueCards();
+  if(enTandas(due.length))due.sort((a,b)=>ORDEN_TANDA.indexOf(a.st)-ORDEN_TANDA.indexOf(b.st)||(a.due<b.due?-1:a.due>b.due?1:0)).splice(AJUSTE.tanda);
   for(let i=due.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[due[i],due[j]]=[due[j],due[i]];}
   queue=due.map(c=>c.id);
   qTotal=queue.length;sesOk=0;sesKo=0;lastAct=null;yaContada=null;sesEmpieza();
@@ -3699,11 +3955,11 @@ function question(){
   let front;
   if(dir==="en"){
     front=`<div class="word">${esc(c.en)}</div><div class="ipa">${esc(c.ipa)}</div>
-      <div class="phrase">${esc(c.fen)}</div>
+      <div class="phrase">${frase(c)}</div>
       <button class="speak" onclick="dice('${c.id}')">▶ Escuchar</button>`;
   }else{
     front=`<div class="word">${esc(c.es)}</div><div><span class="sense">${esc(c.sense)}</span></div>
-      <div class="phrase es">${esc(c.fes)}</div>`;
+      <div class="phrase es">${frase(c,1)}</div>`;
   }
   app.innerHTML=`
   <button class="back" onclick="home()">‹ Salir del repaso</button>
@@ -3724,15 +3980,15 @@ function question(){
 function reveal(){
   const c=byId(queue[0]);
   const dir=c.st==="done"?(c.rdir||"en"):LV[c.st].dir;
-  const ans=document.getElementById("answer");
+  const ans=document.getElementById("answer"),d=cara();
   if(dir==="en"){
     ans.innerHTML=`<div class="divider"></div>
       <div class="word">${esc(c.es)}</div><div><span class="sense">${esc(c.sense)}</span></div>
-      <div class="phrase es">${esc(c.fes)}</div>${assocBlock(c)}`;
+      <div class="phrase es">${frase(c,1)}</div>${assocBlock(c)}`;
   }else{
     ans.innerHTML=`<div class="divider"></div>
       <div class="word">${esc(c.en)}</div><div class="ipa">${esc(c.ipa)}</div>
-      <div class="phrase">${esc(c.fen)}</div>
+      <div class="phrase">${frase(c)}</div>
       <button class="speak" onclick="dice('${c.id}')">▶ Escuchar</button>${assocBlock(c)}`;
   }
   ans.classList.remove("hidden");
@@ -3745,7 +4001,7 @@ function reveal(){
       <button class="badbtn" onclick="fail()">✗ No la sabía</button>
       <button class="okbtn" onclick="pass()">✓ La sabía</button>
     </div>`;
-  conPista("controls");
+  conPista("controls");voltea(d);
 }
 function pass(){
   snapshot(byId(queue[0]));
@@ -3875,10 +4131,10 @@ function showCard(id){
     '<div class="card">'+levelRow(c,null,seen)+
     '<div class="word">'+esc(c.en)+'</div><div class="ipa">'+esc(c.ipa)+'</div>'+
     '<div><span class="sense">'+esc(c.sense)+'</span>'+'</div>'+
-    '<div class="phrase">'+esc(c.fen)+'</div>'+
+    '<div class="phrase">'+frase(c)+'</div>'+
     '<div class="divider"></div>'+
     '<div class="word" style="font-size:20px">'+esc(c.es)+'</div>'+
-    '<div class="phrase es">'+esc(c.fes)+'</div>'+
+    '<div class="phrase es">'+frase(c,1)+'</div>'+
     assocBlock(c)+
     '<button class="speak" style="margin-top:14px" onclick="dice(\''+c.id+'\')">▶ Escuchar</button>'+
     '</div>'+backBtn();
@@ -3907,7 +4163,8 @@ function bars(data,labels,stars){
    con estudio; «Contar desde hoy» guarda una fecha de arranque (S.actFrom) y
    cuenta desde ahí. No borra nada: el historial, las millas y la racha siguen
    intactos, y «Volver al principio» deshace el reinicio.
-   Hoy no entra en el total hasta que se ha estudiado: un día a medias no es un día perdido. */
+   Hoy no entra en el total hasta que se ha estudiado: un día a medias no es un día perdido.
+   Tampoco los días congelados por un viaje. */
 function activity(){
   const todas=Object.keys(S.hist||{}).sort();
   if(!todas.length&&!S.actFrom)return null;
@@ -3916,7 +4173,8 @@ function activity(){
   const ini=new Date(first+"T12:00:00");
   const hoy=new Date(); hoy.setHours(12,0,0,0);
   const activos=keys.length;
-  const total=Math.max(activos?1:0,Math.round((hoy-ini)/86400000)+((S.hist||{})[today()]?1:0));
+  const fuera=Object.keys(helados()).filter(k=>k>=first&&k<today()).length;
+  const total=Math.max(activos?1:0,Math.round((hoy-ini)/86400000)+((S.hist||{})[today()]?1:0)-fuera);
   const [y,m,d]=first.split("-");
   return {activos,total,pct:total?Math.round(activos/total*100):0,reiniciada:first===S.actFrom,
           desde:parseInt(d,10)+" "+MESES[parseInt(m,10)-1]+" "+y};
@@ -4026,6 +4284,8 @@ function progressView(tab){
       </div>
     </div>
 `;})()}
+  <h2>Racha</h2>
+  ${rachaCard()}
   ${(()=>{const d=S.cards.filter(c=>c.seen>0).sort((a,b)=>b.seen-a.seen).slice(0,8);
     if(!d.length)return "";
     return '<h2>Las que más cuestan</h2><p class="sub">Repeticiones de entrenamiento y fallos de repaso.</p>'+
@@ -4033,6 +4293,83 @@ function progressView(tab){
   <h2>En travesía</h2>
   <p class="sub">Fichas esperando su comprobación. No se pueden repasar antes de tiempo.</p>
   <div class="pipeline" style="margin-top:12px"><span>1 día <b>${S.cards.filter(c=>c.st==="d1"||c.st==="d2").length}</b></span><span>1 semana <b>${S.cards.filter(c=>c.st==="w1"||c.st==="w2").length}</b></span><span>1 mes <b>${S.cards.filter(c=>c.st==="m1"||c.st==="m2").length}</b></span><span>retención <b>${S.cards.filter(c=>c.st==="done"&&c.due).length}</b></span></div>`+backBtn();
+}
+
+/* La racha, la mejor que ha habido, el comodín y el botón de los viajes. */
+function rachaCard(){
+  const r=streakCount(),c=comodin(),v=viajeEn(),falta=Math.max(1,AJUSTE.comodin-(c.p||0)),kv=(a,b)=>'<div class="kv"><span>'+a+'</span><b>'+b+'</b></div>';
+  return '<div class="card" id="rcard"><div class="actrow"><b>'+r+'</b><span class="lvltxt">'+(r===1?"día seguido":"días seguidos")+'</span></div>'+
+    kv("La más larga",Math.max(r,rachaRecord())+(Math.max(r,rachaRecord())===1?" día":" días"))+
+    kv("Comodín",c.n?"tienes uno":falta===1?"te falta 1 día":"te faltan "+falta+" días")+
+    '<button class="ghost" id="viab" style="margin-top:14px" onclick="viajeView()">'+(v?"❄️ Racha congelada hasta el "+cCorta(cSuma(v.d,v.n-1)):"❄️ Me voy unos días")+'</button></div>';
+}
+/* El viaje que está en marcha o a punto de empezar, si lo hay. */
+const viajeEn=()=>viajes().find(v=>cSuma(v.d,v.n)>today())||null;
+/* De los 30 de un año, los que quedan. Solo se gastan los días en los que no se estudia. */
+const viajeQueda=a=>Math.max(0,VIAJE_MAX-Object.keys(helados()).filter(k=>k.slice(0,4)===a).length);
+/* Cuántos días seguidos se pueden pedir desde uno. */
+function viajeTope(d){
+  const Q={};let n=0;
+  for(;n<VIAJE_MAX;n++){const a=cSuma(d,n).slice(0,4);if(Q[a]==null)Q[a]=viajeQueda(a);if(!Q[a])break;Q[a]--;}
+  return n;
+}
+/* La primera vez que se abre la app al acabar un viaje, para saludar. */
+function viajeVuelta(){
+  const v=viajes().find(x=>!x.s&&cSuma(x.d,x.n)<=today());
+  if(!v)return false;
+  v.s=1;save();
+  return cSuma(v.d,v.n+2)>today();
+}
+let vN=7,vDe=0;                                              // cuántos días y desde cuándo: 0, hoy; 1, mañana
+function viajeView(n,de){
+  const en=viajeEn(),hecho=!!(S.hist||{})[today()],volver='<button class="back" style="padding:10px 0 4px" onclick="progressView(\'d\')">‹ Volver a Progreso</button>';
+  const cab=volver+'<h2 style="margin-top:6px">Me voy unos días</h2>',r=streakCount(),larga=k=>cFecha(k);
+  if(en){
+    const sale=en.d>today();
+    app.innerHTML=cab+'<div class="card viaje"><div class="copo">❄️</div><p class="vv">Racha congelada</p><p class="hint">'+(en.n===1?"El "+larga(en.d):"Del "+larga(en.d)+" al "+larga(cSuma(en.d,en.n-1)))+'.</p>'+
+      '<p class="vv">Vuelves el <b>'+larga(cSuma(en.d,en.n))+'</b></p><p class="hint">Si vuelves antes, estudia y ya cuenta.</p>'+
+      '<button class="ghost" id="vfin" style="margin-top:16px" onclick="viajeFin()">'+(sale?"Al final no me voy":"Ya he vuelto")+'</button></div>'+volver;
+    window.scrollTo(0,0);return;
+  }
+  /* No se alarga: para pedir otro hay que haber estudiado algún día desde que empezó el último. */
+  const ult=viajes().sort((a,b)=>a.d<b.d?1:-1)[0];
+  if(ult&&!Object.keys(S.hist||{}).some(k=>k>=ult.d)){
+    app.innerHTML=cab+'<div class="card viaje"><div class="copo">❄️</div><p class="vv">Antes, estudia un día</p><p class="hint">Los días no se alargan. En cuanto repases algo podrás volver a congelar la racha.</p></div>'+volver;
+    window.scrollTo(0,0);return;
+  }
+  if(n===undefined){vN=7;vDe=hecho?1:0;}else{vN=n;if(de!==undefined)vDe=de;}
+  if(hecho)vDe=1;
+  const d=addDays(vDe),tope=viajeTope(d),a=d.slice(0,4);
+  if(!tope){
+    app.innerHTML=cab+'<div class="card viaje"><div class="copo">❄️</div><p class="vv">Ya has usado los '+VIAJE_MAX+' días de este año</p><p class="hint">El 1 de enero vuelves a tener '+VIAJE_MAX+'. Mientras, te cubre el comodín.</p></div>'+volver;
+    window.scrollTo(0,0);return;
+  }
+  vN=Math.max(1,Math.min(tope,vN));
+  const q=viajeQueda(a);
+  app.innerHTML=cab+'<div class="card viaje"><p class="retop" style="margin:0">¿Cuántos días vas a estar fuera?</p>'+
+    '<div class="cuantos"><button onclick="viajeView('+Math.max(1,vN-1)+')" aria-label="Uno menos">−</button><b id="vn">'+vN+'</b><button onclick="viajeView('+Math.min(tope,vN+1)+')" aria-label="Uno más">+</button></div>'+
+    '<div class="gsel">'+[3,7,15,30].filter(x=>x<=tope).map(x=>'<button class="'+(x===vN?"on":"")+'" onclick="viajeView('+x+')">'+x+'</button>').join("")+'</div>'+
+    (hecho?"":'<div class="gsel">'+["Desde hoy","Desde mañana"].map((t,i)=>'<button class="'+(i===vDe?"on":"")+'" onclick="viajeView('+vN+','+i+')">'+t+'</button>').join("")+'</div>')+
+    '<p class="vv">Vuelves el <b>'+larga(cSuma(d,vN))+'</b></p>'+
+    '<p class="hint">'+(r?"Tu racha de "+r+(r===1?" día":" días")+" te espera congelada. ":"")+'Esos días no cuentan en tu % de los días, y no dan viento.'+(vDe&&!hecho&&r?" Hoy todavía te toca estudiar.":"")+'</p>'+
+    '<button class="primary" id="vok" onclick="viajeOk()">❄️ Congelar '+vN+(vN===1?" día":" días")+'</button>'+
+    '<p class="hint">No se puede alargar. Si vuelves antes, estudia y ya cuenta. '+(q===1?"Te queda 1 día":"Te quedan "+q+" días")+(a===today().slice(0,4)?" este año":" el año que viene")+'.</p></div>'+
+    '<p class="hint" style="margin:0 4px 6px">📵 Si te llevas el móvil no hace falta: sin cobertura se estudia igual, y todo se envía solo al volver.</p>'+volver;
+  if(n===undefined)window.scrollTo(0,0);
+}
+function viajeOk(){
+  const d=addDays((S.hist||{})[today()]?1:vDe),n=Math.min(vN,viajeTope(d));
+  if(n<1||viajeEn()){viajeView();return;}
+  if(!Array.isArray(S.via))S.via=[];
+  S.via.push({d:d,n:n});save();home();
+  toast("❄️ Buen viaje: vuelves el "+cCorta(cSuma(d,n)));
+}
+/* Se acaba antes de tiempo: los días que faltaban no se gastan. */
+function viajeFin(){
+  const v=viajeEn();if(!v){home();return;}
+  const n=cDias(v.d,today())-1;
+  if(n>0){v.n=n;v.s=1;}else S.via=S.via.filter(x=>x!==v);
+  save();home();toast("La racha vuelve a correr desde hoy");
 }
 
 /* ---------- PALABRAS DEL DÍA (favoritas) ----------
@@ -4092,10 +4429,10 @@ function learningList(){
     h+=`<div class="card${c.fav?" fav":""}">${levelRow(c,null,'<span class="rgt">'+seen+favBtn(c)+'</span>')}
       <div class="word">${esc(c.en)}</div><div class="ipa">${esc(c.ipa)}</div>
       <div><span class="sense">${esc(c.sense)}</span></div>
-      <div class="phrase">${esc(c.fen)}</div>
+      <div class="phrase">${frase(c)}</div>
       <div class="divider"></div>
       <div class="word" style="font-size:20px">${esc(c.es)}</div>
-      <div class="phrase es">${esc(c.fes)}</div>
+      <div class="phrase es">${frase(c,1)}</div>
       ${assocBlock(c)}
       <div class="row" style="margin-top:14px">
         <button class="speak" onclick="dice('${c.id}')">▶ Escuchar</button>
@@ -4143,8 +4480,8 @@ function trainCard(){
   const c=byId(tPool[0]);
   tDir=Math.random()<0.5?"en":"es";
   const front=tDir==="en"
-    ?`<div class="word">${esc(c.en)}</div><div class="ipa">${esc(c.ipa)}</div><div class="phrase">${esc(c.fen)}</div>`
-    :`<div class="word">${esc(c.es)}</div><div><span class="sense">${esc(c.sense)}</span></div><div class="phrase es">${esc(c.fes)}</div>`;
+    ?`<div class="word">${esc(c.en)}</div><div class="ipa">${esc(c.ipa)}</div><div class="phrase">${frase(c)}</div>`
+    :`<div class="word">${esc(c.es)}</div><div><span class="sense">${esc(c.sense)}</span></div><div class="phrase es">${frase(c,1)}</div>`;
   app.innerHTML=`
   <div class="progress">Entrenamiento · ${tPool.length} en cola</div>
   <div class="card${c.fav?" fav":""}">
@@ -4158,21 +4495,21 @@ function trainCard(){
   tFrente=Date.now();
 }
 function trainReveal(){
-  const c=byId(tPool[0]);
+  const c=byId(tPool[0]),d=cara();
   c.seen=(c.seen||0)+1;          // la repetición se cuenta aquí, al mostrar
   touchStreak();
   const no=vecesHoy(c.id)<AJUSTE.vez.length?cuenta(c):(cuenta(c),"");
   save();
   const back=tDir==="en"
-    ?`<div class="divider"></div><div class="word">${esc(c.es)}</div><div><span class="sense">${esc(c.sense)}</span></div><div class="phrase es">${esc(c.fes)}</div>${assocBlock(c)}`
-    :`<div class="divider"></div><div class="word">${esc(c.en)}</div><div class="ipa">${esc(c.ipa)}</div><div class="phrase">${esc(c.fen)}</div><button class="speak" onclick="dice('${c.id}')">▶ Escuchar</button>${assocBlock(c)}`;
+    ?`<div class="divider"></div><div class="word">${esc(c.es)}</div><div><span class="sense">${esc(c.sense)}</span></div><div class="phrase es">${frase(c,1)}</div>${assocBlock(c)}`
+    :`<div class="divider"></div><div class="word">${esc(c.en)}</div><div class="ipa">${esc(c.ipa)}</div><div class="phrase">${frase(c)}</div><button class="speak" onclick="dice('${c.id}')">▶ Escuchar</button>${assocBlock(c)}`;
   const t=document.getElementById("tans");t.innerHTML=pastilla(no)+back;t.classList.remove("hidden");
   document.getElementById("tctrl").innerHTML=`
     <div class="row">
       <button class="ghost" style="flex:1" onclick="trainNext()">↻ Repasar más</button>
       <button class="okbtn" onclick="trainGot()">✓ Aprendida</button>
     </div>`;
-  conPista("tctrl");
+  conPista("tctrl");voltea(d);
 }
 function trainNext(){
   const c=byId(tPool.shift());
@@ -4212,7 +4549,7 @@ const PACKS=[
   {nombre:"Francés A2 · Salir de apuros",corto:"Salir de apuros",id:"fr-a2",lang:"fr",nivel:"A2",n:60,v:1,ico:"🧳",sub:"viajes, compras, médico y casa",nota:"Para arreglárselas: viajes, compras, el médico, la casa y las citas."},
   {nombre:"Inglés · SLP 4",corto:"Experto",id:"en-slp4",lang:"en",slp:4,n:60,v:2,ico:"📙",sub:"negociar, doctrina y doble sentido",nota:"Para el nivel 4 del SLP: negociar, hablar de doctrina y no perderse los dobles sentidos."},
   {nombre:"Inglés C1 · Sonar natural",corto:"Sonar natural",id:"en-c1",lang:"en",nivel:"C1",n:60,v:2,ico:"🎻",sub:"registro formal e ideas abstractas",nota:"Para sonar natural: registro formal, matices e ideas abstractas."},
-  {nombre:"Inglés B2 · Matizar",corto:"Matizar",id:"en-b2",lang:"en",nivel:"B2",n:60,v:1,ico:"🎯",sub:"debates, noticias y falsos amigos",nota:"Para matizar: debates, noticias, carácter y falsos amigos."},
+  {nombre:"Inglés B2 · Matizar",corto:"Matizar",id:"en-b2",lang:"en",nivel:"B2",n:60,v:2,ico:"🎯",sub:"debates, noticias y falsos amigos",nota:"Para matizar: debates, noticias, carácter y falsos amigos."},
   {nombre:"Francés B1 · Hablar con soltura",corto:"Hablar con soltura",id:"fr-b1",lang:"fr",nivel:"B1",n:60,v:1,ico:"💬",sub:"opinar, trabajo y sentimientos",nota:"Para opinar, hablar del trabajo y decir cómo te sientes."}
 ];
 const packOf=c=>c.pk||PACKS[0].id;
@@ -4360,10 +4697,10 @@ function newCards(pk){
   <div class="card">
     <div class="word">${esc(c.en)}</div><div class="ipa">${esc(c.ipa)}</div>
     <div><span class="sense">${esc(c.sense)}</span></div>
-    <div class="phrase">${esc(c.fen)}</div>
+    <div class="phrase">${frase(c)}</div>
     <div class="divider"></div>
     <div class="word" style="font-size:20px">${esc(c.es)}</div>
-    <div class="phrase es">${esc(c.fes)}</div>
+    <div class="phrase es">${frase(c,1)}</div>
     <button class="speak" onclick="dice('${c.id}')">▶ Escuchar</button>${assocBlock(c)}
   </div>
   <div class="menu">
@@ -4420,10 +4757,10 @@ function masteredList(){
     h+=`<div class="card">${levelRow(c)}
       <div class="word">${esc(c.en)}</div><div class="ipa">${esc(c.ipa)}</div>
       <div><span class="sense">${esc(c.sense)}</span></div>
-      <div class="phrase">${esc(c.fen)}</div>
+      <div class="phrase">${frase(c)}</div>
       <div class="divider"></div>
       <div class="word" style="font-size:20px">${esc(c.es)}</div>
-      <div class="phrase es">${esc(c.fes)}</div>
+      <div class="phrase es">${frase(c,1)}</div>
       <button class="speak" onclick="dice('${c.id}')">▶ Escuchar</button>${assocBlock(c)}
     </div>`;
   });
