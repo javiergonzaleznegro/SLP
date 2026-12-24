@@ -1059,6 +1059,9 @@ function migrate(){
   }
   if(!S.v312)estrena();
   if(!Array.isArray(S.pks))eligePacks();
+  /* v3.14.3 — un día con tarjetas que sumaron para el reto es un día estudiado. Hasta aquí, quien miraba
+     la respuesta en «Repasar hoy» y salía sin contestar se quedaba sin él. */
+  Object.keys(S.esf||{}).forEach(k=>{if(S.esf[k]&&S.esf[k][1]>0&&!S.hist[k])S.hist[k]={p:0,d:0};});
   S.streak=streakCount();
 }
 function logDay(p,d){
@@ -1723,7 +1726,8 @@ function rachaRota(){
    Al publicar algo que se note, una entrada arriba del todo, con pocas líneas. */
 const NOVEDADES=[
   {v:"3.14.3",l:[
-    ["📦","Dos <b>paquetes</b> nuevos, de 60 palabras cada uno: Inglés B2 y Francés B1."]]},
+    ["📦","Dos <b>paquetes</b> nuevos, de 60 palabras cada uno: Inglés B2 y Francés B1."],
+    ["📅","El día de hoy ya no baja tu <b>% de los días</b>: entra en la cuenta cuando has estudiado."]]},
   {v:"3.14.2",l:[
     ["🏁","Las <b>carreras</b> salen a los 5 o 7 días de proponerlas. Si te invitan, lo verás en la portada."],
     ["🏆","En cuanto alguien gana, ya se puede proponer <b>la siguiente</b>."],
@@ -1911,9 +1915,9 @@ function home(){
   <button class="vel" onclick="vientoView()">${VIENTO_ICO}${kn<.5?'<b class="clm">En calma</b>':'<b>'+Math.round(kn)+'</b>'+(Math.round(kn)===1?"nudo":"nudos")+' de viento'}<i>·</i>hoy <strong>${hechas} de ${reto}</strong></button>
   <div class="duo">
     <button class="tile" onclick="progressView('d')">
-      <span class="top"><b style="color:var(--brass)">${a?a.pct+"%":"–"}</b><span>de los días</span></span>
+      <span class="top"><b style="color:var(--brass)">${a&&a.total?a.pct+"%":"–"}</b><span>de los días</span></span>
       <span class="mini"><i style="width:${a?a.pct:0}%"></i></span>
-      <span class="cap">${a?a.activos+" de "+a.total+(a.total===1?" día":" días"):"aún sin datos"}</span>
+      <span class="cap">${a&&a.total?a.activos+" de "+a.total+(a.total===1?" día":" días"):"aún sin datos"}</span>
     </button>
     <button class="tile" onclick="${mActivo()?"mVe()":"weekView()"}">
       <span class="top"><b>${S.streak}</b><span>${S.streak===1?"día de racha":"días de racha"}</span></span>
@@ -2531,7 +2535,7 @@ function helpView(){
   <div class="card"><p class="lvltxt">Constancia</p><h3>Racha y actividad</h3>
     <ul><li><b>Racha</b>: días seguidos en los que has estudiado algo, sea repasar, entrenar, leer una asociación o añadir palabras.</li>
     <li><b>Comodín</b>: a los ${AJUSTE.comodin} días seguidos ganas uno, el flotador que sale en la casilla de la racha. Si un día fallas, se gasta solo y la racha sigue. Solo se guarda uno.</li>
-    <li><b>% de los días</b>: qué parte de los días estudias. En Progreso puedes ponerlo a cero con «Contar desde hoy».</li>
+    <li><b>% de los días</b>: qué parte de los días estudias. El de hoy entra en la cuenta cuando ya has estudiado. En Progreso puedes ponerlo a cero con «Contar desde hoy».</li>
     ${mActivo()?"<li><b>Grupo</b>: opcional. Toca la casilla de la racha, únete al Grupo TAVI o a otro con su código, y veis el viento y la travesía de cada uno. Puedes estar en varios grupos a la vez, invitar a más gente y cambiar tu apodo.</li>":""}</ul></div>
   <div class="card"><p class="lvltxt">Lo que dicen los estudios</p><h3>Consejos</h3>
     ${Object.keys(AVISOS).map(k=>'<button class="consejo" onclick="avisoHoja(\''+k+'\',1)"><span>'+AVISOS[k].c+'</span><i>›</i></button>').join("")}</div>
@@ -3733,6 +3737,7 @@ function reveal(){
   }
   ans.classList.remove("hidden");
   const no=vecesHoy(c.id)<AJUSTE.vez.length?cuenta(c):(cuenta(c),"");    // la cuarta ya lo dice antes de mirar
+  if(hechasHoy())touchStreak();                                          // si suma para el reto, el día cuenta aunque se salga sin contestar
   if(no)ans.innerHTML=pastilla(no)+ans.innerHTML;
   save();
   document.getElementById("controls").innerHTML=`
@@ -3901,7 +3906,8 @@ function bars(data,labels,stars){
 /* Qué parte de los días se ha estudiado. Por defecto cuenta desde el primer día
    con estudio; «Contar desde hoy» guarda una fecha de arranque (S.actFrom) y
    cuenta desde ahí. No borra nada: el historial, las millas y la racha siguen
-   intactos, y «Volver al principio» deshace el reinicio. */
+   intactos, y «Volver al principio» deshace el reinicio.
+   Hoy no entra en el total hasta que se ha estudiado: un día a medias no es un día perdido. */
 function activity(){
   const todas=Object.keys(S.hist||{}).sort();
   if(!todas.length&&!S.actFrom)return null;
@@ -3909,10 +3915,10 @@ function activity(){
   const keys=todas.filter(k=>k>=first);
   const ini=new Date(first+"T12:00:00");
   const hoy=new Date(); hoy.setHours(12,0,0,0);
-  const total=Math.max(1,Math.round((hoy-ini)/86400000)+1);
   const activos=keys.length;
+  const total=Math.max(activos?1:0,Math.round((hoy-ini)/86400000)+((S.hist||{})[today()]?1:0));
   const [y,m,d]=first.split("-");
-  return {activos,total,pct:Math.round(activos/total*100),reiniciada:first===S.actFrom,
+  return {activos,total,pct:total?Math.round(activos/total*100):0,reiniciada:first===S.actFrom,
           desde:parseInt(d,10)+" "+MESES[parseInt(m,10)-1]+" "+y};
 }
 function resetActivity(){
@@ -4011,7 +4017,7 @@ function progressView(tab){
   ${(()=>{const a=activity();
     if(!a)return '<p class="sub">Aún sin datos. Empieza a estudiar y aquí verás tu constancia.</p>';
     return `<div class="card">
-      <div class="actrow"><b>${a.pct}%</b><span class="lvltxt">${a.activos} de ${a.total} días</span></div>
+      <div class="actrow"><b>${a.total?a.pct+"%":"–"}</b><span class="lvltxt">${a.total?a.activos+" de "+a.total+(a.total===1?" día":" días"):"aún sin datos"}</span></div>
       <div class="barwrap"><i style="width:${a.pct}%"></i></div>
       <p class="hint">${a.reiniciada?"Días con estudio desde que reiniciaste la cuenta, el "+a.desde+".":"Días con estudio desde que empezaste, el "+a.desde+"."}</p>
       <div class="row" style="margin-top:14px">
