@@ -382,10 +382,20 @@ input[type=search]{-webkit-appearance:none;appearance:none}
 .otra.on{border:1px solid var(--brass);color:var(--ivory)}
 .otra b{font-family:var(--disp);font-size:22px;font-weight:600;color:var(--brass)}
 .otra .b{display:flex;gap:8px}
+.cuantas{display:flex;gap:8px;margin:16px 0 12px}
+.cuantas .chip{flex:1;min-height:46px;padding:6px 4px;font-size:16px;border-radius:14px}
+.nuevas{display:flex;flex-wrap:wrap;gap:8px}
+.nuevas span{padding:6px 12px;border:1px solid var(--line);border-radius:16px;font-size:16px}
+.nuevas i{align-self:center;font-style:normal;color:var(--faded);font-size:15px}
 .otra button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--ink);color:var(--brass);font-size:24px;line-height:1}
 .hint.retoh{font-size:15px;color:var(--ivory);margin:14px 2px}
 .retoh b{color:var(--brass);white-space:nowrap}
 .big .n.tan{font-size:16px;white-space:nowrap}
+@media(max-width:345px){.voyage{padding-left:9px;padding-right:9px;gap:4px 2px;font-size:12.5px}.voyage b{font-size:14.5px;margin-left:2px}}
+.big .estd{display:block;font-size:18px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:1px}
+.big .ques{font-size:15px;font-weight:500}
+@media(max-width:345px){.big .estd{font-size:16px;letter-spacing:.04em}}
+.big .n.luego{font:400 14.5px var(--body,inherit);font-family:inherit;color:var(--faded);white-space:nowrap}
 @media(max-width:345px){.big .n.tan{font-size:13px}}
 /* ---------- un momento fijo al día ---------- */
 .mom{display:grid;grid-template-columns:34px minmax(0,1fr) 20px;align-items:center;gap:12px;width:100%;min-height:58px;margin:0 0 10px;padding:8px 16px;
@@ -1064,7 +1074,7 @@ const KEY="bitacora-slp-v1";
    service worker sube en la misma entrega.
    Nota: hasta la 3.9 la app llevó solo dos números, saltándose esta norma. El
    tercero arranca aquí; los números ya publicados no se reescriben. */
-const VERSION="3.15.0";
+const VERSION="3.15.1";
 /* Marcador del grupo. Los dos datos salen del proyecto de Firebase de quien
    publica la app (no son secretos: van en cualquier web que use Firebase).
    VACÍOS = el marcador no existe: ni botón ni una sola petición a internet. */
@@ -1306,6 +1316,8 @@ const AJUSTE={
   porTarjeta:2.45,      // puntos que deja una tarjeta, de media: solo para estimar
   comodin:7,            // días seguidos para ganar un comodín
   avisaNuevas:15,       // a partir de aquí, avisa de los repasos que traen
+  seguro:30,            // y a partir de aquí, añadirlas de golpe pide un segundo toque
+  ronda:7,              // estudiando muchas a la vez, una que no sale vuelve tras otras tantas
   atasco:100,           // con más repasos pendientes que estos, van por tandas…
   tanda:20              // …de este tamaño, hasta ponerse al día
 };
@@ -1877,6 +1889,10 @@ function rachaRota(){
    vez no ve ninguna: S.ver nace ya con la versión puesta (ver load).
    Al publicar algo que se note, una entrada arriba del todo, con pocas líneas. */
 const NOVEDADES=[
+  {v:"3.15.1",l:[
+    ["👉","El botón dorado dice ahora <b>ESTUDIAR</b> y te lleva a lo que toca."],
+    ["📅","Si hoy no hay nada que repasar, <b>Repasar</b> te dice qué día vuelven. Las que ya te sabes se llaman <b>Aprendidas</b>."],
+    ["📦","Añade <b>de golpe</b> las palabras que quieras de un paquete, al azar, o el paquete entero."]]},
   {v:"3.15.0",l:[
     ["❄️","¿Te vas de viaje? En Progreso, <b>«Me voy unos días»</b> congela tu racha hasta que vuelvas."],
     ["⏰","Elige <b>tu momento</b>: después de cenar, con el café… Está en tu reto, tocando el aro."],
@@ -1935,7 +1951,7 @@ function retoView(n){
   <div class="otra${otra?" on":""}"><span>${otra?'<b>'+rSel+'</b> al día · '+nNudos(nudosReto(rSel)):"Otra cantidad"}</span><span class="b"><button onclick="retoView(${Math.max(5,Math.ceil(rSel/5)*5-5)})" aria-label="Menos">−</button><button onclick="retoView(${Math.min(100,Math.floor(rSel/5)*5+5)})" aria-label="Más">+</button></span></div>
   <p class="hint retoh">Con ${rSel} al día das la vuelta al mundo en unos <b>${mesesVuelta(rSel)}</b>.</p>
   <button class="primary" id="rok" onclick="ponReto(${rSel})">Me comprometo: ${rSel} al día</button>
-  <p class="hint">${baja?"Bajarlo vale desde mañana: hoy sigue en "+hoy+".":"Cuentan las de Repasar hoy y las de Entrenar. Al cumplirlo ganas algo de viento, y el barco completa el aro."}</p>
+  <p class="hint">${baja?"Bajarlo vale desde mañana: hoy sigue en "+hoy+".":"Cuentan todas: las que aprendes y las que repasas. Al cumplirlo ganas algo de viento, y el barco completa el aro."}</p>
   <button class="mom" id="rrut" onclick="rutinaView()"><span class="e">⏰</span><span>${rutina()?"Mi momento: "+MOMENTOS[rutina().m].cuando:"Elegir un momento fijo"}</span><i>›</i></button>`+backBtn();
   if(!n)window.scrollTo(0,0);
 }
@@ -2086,7 +2102,7 @@ function cierre(){
   const fila=(t,x)=>'<div class="kv"><span>'+t+'</span><b>+'+x+'</b></div>';
   const irse='<button class="'+(ok||!(que||apr||pend)?"primary":"ghost")+'" onclick="home()">Por hoy está bien</button>',
     seguir=que?'<button class="'+(ok?"ghost":"primary")+'" id="otra" onclick="review()">'+(que>AJUSTE.tanda?"Otra tanda de "+AJUSTE.tanda:que===1?"La última que queda":"Las "+que+" que quedan")+'</button>'
-      :apr?'<button class="'+(ok?"ghost":"primary")+'" onclick="learningList()">Seguir con el tarjetero</button>'
+      :apr?'<button class="'+(ok?"ghost":"primary")+'" onclick="learningList()">'+apr1(S.cards.filter(c=>c.st==="learning").length)+'</button>'
       :pend?'<button class="'+(ok?"ghost":"primary")+'" onclick="packsView()">Añadir palabras nuevas</button>':"";
   app.innerHTML=`<div class="fin"><p class="lvltxt">${ok?"Reto cumplido":"Repaso terminado"}</p>
     <p class="hint">${sesOk} ${sesOk===1?"acierto":"aciertos"} · ${sesKo} ${sesKo===1?"fallo":"fallos"}${ok?"":" · te "+(r-n===1?"falta 1 tarjeta":"faltan "+(r-n)+" tarjetas")+" para tu reto"}</p></div>
@@ -2136,13 +2152,13 @@ function home(){
       ${mActivo()?'<span class="cap go'+(avisa?" inv":"")+'" id="capg">'+cRot(avisa)+'</span>':'<span class="cap go">'+ICO.enviar+'Compartir</span>'}${comodin().n?(S.streak>99||fria?FLOTADOR.replace('"cmd"','"cmd baja"'):FLOTADOR):""}
     </button>
   </div>
-  <fieldset class="voyage" onclick="rutaView()"><legend>En travesía</legend>
-    <span>1 día <b>${n(["d1","d2"])}</b></span><span>1 semana <b>${n(["w1","w2"])}</b></span><span>1 mes <b>${n(["m1","m2"])}</b></span><span>retención <b>${S.cards.filter(c=>c.st==="done"&&c.due).length}</b></span>
+  <fieldset class="voyage" onclick="rutaView()"><legend>Aprendidas</legend>
+    <span>1 día <b>${n(["d1","d2"])}</b></span><span>1 semana <b>${n(["w1","w2"])}</b></span><span>1 mes <b>${n(["m1","m2"])}</b></span><span>dominadas <b>${n(["done"])}</b></span>
     ${rutaLinea(mi%VUELTA)}
   </fieldset>
-  <div class="stairs">
-    <div class="stair s3"><button class="big${now===3?" now":""}" onclick="review()"><span>Repasar hoy</span><span class="n${enTandas(due)?" tan":""}">${S.tan?AJUSTE.tanda+" de "+due:due}</span></button><i class="rise"></i></div>
-    <div class="stair s2"><button class="big${now===2?" now":""}" onclick="learningList()"><span>Tarjetero · Aprendiendo</span><span class="n">${learning}</span></button><i class="rise"></i></div>
+  <div class="stairs">${nadaAun()?"":`
+    <div class="stair s3"><button class="big${now===3?" now":""}" onclick="review()">${now===3?'<span class="ques">'+ESTU:"<span>"}Repasar</span>${due?'<span class="n'+(enTandas(due)?" tan":"")+'">'+(S.tan?AJUSTE.tanda+" de "+due:due)+'</span>':'<span class="n luego">'+(enTandas(0),(px=>px?px.n+" "+cuandoDia(px.d,1):"aún ninguna")(proximas()))+'</span>'}</button><i class="rise"></i></div>
+    <div class="stair s2"><button class="big${now===2?" now":""}" onclick="learningList()">${now===2?'<span class="ques">'+ESTU:"<span>"}Aprender</span><span class="n">${learning}</span></button><i class="rise"></i></div>`}
     <div class="stair s1"><button class="big${now===1?" now":""}" onclick="packsView()"><span>Añadir palabras nuevas</span><span class="n">${pending||(mas?"＋":0)}</span></button></div>
   </div>
   <div class="tools">
@@ -2713,26 +2729,27 @@ function helpView(){
   app.innerHTML=topBack()+`<div class="man">
   <h2 style="margin-top:6px">Cómo funciona</h2>
   <p class="sub" style="margin-bottom:14px">TAVI te enseña vocabulario con tarjetas y te lo vuelve a preguntar justo cuando empiezas a olvidarlo.</p>
-  <div class="card pasos">${paso(1,"<b>Añade</b> palabras: elige un paquete y TAVI te las va presentando.")}${paso(2,"<b>Apréndelas</b> en el tarjetero, con su asociación, hasta que te las sepas.")}${paso(3,"<b>Repásalas</b> cuando toque, cada vez más separadas, hasta que son tuyas.")}</div>
+  <div class="card pasos">${paso(1,"<b>Añade</b> palabras: elige un paquete y cuántas quieres.")}${paso(2,"<b>Apréndelas</b> con su asociación, hasta que te las sepas.")}${paso(3,"<b>Repásalas</b> cuando toque, cada vez más separadas, hasta que son tuyas.")}</div>
   <p class="lvltxt" style="margin:20px 2px 10px">Toca lo que quieras saber</p>`+
   tema("📦","Añadir palabras nuevas",`
     <p>En <b>Añadir paquetes</b> eliges los que quieres estudiar, por idioma, nivel o tema.</p>
-    <p>TAVI te presenta cada ficha: la palabra, su pronunciación (<b>▶ Escuchar</b> la dice en voz alta), una frase de ejemplo y la traducción. Cada ficha es un significado: una palabra con tres significados son tres fichas.</p>
-    <p>Con <b>Empezar a estudiarla</b> pasa a tu tarjetero. Con <b>Más tarde</b> la dejas para otro día.</p>`)+
-  tema("🧠","Tarjetero · Aprendiendo",`
+    <p>Dile <b>cuántas</b> y te las pone al azar, o añade el paquete entero. Si prefieres verlas antes, elígelas una a una.</p>
+    <p>Cada ficha lleva la palabra, su pronunciación (<b>▶ Escuchar</b> la dice en voz alta), una frase de ejemplo y la traducción. Cada ficha es un significado: una palabra con tres significados son tres fichas.</p>
+    <p>Con <b>Empezar a estudiarla</b> pasa a <b>Aprender</b>. Con <b>Más tarde</b> la dejas para otro día.</p>`)+
+  tema("🧠","Aprender",`
     <p>Aquí están las fichas que estás estudiando ahora.</p>
     <ul><li><b>Entrenar</b> te las pregunta en orden aleatorio, las veces que quieras. No da millas, pero sí viento.</li>
     <li><b>🧠 Asociación</b> te da unos dibujos y una historia para que se te quede. Ahí también puedes escribir la tuya o mandarla.</li>
     <li><b>★</b> marca tus palabras del día: se quedan arriba y resaltadas.</li>
-    <li>Cuando te la sepas, pulsa <b>Ya me la sé</b>. La ficha sale del tarjetero y empieza su travesía.</li></ul>`)+
-  tema("🔁","Repasar hoy",`
+    <li>Cuando te la sepas, pulsa <b>Ya me la sé</b>. La ficha pasa a <b>Aprendidas</b> y te la pregunto en dos días.</li></ul>`)+
+  tema("🔁","Repasar",`
     <p>Cada ficha pasa seis comprobaciones, cada vez más separadas: a los ${pl[0]} días, ${pl[1]} días después, y luego a los ${pl[2]}, ${pl[3]}, ${pl[4]} y ${pl[5]} días. En total, unos ${String(meses).replace(".",",")} meses hasta dominarla.</p>
     <p>En cada nivel se pregunta primero qué significa, que es más fácil, y después cómo se dice.</p>
     <p>Piensa la respuesta. Si no te sale, <b>🧠 Pista</b> te enseña los dibujos sin decirla, y no resta nada. Después pulsa <b>Mostrar respuesta</b> y contesta con sinceridad:</p>
     <ul><li><b>La sabía</b>: la ficha sube de nivel.</li>
     <li><b>No la sabía</b>: eliges entre repetirla en el mismo nivel o retroceder para volver a estudiarla.</li>
     <li><b>Deshacer</b> corrige un toque equivocado.</li></ul>
-    <p>Entre una comprobación y la siguiente la ficha está <b>En travesía</b>: no se puede repasar antes de tiempo.</p>
+    <p>Entre una comprobación y la siguiente la ficha espera en <b>Aprendidas</b>: vuelve sola cuando toca, no antes. Si hoy no toca ninguna, el botón dice qué día vuelven.</p>
     <p>Si se te juntan más de ${AJUSTE.atasco}, van de ${AJUSTE.tanda} en ${AJUSTE.tanda}, y primero las más avanzadas.</p>`)+
   tema("🌍","Millas",`
     <p>Dicen por dónde vas en la vuelta al mundo. Las ganas cuando una palabra aguanta en el tiempo:</p>
@@ -2855,7 +2872,7 @@ function copyWeek(){
 const MK="tavi-marcador-v1";
 /* Lo que se envía al grupo, dicho una sola vez: sale en la pantalla de unirse y en «Cómo
    funciona». Si miFila cambia, esto cambia con ella. */
-const M_ENVIA=["tu apodo","qué días has estudiado, tu racha (la de ahora y la más larga), tu porcentaje de días y desde qué día cuentan","cuántas tarjetas ves, cuántos repasos tienes pendientes y tu acierto en los repasos","tu viento de los últimos 14 días: lo que has trabajado cada día, en nudos","tus millas, el día en que empezaste y el día en que das la vuelta al mundo","si corres carreras con el grupo: cuál, tus millas en ella, el día en que llegas, la última que terminaste y si te has apuntado a la siguiente","tu travesía: cuántas fichas tienes en cada fase, no cuáles","la fecha del envío"];
+const M_ENVIA=["tu apodo","qué días has estudiado, tu racha (la de ahora y la más larga), tu porcentaje de días y desde qué día cuentan","cuántas tarjetas ves, cuántos repasos tienes pendientes y tu acierto en los repasos","tu viento de los últimos 14 días: lo que has trabajado cada día, en nudos","tus millas, el día en que empezaste y el día en que das la vuelta al mundo","si corres carreras con el grupo: cuál, tus millas en ella, el día en que llegas, la última que terminaste y si te has apuntado a la siguiente","tus palabras: cuántas tienes en cada fase, no cuáles","la fecha del envío"];
 /* El grupo general: su código viene puesto en la casilla para que nadie tenga
    que preguntarlo. Al ir dentro de la app no es privado: lo ve cualquiera que
    la use. Quien quiera un grupo reservado escribe otro código. */
@@ -3533,7 +3550,7 @@ function boardPerson(i){
       '<div class="stats" style="margin:10px 0 2px">'+tile(x.ps,"Esa semana",0)+tile(p.mf,"Ese mes",1)+tile(p.mi,"Total",0)+'</div></div>'+
     '<div class="card"><p class="lvltxt" style="margin-bottom:4px">Fichas</p>'+
       '<div class="stats" style="margin:10px 0 4px">'+tile(x.ap,"Aprendiendo",0)+tile(x.dm,"Dominadas",1)+tile(x.pe,"Sin empezar",0)+'</div>'+
-      '<fieldset class="voyage"><legend>En travesía</legend><span>1 día <b>'+x.t1+'</b></span><span>1 semana <b>'+x.t7+'</b></span><span>1 mes <b>'+x.t30+'</b></span><span>retención <b>'+x.tr+'</b></span></fieldset>'+
+      '<fieldset class="voyage"><legend>Aprendidas</legend><span>1 día <b>'+x.t1+'</b></span><span>1 semana <b>'+x.t7+'</b></span><span>1 mes <b>'+x.t30+'</b></span><span>dominadas <b>'+x.tr+'</b></span></fieldset>'+
       '<div class="barwrap" style="margin-top:16px"><i style="width:'+(tot?Math.round(emp/tot*100):0)+'%"></i></div>'+
       '<p class="hint">'+emp+' de '+tot+' fichas empezadas. Cuántas tiene en cada fase; cuáles son no se envía.</p></div>'
    :'<div class="card"><p class="sub">Esta persona aún no ha enviado su ficha completa.</p></div>')+
@@ -3927,6 +3944,28 @@ function undoLast(){
   save();toast("Respuesta deshecha");
   question();
 }
+/* Cuándo vuelven las que ya se han aprendido: el día más cercano y cuántas tocan. */
+function proximas(){
+  const t=today(),L=S.cards.filter(c=>(LV[c.st]||c.st==="done")&&c.due&&c.due>t);
+  if(!L.length)return null;
+  const d=L.reduce((a,c)=>c.due<a?c.due:a,L[0].due);
+  return {d,n:L.filter(c=>c.due===d).length};
+}
+const DIA_SEM=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const cuandoDia=(d,corto)=>d===addDays(1)?"mañana":d<addDays(7)?"el "+DIA_SEM[new Date(d+"T12:00:00").getDay()]:"el "+(corto?cCorta(d).replace(/ de (...).*/," $1"):cCorta(d));
+const nadaAun=()=>!S.cards.some(c=>c.st!=="pending");
+const ESTU='<b class="estd">Estudiar</b> ';
+const apr1=n=>n===1?"Aprender la que tienes":"Aprender las "+n+" que tienes";
+/* De las que se están aprendiendo, las que hoy todavía suman (cada una, tres veces al día). */
+const aunSuman=()=>S.cards.filter(c=>c.st==="learning"&&vecesHoy(c.id)<AJUSTE.vez.length).length;
+/* Lo siguiente que se puede hacer, cuando no hay repasos: un botón, nunca un «vuelve mañana». */
+function salida(clase){
+  const n=S.cards.filter(c=>c.st==="learning").length;
+  if(n&&(aunSuman()||!(porAnadir()||quedanPacks())))return '<button class="'+clase+'" id="sal" onclick="learningList()">'+apr1(n)+'</button>';
+  if(porAnadir()||quedanPacks())return '<button class="'+clase+'" id="sal" onclick="packsView()">Añadir palabras nuevas</button>';
+  return "";
+}
+
 /* Al volver con más de cien repasos, van por tandas hasta que quepan en una sola. Primero las
    palabras más avanzadas, que son las que más se pierden por esperar y las que mejor se recuerdan
    todavía; las dominadas, al final: su próxima cita era a meses vista. */
@@ -3942,8 +3981,8 @@ function review(){
   queue=due.map(c=>c.id);
   qTotal=queue.length;sesOk=0;sesKo=0;lastAct=null;yaContada=null;sesEmpieza();
   if(!qTotal){
-    app.innerHTML='<div class="empty">Sin repasos pendientes.<br>El tarjetero está al día: vuelve mañana.</div>'+
-      (S.cards.some(c=>c.st==="learning")?'<button class="ghost" onclick="learningList()">Seguir con el tarjetero</button>':"")+backBtn();
+    const px=proximas();
+    app.innerHTML=topBack()+'<div class="empty">'+(px?"Hoy no toca repasar.<br>"+(px.n===1?"Vuelve 1 palabra ":"Vuelven "+px.n+" palabras ")+cuandoDia(px.d)+".":"Aquí vendrán las palabras que ya te sepas,<br>dos días después de aprenderlas.")+'</div>'+salida("primary")+backBtn();
     return;
   }
   question();
@@ -4088,7 +4127,7 @@ function demote(st){
 
 /* ---------- BUSCADOR ---------- */
 const ST_LABEL={pending:"Sin empezar",learning:"Aprendiendo",d1:"1 día",d2:"1 día",w1:"1 semana",w2:"1 semana",m1:"1 mes",m2:"1 mes",done:"Dominada"};
-const FILTROS=[["all","Todas"],["pending","Sin empezar"],["learning","Aprendiendo"],["travesia","En travesía"],["done","Dominadas"]];
+const FILTROS=[["all","Todas"],["pending","Sin empezar"],["learning","Aprendiendo"],["travesia","Aprendidas"],["done","Dominadas"]];
 let sFiltro="all";
 const enTravesia=c=>!!LV[c.st];
 function setFiltro(f){
@@ -4099,7 +4138,7 @@ function setFiltro(f){
 }
 function searchView(){
   app.innerHTML=topBack()+'<h2 style="margin-top:6px">Buscar</h2>'+
-    '<p class="sub">Busca por palabra, significado o frase, en los dos idiomas. O filtra por estado para ver el tarjetero entero.</p>'+
+    '<p class="sub">Busca por palabra, significado o frase, en los dos idiomas. O filtra por estado para verlas todas.</p>'+
     '<input type="search" id="q" placeholder="Escribe aquí…" autocapitalize="off" autocorrect="off" oninput="searchRun()">'+
     '<div class="chips">'+FILTROS.map(([k,t])=>'<button class="chip'+(k===sFiltro?" on":"")+'" id="f-'+k+'" onclick="setFiltro(\''+k+'\')">'+t+'</button>').join("")+'</div>'+
     '<div id="hits"></div>';
@@ -4111,12 +4150,12 @@ function searchRun(){
   const q=llano((el?el.value:"").trim());
   const pasaFiltro=c=>sFiltro==="all"||(sFiltro==="travesia"?enTravesia(c):c.st===sFiltro);
   if(q.length<2&&sFiltro==="all"){
-    box.innerHTML='<p class="hint" style="text-align:center;margin-top:18px">'+S.cards.length+' fichas en el tarjetero</p>';
+    box.innerHTML='<p class="hint" style="text-align:center;margin-top:18px">'+S.cards.length+' fichas en total</p>';
     return;
   }
   const hits=S.cards.filter(c=>pasaFiltro(c)&&(q.length<2||llano(c.en+" "+c.es+" "+c.sense+" "+c.fen+" "+c.fes).includes(q)));
   if(!hits.length){
-    box.innerHTML='<div class="empty">Sin resultados.<br>Esa palabra todavía no está en el tarjetero.</div>';
+    box.innerHTML='<div class="empty">Sin resultados.<br>Esa palabra todavía no está en TAVI.</div>';
     return;
   }
   let h='<p class="hint" style="margin:14px 0 4px">'+hits.length+(hits.length===1?' ficha':' fichas')+'</p>';
@@ -4271,7 +4310,7 @@ function progressView(tab){
   <div class="card" id="vcard">
     <p class="lvltxt" style="margin-bottom:12px">Tarjetas vistas por ${per}</p>
     ${bars(vd,vl,vd.map(()=>0))}
-    <p class="hint">Hoy: <b style="color:var(--ivory)">${vistasDe(today())}</b> · media de los últimos 7 días: <b style="color:var(--ivory)">${vMedia}</b> al día. Cuentan las que has tenido delante dos segundos o más, hasta tres veces por palabra y día, en Entrenar o en Repasar hoy. Y las asociaciones que has tenido abiertas ${AJUSTE.leer} segundos, una vez al día cada una.</p>
+    <p class="hint">Hoy: <b style="color:var(--ivory)">${vistasDe(today())}</b> · media de los últimos 7 días: <b style="color:var(--ivory)">${vMedia}</b> al día. Cuentan las que has tenido delante dos segundos o más, hasta tres veces por palabra y día, aprendiendo o repasando. Y las asociaciones que has tenido abiertas ${AJUSTE.leer} segundos, una vez al día cada una.</p>
   </div>
   <h2>Actividad</h2>
   ${(()=>{const a=activity();
@@ -4292,9 +4331,9 @@ function progressView(tab){
     if(!d.length)return "";
     return '<h2>Las que más cuestan</h2><p class="sub">Repeticiones de entrenamiento y fallos de repaso.</p>'+
       d.map(c=>'<div class="hitrow" onclick="showCard(\''+c.id+'\')"><b>'+esc(c.en)+'</b><span>'+esc(c.es)+'</span><i>'+c.seen+' 🏋️</i></div>').join("");})()}
-  <h2>En travesía</h2>
-  <p class="sub">Fichas esperando su comprobación. No se pueden repasar antes de tiempo.</p>
-  <div class="pipeline" style="margin-top:12px"><span>1 día <b>${S.cards.filter(c=>c.st==="d1"||c.st==="d2").length}</b></span><span>1 semana <b>${S.cards.filter(c=>c.st==="w1"||c.st==="w2").length}</b></span><span>1 mes <b>${S.cards.filter(c=>c.st==="m1"||c.st==="m2").length}</b></span><span>retención <b>${S.cards.filter(c=>c.st==="done"&&c.due).length}</b></span></div>`+backBtn();
+  <h2>Aprendidas</h2>
+  <p class="sub">Palabras que ya te sabes y esperan su repaso. Vuelven solas cuando toca, no antes.</p>
+  <div class="pipeline" style="margin-top:12px"><span>1 día <b>${S.cards.filter(c=>c.st==="d1"||c.st==="d2").length}</b></span><span>1 semana <b>${S.cards.filter(c=>c.st==="w1"||c.st==="w2").length}</b></span><span>1 mes <b>${S.cards.filter(c=>c.st==="m1"||c.st==="m2").length}</b></span><span>dominadas <b>${S.cards.filter(c=>c.st==="done").length}</b></span></div>`+backBtn();
 }
 
 /* La racha, la mejor que ha habido, el comodín y el botón de los viajes. */
@@ -4419,16 +4458,17 @@ function favStaleLabel(){
 function learningList(){
   /* Las del día primero. sort() es estable, así que el resto no se descoloca. */
   const list=S.cards.filter(c=>c.st==="learning").sort((a,b)=>(b.fav?1:0)-(a.fav?1:0));
-  let h=topBack()+'<h2 style="margin-top:6px">Aprendiendo</h2><p class="sub">Estudia estas fichas. Cuando tengas una memorizada, márcala y dentro de dos días te preguntaré qué significa.<br>Marca con ★ las '+FAV_OBJETIVO+' palabras del día: se quedan arriba y resaltadas.</p>';
+  let h=topBack()+'<h2 style="margin-top:6px">Aprender</h2><p class="sub">Practica estas hasta que te las sepas. Cuando te sepas una, pulsa <b>«Ya me la sé»</b> y te la pregunto en dos días.<br>Marca con ★ las '+FAV_OBJETIVO+' palabras del día: se quedan arriba y resaltadas.</p>';
+  if(!list.length)h=topBack()+'<h2 style="margin-top:6px">Aprender</h2>';
   const nf=favCount();
   if(nf){
     const st=favStaleLabel();
     h+='<div class="favbar"><b>★ '+nf+' '+(nf===1?"palabra":"palabras")+' del día</b>'+
        (st?'<i>'+st+'</i>':'')+'<button onclick="clearFav()">Quitar todas</button></div>';
   }
-  if(list.length>1)h+='<div class="menu" style="margin-top:14px"><button class="primary" onclick="trainStart()">🎯 Entrenar estas '+list.length+' fichas</button></div>';
+  if(list.length)h+='<div class="menu" style="margin-top:14px"><button class="primary" onclick="trainStart()">🎯 '+(list.length===1?"Entrenar esta":"Entrenar estas "+list.length)+'</button></div>';
   else h+='<br>';
-  if(!list.length)h+='<div class="empty">No hay fichas en estudio.<br>Añade palabras nuevas al tarjetero.</div>';
+  if(!list.length)h+='<div class="empty">Ahora no estás aprendiendo ninguna.</div>'+salida("primary");
   list.forEach(c=>{
     const seen=c.seen?'<span class="seen">'+c.seen+' 🏋️</span>':'';
     h+=`<div class="card${c.fav?" fav":""}">${levelRow(c,null,'<span class="rgt">'+seen+favBtn(c)+'</span>')}
@@ -4465,21 +4505,32 @@ function known(id){
 }
 
 /* ---------- ENTRENAMIENTO (práctica libre: da viento, no millas) ---------- */
-let tPool=[],tDir="en";
+let tPool=[],tDir="en",tTope=0;
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function trainStart(){
   /* El orden sigue siendo aleatorio, pero las palabras del día van delante. */
   const L=S.cards.filter(c=>c.st==="learning");
-  tPool=shuffle(L.filter(c=>c.fav).map(c=>c.id))
-    .concat(shuffle(L.filter(c=>!c.fav).map(c=>c.id)));
-  if(!tPool.length){app.innerHTML='<div class="empty">No hay fichas en estudio.</div>'+backBtn();return;}
+  tTope=0;
+  /* Con muchas a la vez van primero las ya empezadas, y las que hoy ya no suman, al final:
+     así se terminan unas antes de abrir otras. Con pocas, todo sigue al azar. */
+  const pocas=L.length<=AJUSTE.ronda+1,g=c=>pocas?1:vecesHoy(c.id)>=AJUSTE.vez.length?3:c.seen?1:2,R=[[],[],[],[]];
+  L.forEach(c=>R[c.fav?0:g(c)].push(c.id));
+  tPool=[].concat.apply([],R.map(shuffle));
+  if(!tPool.length){learningList();return;}
   trainCard();
 }
 function trainCard(){
   if(!tPool.length){
-    app.innerHTML='<div class="empty">Vuelta completada.<br>Sigue con las que aún se resisten o vuelve al tarjetero.</div>'+
-      '<div class="menu"><button class="primary" onclick="trainStart()">Otra vuelta</button></div>'+
-      '<button class="back" onclick="learningList()">‹ Volver a Aprendiendo</button>';
+    const f=retoHoy()-hechasHoy();
+    app.innerHTML='<div class="empty">Todas aprendidas.<br>Te las pregunto en dos días.'+(f>0?'<br>'+(f===1?"Te falta 1 tarjeta":"Te faltan "+f+" tarjetas")+' para tu reto.':"")+'</div>'+
+      '<div class="menu">'+(f>0?salida("primary")+'<button class="ghost" onclick="home()">Por hoy está bien</button>':'<button class="primary" onclick="home()">Por hoy está bien</button>'+salida("ghost"))+'</div>';
+    return;
+  }
+  /* Cuando ninguna suma ya hoy y el reto sigue sin cumplirse, se dice una vez y se ofrece salida. */
+  if(!tTope&&hechasHoy()<retoHoy()&&!tPool.some(i=>vecesHoy(i)<AJUSTE.vez.length)){
+    tTope=1;const f=retoHoy()-hechasHoy();
+    app.innerHTML='<div class="empty">Por hoy ya basta con estas:<br>mañana se fijan mejor.<br>'+(f===1?"Te falta 1 tarjeta":"Te faltan "+f+" tarjetas")+' para tu reto.</div>'+
+      '<div class="menu">'+(porAnadir()||quedanPacks()?'<button class="primary" onclick="packsView()">Añadir palabras nuevas</button>':"")+'<button class="ghost" onclick="trainCard()">Seguir con estas</button><button class="ghost" onclick="home()">Por hoy está bien</button></div>';
     return;
   }
   const c=byId(tPool[0]);
@@ -4488,7 +4539,7 @@ function trainCard(){
     ?`<div class="word">${esc(c.en)}</div><div class="ipa">${esc(c.ipa)}</div><div class="phrase">${frase(c)}</div>`
     :`<div class="word">${esc(c.es)}</div><div><span class="sense">${esc(c.sense)}</span></div><div class="phrase es">${frase(c,1)}</div>`;
   app.innerHTML=`
-  <div class="progress">Entrenamiento · ${tPool.length} en cola</div>
+  <div class="progress">Aprender · ${tPool.length===1?"queda 1":"quedan "+tPool.length}</div>
   <div class="card${c.fav?" fav":""}">
     <div class="levelrow"><span class="lvltxt">${c.fav?"★ ":""}${sentido(c,tDir)}</span>${c.seen?'<span class="seen">'+c.seen+' 🏋️</span>':''}</div>
     ${pastilla(vecesHoy(c.id)>=AJUSTE.vez.length?"hoy ya no suma":"")}${front}
@@ -4496,7 +4547,7 @@ function trainCard(){
     <div id="tans" class="hidden"></div>
   </div>
   <div id="tctrl"><div class="row">${btnPista(c,tDir)}<button class="primary" onclick="trainReveal()">Mostrar traducción</button></div></div>
-  <button class="back" onclick="learningList()">✕ Terminar entrenamiento</button>`;
+  <button class="back" onclick="learningList()">✕ Terminar</button>`;
   tFrente=Date.now();
 }
 function trainReveal(){
@@ -4511,14 +4562,15 @@ function trainReveal(){
   const t=document.getElementById("tans");t.innerHTML=pastilla(no)+back;t.classList.remove("hidden");
   document.getElementById("tctrl").innerHTML=`
     <div class="row">
-      <button class="ghost" style="flex:1" onclick="trainNext()">↻ Repasar más</button>
-      <button class="okbtn" onclick="trainGot()">✓ Aprendida</button>
+      <button class="ghost" style="flex:1" onclick="trainNext()">↻ Otra vez</button>
+      <button class="okbtn" onclick="trainGot()">✓ Ya me la sé</button>
     </div>`;
   conPista("tctrl");voltea(d);
 }
 function trainNext(){
   const c=byId(tPool.shift());
-  tPool.push(c.id); // vuelve al final de la cola
+  /* Vuelve tras otras siete, o al final si hay menos. Cuando ya no suma hoy, al final: que pasen otras. */
+  tPool.splice(vecesHoy(c.id)<AJUSTE.vez.length?AJUSTE.ronda:tPool.length,0,c.id);
   trainCard();
 }
 function trainGot(){
@@ -4642,7 +4694,7 @@ function packsView(){
       <h3>${esc(k.nombre)}</h3>
       <p style="color:var(--faded)">${esc(k.nota)}</p>
       <div class="barwrap" style="margin:12px 0 8px"><i style="width:${pct}%"></i></div>
-      <p class="hint" style="margin:0 0 14px">${emp} de ${e.total} empezadas · ${e.apr} aprendiendo · ${e.trav} en travesía · ${e.dom} dominadas</p>
+      <p class="hint" style="margin:0 0 14px">${emp} de ${e.total} empezadas · ${e.apr} aprendiendo · ${e.trav} aprendidas · ${e.dom} dominadas</p>
       <button class="primary" onclick="packAbre('${k.id}')"${e.pend?"":" disabled"}>${e.pend?"Añadir palabras · quedan "+e.pend:"Paquete completo"}</button></div>`;}).join("")}</div>`+backBtn();
   window.scrollTo(0,0);
 }
@@ -4685,7 +4737,51 @@ async function packToca(id){
   if(document.querySelector(".prow"))catalogo(catLang);
   toast("Añadido a tus paquetes");
 }
-async function packAbre(id){if(await packConsigue(PACKS.find(k=>k.id===id)))newCards(id);}
+async function packAbre(id){if(await packConsigue(PACKS.find(k=>k.id===id)))golpeView(id);}
+/* ---------- CUÁNTAS ----------
+   Las que se quieran, al azar, o el paquete entero. Y si no, una a una, viéndolas antes. */
+const pendDe=pk=>S.cards.filter(c=>c.st==="pending"&&packOf(c)===pk);
+let gN=0,gUlt=[];
+function golpeView(pk,n){
+  if(pk)curPk=pk;
+  const K=PACKS.find(k=>k.id===curPk)||PACKS[0],q=pendDe(K.id).length;
+  if(q<2){newCards(K.id);return;}
+  gN=Math.max(1,Math.min(q,n||10));
+  const b=5*Math.ceil(gN/5)-5,menos=Math.max(Math.min(5,q),b),mas=Math.min(q,5*Math.floor(gN/5)+5),todas=gN===q;
+  app.innerHTML=`<button class="back" style="padding:10px 0 4px" onclick="packsView()">‹ Tus paquetes</button>
+  <h2 style="margin-top:6px">¿Cuántas añado?</h2><p class="sub">${esc(K.nombre)} · quedan ${q}</p>
+  <div class="cuantas">${[5,10,20].filter(x=>x<q).concat([q]).map(x=>'<button class="chip'+(x===gN?" on":"")+'" onclick="golpeView(0,'+x+')" aria-pressed="'+(x===gN)+'">'+(x===q?"Todas":x)+'</button>').join("")}</div>
+  <div class="otra on"><span><b>${gN}</b> palabras</span><span class="b"><button onclick="golpeView(0,${menos})" aria-label="Menos">−</button><button onclick="golpeView(0,${mas})" aria-label="Más">+</button></span></div>
+  <button class="primary" id="gok" style="margin-top:14px" onclick="golpe()">${todas?"Añadir las "+q:"Añadir "+gN+" al azar"}</button>
+  <button class="ghost" style="margin-top:10px" onclick="newCards('${K.id}')">Verlas y elegir una a una</button>
+  <p class="hint" style="margin-top:14px">Cada palabra trae 6 repasos: con ${gN}, serán ${(gN*6).toLocaleString("es-ES")} en dos meses y medio.${gN>AJUSTE.avisaNuevas?" Con unas pocas cada día se llevan mejor.":""}</p>`+backBtn();
+  if(n===undefined)window.scrollTo(0,0);
+}
+function golpe(){
+  const p=pendDe(curPk),b=document.getElementById("gok"),n=Math.min(gN,p.length);
+  if(!b||!n)return;
+  if(n>AJUSTE.seguro&&!b.dataset.c){b.dataset.c="1";b.textContent="¿Seguro? Son "+n+" palabras de golpe";return;}
+  gUlt=(n<p.length?shuffle(p.slice()).slice(0,n):p).map(c=>c.id);
+  gUlt.forEach(id=>{byId(id).st="learning";});
+  /* No apunta el día: añadirlas de un toque no es estudiar. Sí cuentan como nuevas de hoy. */
+  const h=deHoy();h.n=(h.n||0)+n;
+  save();golpeHecho();
+}
+function golpeHecho(){
+  const L=gUlt.map(byId).filter(Boolean),ver=L.slice(0,L.length>13?12:13);
+  app.innerHTML=topBack()+`<h2 style="margin-top:6px">${L.length} palabras nuevas</h2><p class="sub" style="margin-bottom:14px">Ya las tienes en <b>Aprender</b>.</p>
+  <div class="card nuevas">${ver.map(c=>'<span>'+esc(nomFicha(c))+'</span>').join("")}${L.length>ver.length?'<i>y '+(L.length-ver.length)+' más</i>':""}</div>
+  <div class="menu"><button class="primary" onclick="learningList();window.scrollTo(0,0)">Estudiar</button>
+  <button class="ghost" id="gde" onclick="golpeDeshace()">↩ Deshacer: no añadirlas</button></div>`+backBtn();
+  window.scrollTo(0,0);
+}
+/* Solo devuelve las que siguen sin tocar: lo ya estudiado no se pierde. */
+function golpeDeshace(){
+  const L=gUlt.map(byId).filter(c=>c&&c.st==="learning"&&!c.seen);
+  L.forEach(c=>{c.st="pending";if(c.fav){c.fav=false;delete c.favDay;}});
+  const h=deHoy();h.n=Math.max(0,(h.n||0)-L.length);gUlt=[];
+  save();toast(L.length===1?"1 palabra devuelta al paquete":L.length+" palabras devueltas al paquete");golpeView(curPk);
+}
 function newCards(pk){
   if(pk)curPk=pk;
   const K=PACKS.find(k=>k.id===curPk)||PACKS[0];
@@ -4718,7 +4814,7 @@ function startLearn(id){
   const c=byId(id);c.st="learning";
   touchStreak();
   const h=deHoy();h.n=(h.n||0)+1;
-  save();toast("Al tarjetero de Aprendiendo");newCards();
+  save();toast("La tienes en «Aprender»");newCards();
   if(h.n>AJUSTE.avisaNuevas)aviso("nuevas");
 }
 function skipCard(id){
