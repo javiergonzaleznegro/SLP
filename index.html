@@ -1208,7 +1208,7 @@ function addDays(n){
    es un día normal, y no se gasta de los 30. S.via=[{d: primer día, n: cuántos}].
    Al grupo no se le dice nada: sería contar a quien tenga el código que uno está fuera de casa. */
 const VIAJE_MAX=30;
-const viajes=()=>(Array.isArray(S.via)?S.via:[]).filter(v=>v&&/^\d{4}-\d\d-\d\d$/.test(v.d)&&v.n>0&&v.n<=VIAJE_MAX);
+const viajes=()=>(Array.isArray(S.via)?S.via:[]).filter(v=>v&&/^\d{4}-\d\d-\d\d$/.test(v.d)&&Number.isInteger(v.n)&&v.n>0&&v.n<=VIAJE_MAX&&cSuma(v.d,0)===v.d);
 /* Los días congelados en los que no se ha estudiado: {día:1}. */
 function helados(){
   const o={},h=S.hist||{};
@@ -1425,7 +1425,9 @@ function comodinMira(){
   const c=comodin(),h=S.hist||{},f=helados(),ay=addDays(-1),an=addDays(-2);
   if(!c.n||h[ay]||c.u[ay]||f[ay]||!(h[an]||c.u[an]||f[an]))return false;
   c.u[ay]=1;
-  if(!streakCount()){delete c.u[ay];return false;}         // al volver de un viaje al que se fue sin racha no hay nada que salvar
+  /* Al volver de un viaje al que se fue sin racha no hay nada que salvar. Se mira lo que hay detrás de ayer: el día
+     de hoy, si ya se ha estudiado antes de pasar por la portada, no cuenta. */
+  if(streakCount()-(h[today()]?1:0)<1){delete c.u[ay];return false;}
   c.n=0;c.p=0;save();
   return true;
 }
@@ -4297,7 +4299,7 @@ function progressView(tab){
 
 /* La racha, la mejor que ha habido, el comodín y el botón de los viajes. */
 function rachaCard(){
-  const r=streakCount(),c=comodin(),v=viajeEn(),falta=Math.max(1,AJUSTE.comodin-(c.p||0)),kv=(a,b)=>'<div class="kv"><span>'+a+'</span><b>'+b+'</b></div>';
+  const r=streakCount(),c=comodin(),v=viajeEn(),falta=Math.max(1,AJUSTE.comodin-(r?c.p||0:0)),kv=(a,b)=>'<div class="kv"><span>'+a+'</span><b>'+b+'</b></div>';
   return '<div class="card" id="rcard"><div class="actrow"><b>'+r+'</b><span class="lvltxt">'+(r===1?"día seguido":"días seguidos")+'</span></div>'+
     kv("La más larga",Math.max(r,rachaRecord())+(Math.max(r,rachaRecord())===1?" día":" días"))+
     kv("Comodín",c.n?"tienes uno":falta===1?"te falta 1 día":"te faltan "+falta+" días")+
@@ -4313,6 +4315,8 @@ function viajeTope(d){
   for(;n<VIAJE_MAX;n++){const a=cSuma(d,n).slice(0,4);if(Q[a]==null)Q[a]=viajeQueda(a);if(!Q[a])break;Q[a]--;}
   return n;
 }
+/* Solo desde mañana: si hoy ya se ha estudiado, o si a este año no le quedan días y al que empieza mañana sí (el 31 de diciembre). */
+const viajeManana=()=>!!(S.hist||{})[today()]||(!viajeTope(today())&&viajeTope(addDays(1))>0);
 /* La primera vez que se abre la app al acabar un viaje, para saludar. */
 function viajeVuelta(){
   const v=viajes().find(x=>!x.s&&cSuma(x.d,x.n)<=today());
@@ -4337,8 +4341,9 @@ function viajeView(n,de){
     app.innerHTML=cab+'<div class="card viaje"><div class="copo">❄️</div><p class="vv">Antes, estudia un día</p><p class="hint">Los días no se alargan. En cuanto repases algo podrás volver a congelar la racha.</p></div>'+volver;
     window.scrollTo(0,0);return;
   }
-  if(n===undefined){vN=7;vDe=hecho?1:0;}else{vN=n;if(de!==undefined)vDe=de;}
-  if(hecho)vDe=1;
+  const manana=viajeManana();
+  if(n===undefined){vN=7;vDe=manana?1:0;}else{vN=n;if(de!==undefined)vDe=de;}
+  if(manana)vDe=1;
   const d=addDays(vDe),tope=viajeTope(d),a=d.slice(0,4);
   if(!tope){
     app.innerHTML=cab+'<div class="card viaje"><div class="copo">❄️</div><p class="vv">Ya has usado los '+VIAJE_MAX+' días de este año</p><p class="hint">El 1 de enero vuelves a tener '+VIAJE_MAX+'. Mientras, te cubre el comodín.</p></div>'+volver;
@@ -4349,7 +4354,7 @@ function viajeView(n,de){
   app.innerHTML=cab+'<div class="card viaje"><p class="retop" style="margin:0">¿Cuántos días vas a estar fuera?</p>'+
     '<div class="cuantos"><button onclick="viajeView('+Math.max(1,vN-1)+')" aria-label="Uno menos">−</button><b id="vn">'+vN+'</b><button onclick="viajeView('+Math.min(tope,vN+1)+')" aria-label="Uno más">+</button></div>'+
     '<div class="gsel">'+[3,7,15,30].filter(x=>x<=tope).map(x=>'<button class="'+(x===vN?"on":"")+'" onclick="viajeView('+x+')">'+x+'</button>').join("")+'</div>'+
-    (hecho?"":'<div class="gsel">'+["Desde hoy","Desde mañana"].map((t,i)=>'<button class="'+(i===vDe?"on":"")+'" onclick="viajeView('+vN+','+i+')">'+t+'</button>').join("")+'</div>')+
+    (manana?"":'<div class="gsel">'+["Desde hoy","Desde mañana"].map((t,i)=>'<button class="'+(i===vDe?"on":"")+'" onclick="viajeView('+vN+','+i+')">'+t+'</button>').join("")+'</div>')+
     '<p class="vv">Vuelves el <b>'+larga(cSuma(d,vN))+'</b></p>'+
     '<p class="hint">'+(r?"Tu racha de "+r+(r===1?" día":" días")+" te espera congelada. ":"")+'Esos días no cuentan en tu % de los días, y no dan viento.'+(vDe&&!hecho&&r?" Hoy todavía te toca estudiar.":"")+'</p>'+
     '<button class="primary" id="vok" onclick="viajeOk()">❄️ Congelar '+vN+(vN===1?" día":" días")+'</button>'+
@@ -4358,7 +4363,7 @@ function viajeView(n,de){
   if(n===undefined)window.scrollTo(0,0);
 }
 function viajeOk(){
-  const d=addDays((S.hist||{})[today()]?1:vDe),n=Math.min(vN,viajeTope(d));
+  const d=addDays(viajeManana()?1:vDe),n=Math.min(vN,viajeTope(d));
   if(n<1||viajeEn()){viajeView();return;}
   if(!Array.isArray(S.via))S.via=[];
   S.via.push({d:d,n:n});save();home();
