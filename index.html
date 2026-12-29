@@ -179,13 +179,6 @@ h2{font-family:var(--disp);font-weight:500;letter-spacing:.14em;text-transform:u
 .cdias button b{display:block;font-size:17px;font-weight:600;color:var(--ivory);margin-top:1px}
 .cdias button.on{border-color:var(--brass);color:var(--brass)}
 .cdias button.on b{color:var(--brass)}
-.fbar{display:grid;grid-template-columns:58px minmax(0,1fr) 44px;align-items:center;gap:10px;margin-bottom:9px;font-size:14px;color:var(--faded)}
-.fbar b{text-align:right;font-family:var(--disp);font-size:17px;color:var(--ivory)}
-.bar{display:block;height:12px;background:var(--ink);border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--brass);border-radius:6px}
-.bar.b2 i{background:var(--faded)}
-.acierto{height:12px;border-radius:6px;overflow:hidden;background:var(--bad)}
-.acierto i{display:block;height:100%;background:var(--ok)}
 .kv{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
 .kv:last-of-type{border-bottom:0}
 .kv span{color:var(--faded)} .kv b{font-weight:600;white-space:nowrap}
@@ -380,6 +373,45 @@ input[type=search]{-webkit-appearance:none;appearance:none}
 .cabeza{display:flex;align-items:center;justify-content:space-between;margin:2px 0 4px}
 .cabeza span{font-family:var(--disp);font-size:12px;letter-spacing:.16em;color:var(--faded);text-transform:uppercase}
 .nva{font-family:var(--disp);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#20180b;background:var(--brass);border-radius:20px;padding:3px 9px}
+/* ---------- Progreso: racha, dominadas y media global ---------- */
+.tjs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0 14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px 0 15px;text-align:center}
+.tjs div+div{border-left:1px solid var(--line)}
+.tjs b{display:block;font-family:var(--disp);font-size:38px;font-weight:600;line-height:1}
+.tjs b.o{color:var(--brass)}
+.tjs b.lg{font-size:29px;line-height:38px}
+.tjs span{display:block;margin-top:7px;font-size:15px;color:var(--ivory)}
+.tjs small{display:block;margin-top:2px;font-size:13.5px;color:var(--faded)}
+@media(max-width:345px){.tjs b{font-size:32px}.tjs b.lg{font-size:24px;line-height:32px}.tjs span{font-size:14px}.tjs small{font-size:12.5px}}
+.grf{position:relative;display:grid;align-items:end;text-align:center}
+.grf div{min-width:0;display:flex;flex-direction:column;align-items:center}
+.grf em{font-style:normal;font-size:11px;line-height:13px;color:var(--brass);white-space:nowrap}
+.grf b{font-family:var(--disp);font-size:16px;font-weight:600;line-height:20px;color:var(--ivory)}
+.grf i{width:64%;max-width:40px;margin:2px 0 7px;border-radius:4px 4px 2px 2px;background:var(--brass)}
+.grf i.z{background:#33536f}.grf i.neg{background:var(--bad)}
+.grf span{font-family:var(--disp);font-size:13px;line-height:18px;color:var(--faded);white-space:nowrap}
+/* la media: una recta en marfil sobre las barras. La cifra de una barra que cae justo ahí va por delante, con el color del panel detrás */
+.grf .med{position:absolute;left:0;right:0;height:2px;border-radius:2px;background:var(--ivory);opacity:.92;box-shadow:0 0 0 1.5px rgba(12,27,42,.28);z-index:1;pointer-events:none}
+.conm .grf b{position:relative;z-index:2;text-shadow:0 0 2px var(--panel),0 0 2px var(--panel),0 0 3px var(--panel),0 0 3px var(--panel),0 0 4px var(--panel),0 0 4px var(--panel)}
+.sinm .grf .med{display:none}
+.gcab{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.gcab .lvltxt{flex:0 1 auto;margin:0;line-height:1.6}
+.gcab .nlin{flex:none;display:flex;align-items:center;gap:6px;min-height:34px;margin:-11px 0 -9px 0;padding:0 2px 0 4px;border:0;background:none;color:var(--ivory)}
+.gcab .nlin span{font-family:var(--disp);font-size:12px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.grf.mu{margin:0 -8px}.grf.mu b{font-size:14px}.grf.mu span{font-size:12px}
+.grf.lg b{font-size:13px}.grf.lg.mu b{font-size:11px}
+@media(max-width:385px){.grf span{font-size:11.5px}.grf.mu b{font-size:13px}.grf.mu span{font-size:11px}.grf.lg.mu b{font-size:10px}}
+@media(max-width:345px){.grf b{font-size:14px}.grf span{font-size:10px}.grf.lg b{font-size:11px}.grf.mu b{font-size:11.5px}.grf.mu span{font-size:10px}.grf.lg.mu b{font-size:8.5px}}
+/* ---------- la ficha de un compañero: su dato y, debajo, más fino, el mío ---------- */
+.barp{display:grid;grid-template-columns:108px minmax(0,1fr) 50px;column-gap:10px;row-gap:1px;align-items:center;margin-bottom:11px;font-size:14.5px;color:var(--faded)}
+.barp span{white-space:nowrap}
+.barp i{display:block;height:9px}
+.barp u{display:block;height:100%;border-radius:5px;background:var(--brass)}
+.barp b{font-family:var(--disp);font-size:18px;font-weight:600;line-height:1.15;text-align:right;color:var(--ivory);white-space:nowrap}
+.barp b small{font-size:.75em;margin-left:1px}
+.barp em{font-style:normal;font-size:13px;text-align:right}
+.barp em+i{height:5px}
+.barp em+i u{background:#5f88a8}
+.barp em+i+b{font-size:14px;color:var(--faded)}
 /* ---------- tu semana ---------- */
 .rch0 b.t{font-size:40px;line-height:72px}
 .sem{display:grid;grid-template-columns:repeat(7,1fr);align-items:end;text-align:center;padding:16px 12px 13px}
@@ -487,8 +519,6 @@ input[type=search]{-webkit-appearance:none;appearance:none}
 .gpie button{min-height:44px;padding:0 6px;background:none;color:var(--faded);font-family:var(--disp);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 #mbd>.lvltxt{margin:14px 0 2px}
 #wgr:empty{display:none}
-.cmp .fbar{grid-template-columns:minmax(58px,38%) minmax(0,1fr) 40px}
-.cmp .fbar span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:345px){.gsw{gap:9px;padding:0 12px;font-size:15px}#vgr.gsw .gi{width:32px;height:19px}.thd,.fila.tb{grid-template-columns:minmax(0,1fr) 54px 56px 50px;column-gap:4px}.thd .oc{letter-spacing:.08em}.fila.tb .c{font-size:17.5px;gap:4px}.vmn,.fila .vmn{width:24px;height:15px}}
 /* ---------- racha y % de los días, en un botón ---------- */
 .cg .tile.uno{flex-direction:row;align-items:stretch;gap:0;padding:0}
@@ -826,7 +856,7 @@ const SEED = [
 {id:"grasp-und",en:"grasp",es:"comprender, captar",sense:"entender una idea",ipa:"/ɡrɑːsp/",fen:"It took me a while to grasp the concept.",fes:"Tardé un poco en captar el concepto.",assoc:{bridge:"grasp suena a grapa: agarrar con el puño",scene:"Hulk, verde y enorme, ve flotar una idea como una bombilla encendida. La AGARRA al vuelo y la aprieta en el puño con la fuerza de una GRAPA de acero. Al abrir la mano se le ilumina la cara: la ha entendido.",funny:"De tanto apretarla la idea sale aplastada como un acordeón y tiene que inflarla soplando antes de usarla.",recall:"Agarrar una idea con la mano es entenderla: grasp = comprender, captar.",why:"«grasp» suena a «grapa» y agarrar es la base. En español hacemos lo mismo: «captar» y «pillar» una idea. Es el mismo grasp de sujetar con la mano."}},
 {id:"grasp-hold",en:"grasp",es:"agarrar, asir",sense:"sujetar con la mano",ipa:"/ɡrɑːsp/",fen:"He grasped the rail as the ship rolled.",fes:"Se agarró al pasamanos cuando el buque dio un balance.",assoc:{bridge:"grapa",scene:"Hulk, furioso y verde, AGARRA una grapadora del tamaño de un autobús. De un puñetazo clava una GRAPA de acero que une dos rascacielos, y luego se agarra él mismo a un puente con las dos manos para no caer.",funny:"La grapa es tan grande que las palomas la usan de tobogán.",recall:"El agarre bestial de Hulk sujetando la grapa es grasp: agarrar con fuerza.",why:"«grasp» suena a «grap(a)»; el agarre potente fija el significado."}},
 {id:"foster",en:"foster",es:"fomentar",sense:"favorecer el desarrollo de algo",ipa:"/ˈfɒstə/",fen:"Sport fosters discipline and teamwork.",fes:"El deporte fomenta la disciplina y el trabajo en equipo.",assoc:{bridge:"fósforo",scene:"Un jardinero enciende un FÓSFORO diminuto y lo acerca a una semilla. Al instante brota un bosque entero a cámara rápida: árboles disparándose al cielo, flores explotando de colores, lianas trepando por todas partes.",funny:"El jardinero sale volando por los aires montado en un girasol de treinta metros que no para de crecer.",recall:"El fósforo que hace crecer todo de golpe es foster: fomentar, hacer crecer.",why:"«foster» suena a «fósfor(o)»; la explosión de crecimiento representa «fomentar»."}},
-{id:"hone",en:"hone",es:"perfeccionar, pulir",sense:"una destreza",ipa:"/həʊn/",fen:"I am honing my writing skills for the exam.",fes:"Estoy puliendo mi expresión escrita para el examen.",assoc:{bridge:"jonrón (home run)",scene:"Un bateador obsesivo lija y PULE su bate día y noche, hasta dejar la madera perfecta y reluciente. Cuando por fin lo tiene a punto, sale al campo, batea y clava un JONRÓN que manda la bola hasta la Luna.",funny:"Ha pulido tanto el bate que la pelota rebota como si tocara un espejo y no vuelve a caer nunca.",recall:"Pulir la herramienta con obsesión hasta dominar el golpe es hone: perfeccionar, pulir una destreza.",why:"«hone» suena al «hon-» de «home run/jonrón»; pulir el bate hasta la maestría representa «pulir una destreza», igual que pules tu inglés en la frase."}},
+{id:"hone",en:"hone",es:"perfeccionar, pulir",sense:"una destreza",ipa:"/həʊn/",fen:"I am honing my writing skills for the exam.",fes:"Estoy puliendo mi expresión escrita para el examen.",assoc:{bridge:"honesto",scene:"Un afilador HONESTO no te quiere cobrar: dice que tu cuchillo aún no está perfecto. Lo PULE una vez, y otra, y otra, hasta que corta un pelo en el aire.",funny:"Han pasado diez años. Por fin te lo devuelve, reluciente, y te pide perdón por una mota.",recall:"El afilador honesto pule hasta que queda perfecto: hone es perfeccionar, pulir una destreza.",why:"«hone» son las cuatro primeras letras de «honesto». Se pronuncia «jóun». Y como él con el cuchillo, tú pules tu inglés en la frase."}},
 {id:"strive",en:"strive",es:"esforzarse",sense:"por conseguir algo",ipa:"/straɪv/",fen:"We strive to improve a little every day.",fes:"Nos esforzamos por mejorar un poco cada día.",assoc:{bridge:"estribo",scene:"Un jinete diminuto intenta subir a un caballo de diez metros de alto. Se agarra al ESTRIBO gigante y trepa con todas sus fuerzas: suda a chorros, resopla, los músculos a punto de reventar, mientras el caballo relincha impaciente.",funny:"Cada vez que resbala, cae sobre un montón de heno y vuelve a empezar, ya con siete pares de zapatillas rotas.",recall:"Ese esfuerzo sobrehumano por subir al estribo es strive: esforzarse al límite.",why:"«strive» suena a «estribo», y la imagen del esfuerzo brutal ancla el significado."}},
 {id:"address-issue",en:"address",es:"abordar, tratar",sense:"un problema o asunto",ipa:"/əˈdres/",fen:"The report fails to address the real issue.",fes:"El informe no aborda el problema de fondo.",assoc:{bridge:"address = dirección postal",scene:"El almirante coge el problema, que es un bulto enorme con patas, le pega encima un SOBRE con la DIRECCIÓN correcta y lo manda al departamento que debe resolverlo. Así lo aborda: poniéndole dirección.",funny:"El bulto no entra en el buzón y hay que meterlo a patadas entre tres, con el sobre torcido.",recall:"Ponerle dirección a un problema es abordarlo: address = abordar, tratar.",why:"Es la misma address de la dirección postal: diriges algo hacia donde debe ir."}},
 {id:"address-speak",en:"address",es:"dirigirse a",sense:"hablar ante un grupo",ipa:"/əˈdres/",fen:"The admiral addressed the crew before departure.",fes:"El almirante se dirigió a la dotación antes de la salida.",assoc:{bridge:"address = dirección, la del sobre",scene:"El almirante sube al estrado y DIRIGE sus palabras a la dotación formada. No habla al aire: cada frase sale con la DIRECCIÓN puesta, como un sobre con su destinatario. Va a ellos y a nadie más.",funny:"Las palabras salen de su boca convertidas en sobres que vuelan en formación y aterrizan en cada gorra.",recall:"Dirigir las palabras a alguien: address = dirigirse a.",why:"address es la dirección del sobre: diriges algo hacia donde debe ir. Lo mismo que cuando address es abordar un problema."}},
@@ -1070,7 +1100,7 @@ const ESCENAS={
 "grasp-und":"✊💡😀|grasp·grapa",
 "grasp-hold":"💪📎🏙️|grasp·grapa",
 "foster":"🔥🌱🌳|foster·fósforo",
-"hone":"✨⚾🌕|hone·jonrón",
+"hone":"🔪✨😇|hone·honesto",
 "strive":"🐴🧗😓|strive·estribo",
 "address-issue":"📦✉️📮|address·dirección postal",
 "address-speak":"🎙️✉️👥|address·dirección, la del sobre",
@@ -1348,7 +1378,7 @@ const KEY="bitacora-slp-v1";
    service worker sube en la misma entrega.
    Nota: hasta la 3.9 la app llevó solo dos números, saltándose esta norma. El
    tercero arranca aquí; los números ya publicados no se reescriben. */
-const VERSION="3.15.3";
+const VERSION="3.15.4";
 /* Marcador del grupo. Los dos datos salen del proyecto de Firebase de quien
    publica la app (no son secretos: van en cualquier web que use Firebase).
    VACÍOS = el marcador no existe: ni botón ni una sola petición a internet. */
@@ -1524,6 +1554,10 @@ function logView(){
 }
 const vistasDe=k=>((S.vis||{})[k]||0);
 const vistas7=()=>weekData().dias.reduce((a,d)=>a+vistasDe(d.k),0);
+/* Las de los últimos n días, contando hoy. */
+const vistasEn=n=>{let t=0;for(let i=0;i<n;i++)t+=vistasDe(addDays(-i));return t;};
+/* A cuántas sale el día: por debajo de 10, con un decimal. */
+const alDia=v=>v>=9.95?String(Math.round(v)):v.toFixed(1).replace(".",",").replace(",0","");
 /* Ritmo global: todas las tarjetas vistas, entre los días que han pasado desde la
    primera (contando hoy). No hay nada anterior al día en que empezó el contador. */
 function vistasGlobal(){
@@ -2508,7 +2542,7 @@ function home(){
   </div>
   <div class="tools">
     <button onclick="searchView()">${ICO.buscar}<span>Buscar</span></button>
-    <button onclick="progressView('d')">${ICO.progreso}<span>Progreso</span></button>
+    <button onclick="progresoVe()">${ICO.progreso}<span>Progreso</span></button>
     <button onclick="dataView()"${C.on&&(!C.visto||C.choque||C.menos!=null||C.grande)?' class="ojo"':""}>${ICO.datos}<span>Datos y copia</span></button>
   </div>
   ${COPIA_EN_NUBE&&mActivo()&&!algo&&!C.on?'<button class="helplink" onclick="dataView()">Ya usaba TAVI: recuperar mi progreso</button>':""}
@@ -3229,7 +3263,7 @@ function helpView(){
     <li><b>% de los días</b>: qué parte de los días practicas. El de hoy entra en la cuenta cuando ya has practicado, y los congelados no entran. En Progreso puedes ponerlo a cero con «Contar desde hoy».</li></ul>`)+
   (mActivo()?tema("👥","Grupo",`
     <p>Opcional. Toca <b>Unirme a un grupo</b>, al final de la portada, y únete al Grupo TAVI o a otro con su código.</p>
-    <p>Después, en el mapa de <b>tus millas</b> y en <b>tu viento</b> hay un interruptor: al ponerlo, los demás salen ahí mismo. La tabla se ordena tocando millas, nudos, racha o % días.</p>
+    <p>Después, en el mapa de <b>tus millas</b> y en <b>tu viento</b> hay un interruptor: al ponerlo, los demás salen ahí mismo. La tabla se ordena tocando millas, nudos, racha o % días. Toca a alguien y verás su ficha; lo tuyo va debajo, en azul.</p>
     <p>Puedes estar en varios grupos a la vez, invitar a más gente y cambiar tu apodo: está en <b>Mi grupo</b>.</p>`)+
   tema("🏁","Travesía y carreras",`
     <div class="tyc"><b>⛵ Travesía</b><i>La vuelta al mundo · ${VUELTA} millas · unos ${mesesVuelta(20)}</i>
@@ -3386,6 +3420,7 @@ function miFila0(){
   const n=st=>S.cards.filter(c=>st.includes(c.st)).length,a=activity(),ac=acierto30(),vg=vistasGlobal();
   const dias=Object.keys(S.hist||{}).sort();   // mismo arranque que usa activity()
   const v=diasAtras(),aire={};for(let i=0;i<V_DIAS;i++)aire["h"+i]=Math.round((v[i]||0)*10);     // h0 es hoy; en décimas de nudo
+  aire.v14=vistasEn(14);
   const desde=a?parseInt(((S.actFrom&&(!dias.length||S.actFrom>dias[0]))?S.actFrom:dias[0]).replace(/-/g,""),10):0;
   return {n:S.nombre||"",d:w.dias.map(x=>x.on?"1":"0").join(""),f:today(),r:streakCount(),t:millas(),m:millasMes(),v:vistas7(),
     /* la ficha: solo números. De la travesía, cuántas fichas hay en cada fase, nunca cuáles. */
@@ -3398,7 +3433,7 @@ const mDia=f=>new Date(f+"T12:00:00").getTime();
 const filaValida=x=>!!x&&typeof x.n==="string"&&x.n.length>0&&x.n.length<=24&&/^[01]{7}$/.test(x.d)
   &&typeof x.f==="string"&&/^\d{4}-\d\d-\d\d$/.test(x.f)&&!isNaN(mDia(x.f))
   &&[x.r,x.t,x.m,x.v].every(z=>Number.isFinite(z)&&z>=0);
-const X_CLAVES=["ap","t1","t7","t30","tr","dm","pe","ps","vh","du","ac","at","ad","rm","ok","ko","vt","vd","wd","wm","ci","cd","cm","cf","vf","ni","nd","ui","ud","uf"].concat(Array.from({length:V_DIAS},(_,i)=>"h"+i));
+const X_CLAVES=["ap","t1","t7","t30","tr","dm","pe","ps","vh","du","ac","at","ad","rm","ok","ko","vt","vd","wd","wm","ci","cd","cm","cf","vf","ni","nd","ui","ud","uf","v14"].concat(Array.from({length:V_DIAS},(_,i)=>"h"+i));
 /* De la ficha ajena solo se aceptan las cifras conocidas, enteras y posibles; lo demás se tira.
    El viento va en décimas de nudo y ningún día puede pasar del tope. */
 const mEntero=(z,max)=>Number.isFinite(z)&&z>0?Math.min(Math.floor(z),max):0;
@@ -3406,6 +3441,7 @@ function xLimpio(x){
   if(!x||typeof x!=="object")return null;
   const o={};
   X_CLAVES.forEach(function(k){o[k]=mEntero(x[k],/^h\d|^wm$/.test(k)?AJUSTE.tope*10:/^(ad|cd|cf|vf|nd|ud|uf)$/.test(k)?99999999:999999);});
+  if(!(Number.isFinite(x.v14)&&x.v14>=0))o.v14=-1;          // las versiones de antes de la v3.15.4 no la mandan: -1 es «no se sabe», no cero. Aguanta limpiarse dos veces
   return o;
 }
 /* Cada fila cuenta SUS últimos 7 días, hasta el día en que se envió. Para comparar
@@ -4047,48 +4083,49 @@ function bDibuja(){
 /* Al girar el móvil cambia el ancho: se vuelve a dibujar. */
 let bAncho=0;
 window.addEventListener("resize",function(){const e=document.getElementById("mapa");if(e&&e.clientWidth&&e.clientWidth!==bAncho)bDibuja();});
-/* La ficha: todo lo que esa persona envió la última vez, tal cual. Es una foto de
-   ese día, así que arriba dice de cuándo es. Se dibuja con las mismas piezas que
-   la portada y Progreso: casillas, cuadros de la semana, barras y la travesía
-   en su recuadro de siempre. */
+/* Lo que se compara en la ficha: las tarjetas al día (de siempre y de los últimos 14 días), el % de los días, la racha y su récord. Ni todo ni
+   día a día. null, si no se sabe. Quien lleva menos de 14 días divide entre los que lleva. */
+const globalDe=p=>{const x=p.x;return {med:x.vd?x.vt/x.vd:null,m14:x.vd&&x.v14>=0?x.v14/Math.min(14,x.vd):null,dias:x.at?Math.min(100,Math.round(x.ac/x.at*100)):null,racha:p.rf,rec:Math.max(x.rm,p.rf)};};
+/* La ficha es de esa persona, no un duelo. En esos cinco datos, debajo de su barra va la mía, más fina y en azul, como referencia; en mi ficha, la
+   media del grupo. Lo que se mide en lo mismo va a la misma escala: las dos medias entre sí, y la racha con el récord. No dice quién va por delante. */
+function conLoMio(p){
+  /* la media del grupo es la de ahora: de quien lleva más de un día sin enviar, la racha cuenta como en la lista y sus 14 días no entran, porque no se saben */
+  const G=bL.filter(q=>q.x).map(q=>Object.assign(globalDe(q),{racha:q.r},q.k>1?{m14:null}:null)),yo=bL.find(q=>q.yo&&q.x),A=globalDe(p),
+    media=k=>{const v=G.map(q=>q[k]).filter(n=>n!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null;},ent=k=>{const n=media(k);return n==null?null:Math.round(n);},
+    B=p.yo?{med:media("med"),m14:media("m14"),dias:ent("dias"),racha:ent("racha"),rec:ent("rec")}:globalDe(yo||alinear(miFila(),today()));
+  return (L,pc)=>{L=L.filter(q=>A[q[1]]!=null||q[1]!=="m14");       // quien sigue en una versión de antes no manda sus 14 días: esa línea no sale
+    const m=pc?100:Math.max(1e-9,...L.map(q=>Math.max(A[q[1]]||0,B[q[1]]||0))),
+      w=v=>v?Math.max(3,Math.round(v/m*100)):0,n=(v,k)=>v==null?"–":(/^m/.test(k)?alDia(v):v)+(pc?"<small>%</small>":"");
+    return L.map(q=>'<div class="barp"><span>'+q[0]+'</span><i><u style="width:'+w(A[q[1]])+'%"></u></i><b>'+n(A[q[1]],q[1])+'</b>'+
+      '<em>'+(p.yo?"grupo":"tú")+'</em><i><u style="width:'+w(B[q[1]])+'%"></u></i><b>'+n(B[q[1]],q[1])+'</b></div>').join("");};
+}
+/* La ficha: lo que esa persona envió la última vez, tal cual. Es una foto de ese día, así que arriba dice de cuándo es.
+   Va con las mismas piezas que la portada: casillas, cuadros de la semana
+   y la travesía en su recuadro de siempre; lo que lleva debajo lo mío, en conLoMio. */
 function boardPerson(i){
   const p=bL[i]; if(!p)return;
-  const x=p.x,dec=v=>v.toFixed(1).replace(".",",").replace(",0","");
+  const x=p.x,dos=x&&conLoMio(p);
   const cuando=p.k===0?"Datos de hoy.":p.k===1?"Datos de ayer.":"Datos de hace "+p.k+" días: es lo último que envió.";
-  const rep=x?x.ok+x.ko:0,pa=rep?Math.round(x.ok/rep*100):0;
-  const r7=p.v7/7,rg=(x&&x.vd)?x.vt/x.vd:0,mr=Math.max(r7,rg,1e-9);
   const desde=(function(){const t=x?cDia(x.ad):"";return t?parseInt(t.slice(8),10)+" "+MESES[parseInt(t.slice(5,7),10)-1]+" "+t.slice(0,4):"";})();
-  const tot=x?x.ap+x.t1+x.t7+x.t30+x.dm+x.pe:0,emp=x?tot-x.pe:0,pd=(x&&x.at)?Math.round(x.ac/x.at*100):0;
-  const barra=(rot,val,pct,cls)=>'<div class="fbar"><span>'+rot+'</span><span class="bar'+(cls||"")+'"><i style="width:'+Math.max(val>0?3:0,Math.round(pct))+'%"></i></span><b>'+val+'</b></div>';
-  const tile=(v,r,oro)=>'<div class="stat"><b'+(oro?' style="color:var(--brass)"':"")+'>'+v+'</b><span>'+r+'</span></div>';
+  const tile=(v,r,oro)=>'<div class="stat"><b style="'+(oro?"color:var(--brass);":"")+(String(v).length>4?"font-size:17px;line-height:30px":"")+'">'+v+'</b><span>'+r+'</span></div>';
   /* los 7 cuadros son los de SU última semana enviada, con la letra de cada día */
   const semana=p.d0.split("").map(function(c,j){const d=new Date(p.f+"T12:00:00");d.setDate(d.getDate()-(6-j));
     return '<div class="'+(j===6?"hoy":"")+'"><i class="'+(c==="1"?"on":"")+'"></i>'+DIAS[d.getDay()]+'</div>';}).join("");
   const volver='<button class="back" style="padding:10px 0 4px" onclick="boardPaint(bEstado)">‹ Volver</button>';
-  app.innerHTML=volver+'<h2 style="margin-top:6px">'+esc(p.n)+(p.yo?" · tú":"")+'</h2><p class="sub">'+cuando+'</p>'+
+  app.innerHTML=volver+'<h2 style="margin-top:6px;overflow-wrap:anywhere">'+esc(p.n)+(p.yo?" · tú":"")+'</h2><p class="sub">'+cuando+'</p>'+
   '<div class="stats" style="margin-top:14px">'+tile(Math.round(p.wf),Math.round(p.wf)===1?"Nudo":"Nudos",1)+tile(p.rf,"Racha días",0)+tile(p.mi,p.mi===1?"Milla":"Millas",1)+'</div>'+
-  (x?'<div class="card"><p class="lvltxt" style="margin-bottom:12px">Ritmo · tarjetas al día</p>'+
-      barra("7 días",dec(r7),r7/mr*100)+barra("Global",x.vd?dec(rg):"–",rg/mr*100," b2")+
-      '<p class="hint">'+p.v7+' vistas en 7 días · '+x.vt+' en total · '+x.vh+' ese día.</p>'+
-      '<p class="lvltxt" style="margin:16px 0 8px">Acierto en repasos · 30 días</p>'+
-      (rep?'<div class="acierto"><i style="width:'+pa+'%"></i></div><p class="hint"><b style="color:var(--ivory)">'+pa+'%</b> · '+x.ok+' de '+rep+' sabidas. Repasos pendientes ese día: '+x.du+'.</p>'
-          :'<p class="hint">Sin repasos contestados todavía. Repasos pendientes ese día: '+x.du+'.</p>')+'</div>'+
-    '<div class="card"><p class="lvltxt" style="margin-bottom:14px">Constancia</p><div class="weekbig">'+semana+'</div>'+
-      '<div class="stats" style="margin:16px 0 14px">'+tile(p.rf,"Racha",0)+tile(x.rm,"Récord",0)+tile(x.at?pd+"%":"–","De los días",1)+'</div>'+
-      '<div class="barwrap"><i style="width:'+pd+'%"></i></div>'+
+  (x?'<div class="card"><p class="lvltxt" style="margin-bottom:4px">Tarjetas</p>'+
+      '<div class="stats" style="margin:10px 0 16px">'+tile(x.vh,p.k?"Ese día":"Hoy",0)+tile(p.v7,"7 días",1)+tile(x.vt,"Total",0)+'</div>'+
+      dos([["Al día, global","med"],["Al día, 14 días","m14"]])+
+      '<p class="hint">'+x.du+(x.du===1?' repaso pendiente':' repasos pendientes')+'</p></div>'+
+    '<div class="card"><p class="lvltxt" style="margin-bottom:14px">Constancia</p><div class="weekbig" style="margin-bottom:18px">'+semana+'</div>'+
+      dos([["Días de práctica","dias"]],1)+dos([[p.k>1?"Racha":"Racha actual","racha"],["Récord","rec"]])+
       '<p class="hint">'+(x.at?x.ac+" de "+x.at+" días de práctica"+(desde?", desde el "+desde:"")+".":"Aún sin días registrados.")+'</p></div>'+
     '<div class="card"><p class="lvltxt" style="margin-bottom:4px">Millas</p>'+
       '<div class="stats" style="margin:10px 0 2px">'+tile(x.ps,"Esa semana",0)+tile(p.mf,"Ese mes",1)+tile(p.mi,"Total",0)+'</div></div>'+
     '<div class="card"><p class="lvltxt" style="margin-bottom:4px">Palabras</p>'+
       '<div class="stats" style="margin:10px 0 4px">'+tile(x.ap,"Aprendiendo",0)+tile(x.dm,"Dominadas",1)+'</div>'+
-      '<fieldset class="voyage" style="cursor:default"><legend>Palabras en travesía</legend><span>1 día <b>'+x.t1+'</b></span><span>1 semana <b>'+x.t7+'</b></span><span>1 mes <b>'+x.t30+'</b></span><span>dominadas <b>'+x.tr+'</b></span></fieldset>'+
-      '<p class="lvltxt" style="margin:18px 0 10px">Palabras que '+(p.yo?"llevas":"lleva")+'</p><div class="cmp">'+
-      (function(){
-        const lleva=q=>q.ap+q.t1+q.t7+q.t30+q.dm,yo=bL.find(q=>q.yo&&q.x),G=bL.filter(q=>q.x),med=G.length?Math.round(G.reduce((a,q)=>a+lleva(q.x),0)/G.length):0;
-        const suy=lleva(x),otra=p.yo?(G.length>1?["Media del grupo",med]:null):yo?["Tú",lleva(yo.x)]:null,tope=Math.max(suy,otra?otra[1]:0,1);
-        return barra(esc(p.yo?"Tú":p.n),suy,suy/tope*100)+(otra?barra(otra[0],otra[1],otra[1]/tope*100," b2"):"");
-      })()+'</div>'+
-      '<p class="hint">'+(p.yo?"Las que estás aprendiendo, las que tienes en travesía y las dominadas.":"Las que está aprendiendo, las que tiene en travesía y las dominadas.")+' Cuáles son no se envía.</p></div>'
+      '<fieldset class="voyage" style="cursor:default"><legend>Palabras en travesía</legend><span>1 día <b>'+x.t1+'</b></span><span>1 semana <b>'+x.t7+'</b></span><span>1 mes <b>'+x.t30+'</b></span><span>dominadas <b>'+x.tr+'</b></span></fieldset></div>'
    :'<div class="card"><p class="sub">Esta persona aún no ha enviado su ficha completa.</p></div>')+
   '<button class="back" onclick="boardPaint(bEstado)">‹ Volver</button>';
   window.scrollTo(0,0);
@@ -4749,21 +4786,12 @@ function showCard(id){
 
 /* ---------- PROGRESO ---------- */
 const MESES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
-function bars(data,labels,stars){
-  const W=480,H=140;
-  const max=Math.max(1,...data.map(v=>Math.max(0,v)));
-  const bw=W/data.length;
-  const w=Math.min(bw-6,40);
-  let s='<svg viewBox="0 0 '+W+' '+(H+26)+'" style="width:100%;display:block">';
-  data.forEach((v,i)=>{
-    const h=v>0?Math.max(3,Math.round(v/max*(H-34))):3;
-    const x=i*bw+(bw-w)/2, y=H-h;
-    s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="'+(v<0?"#C75B4E":"#C9A063")+'" opacity="'+(v?0.95:0.15)+'"/>';
-    if(v)s+='<text x="'+(i*bw+bw/2)+'" y="'+(y-5)+'" text-anchor="middle" font-size="11" fill="#EFE7D6">'+v+'</text>';
-    if(stars[i])s+='<text x="'+(i*bw+bw/2)+'" y="'+(y-19)+'" text-anchor="middle" font-size="10" fill="#C9A063">'+"★".repeat(Math.min(stars[i],3))+(stars[i]>3?"+":"")+'</text>';
-    s+='<text x="'+(i*bw+bw/2)+'" y="'+(H+18)+'" text-anchor="middle" font-size="10" fill="#7FA3C0">'+labels[i]+'</text>';
-  });
-  return s+'</svg>';
+/* Una columna por tramo, con su cifra encima. Si alguna no cabe en el ancho de su columna, van todas algo más pequeñas.
+   Con «media», una línea recta a esa altura, en la misma escala que las barras. */
+function bars(data,labels,stars,media){
+  const max=Math.max(1,...data.map(v=>Math.max(0,v))),n=data.length,ancha=Math.max(...data.map(v=>String(v).length));
+  return '<div class="grf'+(ancha>(n>10?2:n>6?3:4)?" lg":"")+(n>10?" mu":"")+'" style="grid-template-columns:repeat('+n+',minmax(0,1fr))">'+data.map((v,i)=>
+    '<div>'+(stars[i]?'<em>★'+(stars[i]>1?stars[i]:"")+'</em>':"")+'<b>'+(v||"")+'</b><i class="'+(v<0?"neg":v?"":"z")+'" style="height:'+(v>0?Math.max(4,Math.round(v/max*104)):3)+'px"></i><span>'+labels[i]+'</span></div>').join("")+(media?'<u class="med" style="bottom:'+(25+media/max*104-1).toFixed(1)+'px"></u>':"")+'</div>';
 }
 /* Actividad total: días usados frente a días transcurridos desde el primer uso */
 /* Qué parte de los días se ha estudiado. Por defecto cuenta desde el primer día
@@ -4794,10 +4822,17 @@ function resetActivity(){
 function restoreActivity(){
   delete S.actFrom;save();toast("Actividad desde el primer día");progressView("d");
 }
+/* La línea de la media de 14 días se muestra o se oculta con su botón; la elección se guarda, como la de los nudos. */
+function mediaPon(){
+  if(S.ml)delete S.ml;else S.ml=1;save();
+  const t=document.getElementById("vcard"),b=document.getElementById("mlin");
+  if(t)t.classList.toggle("sinm",!!S.ml);if(b)b.setAttribute("aria-pressed",S.ml?"false":"true");
+}
+const progresoVe=()=>{progressView("d");window.scrollTo(0,0);};
 function progressView(tab){
   if(!S.hist)S.hist={};
   const done=S.cards.filter(c=>c.st==="done").length;
-  const M7=millasPorDia(),th=M7[today()]||0;
+  const M7=millasPorDia();
   let chart,caption;
   if(tab==="d"){
     const data=[],labels=[],stars=[];
@@ -4826,7 +4861,7 @@ function progressView(tab){
       labels.push(start.getDate()+"/"+(start.getMonth()+1));
     }
     chart=bars(data,labels,stars);
-    caption="Millas por semana · últimas 8 semanas (lun–dom)";
+    caption="Millas por semana · de lunes a domingo";
   }else{
     const data=[],labels=[],stars=[];
     for(let j=5;j>=0;j--){
@@ -4855,28 +4890,24 @@ function progressView(tab){
       Object.keys(S.vis||{}).forEach(k=>{if(k.slice(0,7)===key)n+=S.vis[k];});
       vd.push(n);vl.push(MESES[d.getMonth()]);}
   }
-  const v7=vistas7(),vMedia=(v7/7).toFixed(1).replace(".",",").replace(",0","");
-  app.innerHTML=`
-  <h2>Progreso</h2>
-  <div class="stats">
-    <div class="stat"><b style="color:var(--brass)">${th}</b><span>${th===1?"Milla hoy":"Millas hoy"}</span></div>
-    <div class="stat"><b style="color:var(--brass)">${done}</b><span>Dominadas</span></div>
-    <div class="stat"><b>${S.streak}</b><span>Racha días</span></div>
-  </div>
+  /* Lo primero, tres cifras: los días seguidos, las palabras dominadas y las tarjetas al día de media, desde el primer día. */
+  const g=vistasGlobal(),m14=tab==="d"&&g.d?vd.reduce((a,n)=>a+n,0)/Math.min(14,g.d):0,tres=(v,n,p,oro)=>'<div><b class="'+(oro?"o":"")+(String(v).length>4?" lg":"")+'">'+v+'</b><span>'+n+'</span><small>'+p+'</small></div>';
+  app.innerHTML=topBack()+`<h2 style="margin-top:6px">Progreso</h2>
+  <div class="tjs" id="tjs">${tres(S.streak,"racha",S.streak===1?"día":"días")}${tres(done,done===1?"dominada":"dominadas",done===1?"palabra":"palabras",1)}${tres(g.d?alDia(g.t/g.d):"–","media global","tarjetas al día",1)}</div>
   <div class="row" style="margin-bottom:12px">
     <button class="${tab==="d"?"primary":"ghost"}" style="flex:1" onclick="progressView('d')">Diario</button>
     <button class="${tab==="w"?"primary":"ghost"}" style="flex:1" onclick="progressView('w')">Semanal</button>
     <button class="${tab==="m"?"primary":"ghost"}" style="flex:1" onclick="progressView('m')">Mensual</button>
   </div>
+  <div class="card${m14?" conm":""}${m14&&S.ml?" sinm":""}" id="vcard">
+    <div class="gcab"><p class="lvltxt">Tarjetas por ${per}${tab==="d"?m14?"<br>últimos 14 días":" · últimos 14 días":tab==="w"?" · de lunes a domingo":" · últimos 6 meses"}</p>${m14?`<button class="nlin" id="mlin" aria-label="Mostrar u ocultar la media de los últimos 14 días" aria-pressed="${S.ml?"false":"true"}" onclick="mediaPon()"><svg viewBox="0 0 22 10" aria-hidden="true"><path d="M1.5 5H20.5"/></svg><span>media ${alDia(m14)}</span></button>`:""}</div>
+    ${bars(vd,vl,vd.map(()=>0),m14)}
+    <p class="hint"><b style="color:var(--ivory)">${g.t}</b> en total</p>
+  </div>
   <div class="card">
     <p class="lvltxt" style="margin-bottom:12px">${caption}</p>
     ${chart}
     ${chart.includes("★")?'<p class="hint">★ dominadas</p>':""}
-  </div>
-  <div class="card" id="vcard">
-    <p class="lvltxt" style="margin-bottom:12px">Tarjetas vistas por ${per}</p>
-    ${bars(vd,vl,vd.map(()=>0))}
-    <p class="hint">Hoy: <b style="color:var(--ivory)">${vistasDe(today())}</b> · media de 7 días: <b style="color:var(--ivory)">${vMedia}</b></p>
   </div>
   ${(v=>v.length>6?'<div class="card" id="vnt"><p class="lvltxt" style="margin-bottom:12px">Tu viento, en nudos</p>'+vientoMes(v)+'</div>':"")(diasAtras())}
   <h2>Actividad</h2>
